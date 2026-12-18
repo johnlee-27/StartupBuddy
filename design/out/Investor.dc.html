@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venova investor app</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.vx{--bg:#FBF6EC;--side:#F6EFE3;--panel:#FFFDF8;--soft:#F6EBD3;--line:#EADCC2;--line2:#F1E3C8;--ink:#2E2315;--sub:#6B5A43;--acc:#F2A33A;--acc-ink:#B35A00;--yolk:#F6C453;--chip:#F3DC85;--chip-ink:#2E2315;--btn:#2E2315;--btn-ink:#FFFDF8;--track:#EFE0C2;--pearl1:#FFFEFA;--pearl2:#FBEBD8;--pearl3:#EFCDA6;--shadow:0 24px 48px -40px rgba(107,90,67,.6);--sigF:linear-gradient(150deg,#FFFEFA 0%,#FBEBD8 55%,#EFCDA6 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.62) 0,rgba(246,196,83,.2) 30%,rgba(246,196,83,0) 58%),#FFFDF8;--sigE:repeating-linear-gradient(45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),#FBF3E2;--tile:rgba(255,253,248,.66);--straw1:#E9CF9B;--straw2:#C9A46B;--straw3:#9C7A4C;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.22),rgba(246,196,83,0) 60%);color-scheme:light}
+.vx[data-theme="dark"]{--bg:#17110A;--side:#120D07;--panel:#211810;--soft:#2C2116;--line:rgba(243,220,133,.17);--line2:rgba(243,220,133,.1);--ink:#FFFDF8;--sub:#CDBFA4;--acc:#F2A33A;--acc-ink:#F6C453;--yolk:#F6C453;--chip:rgba(246,196,83,.2);--chip-ink:#F6C453;--btn:#F6C453;--btn-ink:#2E2315;--track:rgba(243,220,133,.16);--pearl1:#FFF6E6;--pearl2:#E9CFA8;--pearl3:#B98C55;--shadow:0 24px 48px -36px rgba(0,0,0,.8);--sigF:linear-gradient(150deg,#3D2D1B 0%,#2A1F13 55%,#4E3721 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.4) 0,rgba(246,196,83,.12) 30%,rgba(246,196,83,0) 58%),#211810;--sigE:repeating-linear-gradient(45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),#241A10;--tile:rgba(0,0,0,.22);--straw1:#6E5432;--straw2:#9C7A4C;--straw3:#C9A46B;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.12),rgba(246,196,83,0) 60%);color-scheme:dark}
+.vx a{color:var(--acc-ink)}.vx a:hover{color:var(--ink)}
+.vx-nav{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}
+.vx-nav:hover{background:var(--soft)}.vx-nav[aria-current="page"]{background:var(--chip);color:var(--chip-ink);font-weight:700}
+.vx-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.vx-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid transparent;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:transform .2s,background-color .2s,border-color .2s}
+.vx-b:hover{transform:translateY(-1px)}.vx-b:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.vx-p{background:var(--btn);color:var(--btn-ink)}.vx-a{background:var(--acc);color:#2E2315}.vx-g{background:transparent;border-color:var(--line);color:var(--ink)}.vx-g:hover{border-color:var(--acc)}
+.vx-s{min-height:36px;padding:0 14px;font-size:13px}
+.vx-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.vx-chip[aria-pressed="true"]{background:var(--chip);border-color:var(--acc);color:var(--chip-ink)}
+.vx-chip:disabled{opacity:.4;cursor:not-allowed}
+.vx-opt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;box-sizing:border-box;min-height:64px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s,transform .15s}
+.vx-opt:hover{border-color:var(--acc);transform:translateY(-1px)}
+.vx-opt[aria-pressed="true"]{border-color:var(--acc);background:var(--chip);box-shadow:inset 0 0 0 1px var(--acc)}
+.vx-opt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vx-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.3em;text-transform:uppercase;font-size:22px!important;font-weight:700;text-align:center}
+.vx-code::placeholder{letter-spacing:.12em;font-size:15px;font-weight:600;color:var(--sub);opacity:.8}
+.vx-lbl{margin:0;font-size:13.5px;font-weight:700}
+.vx-hint{margin:0;font-size:12.5px;line-height:1.5;color:var(--sub)}
+.vx-step{display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.vx-step:disabled{cursor:default}
+.vx-step[aria-current="step"]{color:var(--ink)}
+.vx-row{transition:background-color .2s}.vx-row:hover{background:var(--soft)}
+.vx-in{box-sizing:border-box;width:100%;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px}
+.vx-in:focus-visible,.vx-b:focus-visible,.vx-nav:focus-visible,.vx-chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea.vx-in{min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5}
+.vx-sw{position:relative;width:46px;height:28px;flex-shrink:0;border:0;border-radius:999px;background:var(--track);cursor:pointer;transition:background-color .2s}
+.vx-sw::after{content:'';position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.vx-sw[aria-checked="true"]{background:var(--acc)}.vx-sw[aria-checked="true"]::after{transform:translateX(18px)}
+.vx-tab{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--sub);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.vx-tab[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
+.vx-id{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:22px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
+.vx-id:hover{border-color:var(--acc);transform:translateY(-1px)}.vx-id:focus-visible,.vx-id[aria-current="page"]{outline:2px solid var(--acc);outline-offset:2px}
+.vx-tile{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:var(--tile)}
+.vx-ch{cursor:pointer;outline:none}.vx-ch path{transition:filter .2s}.vx-ch:hover path{filter:brightness(1.06) saturate(1.2)}.vx-ch:focus-visible path{stroke:var(--acc-ink);stroke-width:3px}
+.vx-pb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s}
+.vx-pb:hover{transform:translateY(-4px)}.vx-pb:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
+.vx-egg{cursor:pointer;outline:none}.vx-egg .lift{transition:transform .2s}.vx-egg:hover .lift,.vx-egg[aria-pressed="true"] .lift{transform:translateY(-5px)}.vx-egg:focus-visible .shellp{stroke:var(--acc-ink);stroke-width:2.6}
+@keyframes vxp{0%,100%{opacity:.2}50%{opacity:.95}}.vx-pulse{animation:vxp 2.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.vx-pulse{animation:none;opacity:.8}.vx-pb,.vx-id,.vx-b{transition:none}}
+.vx{font-variation-settings:'SOFT' 100}
+.vx-menu-btn{display:none}
+.vx-sm-only{display:none!important}
+.vx-drawer{display:flex;flex-direction:column;gap:6px}
+.vx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;max-width:min(92vw,520px);padding:12px 18px;border-radius:14px;background:var(--btn);color:var(--btn-ink);font-size:14px;font-weight:600;line-height:1.45;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.vx-toast[data-bad="true"]{background:#8A2E12;color:#FFFDF8}
+.vx-demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 16px;border-radius:14px;background:var(--chip);color:var(--chip-ink);font-size:13.5px;font-weight:600}
+.vx-empty{padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--sub);font-size:14px;line-height:1.55}
+select.vx-in{appearance:auto}
+@media (max-width: 860px){
+.vx{flex-direction:column;flex-wrap:nowrap!important}
+.vx-aside{position:sticky;top:0;z-index:40;flex:none!important;max-width:none!important;width:100%;padding:10px 14px!important;border-right:0!important;border-bottom:1px solid var(--line)}
+.vx-top{padding:0!important}
+.vx-menu-btn{display:inline-flex}
+.vx-sm-only{display:inline-flex!important}
+.vx-head[data-empty="true"]{display:none!important}
+.vx-drawer{display:none;max-height:calc(100vh - 70px);overflow:auto;padding:12px 2px 8px}
+.vx[data-menu="open"] .vx-drawer{display:flex}
+.vx-main{padding:16px 16px 56px!important;gap:18px!important}
+.vx-hero{min-height:0!important;margin:0!important;padding:4px 0 8px!important}
+.vx-hero h1{font-size:36px!important}
+.vx-rq{grid-template-columns:minmax(0,1fr)!important}
+.vx-hide-sm{display:none!important}
+}
+</style>
+</helmet>
+<div class="vx" data-theme="{{theme}}" data-menu="{{menuState}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<aside class="vx-aside" style="flex: 1 1 256px; max-width: 300px; box-sizing: border-box; padding: 22px 16px; display: flex; flex-direction: column; gap: 6px; background: var(--side); border-right: 1px solid var(--line)">
+<div class="vx-top" style="display: flex; align-items: center; gap: 10px; padding: 0 8px 16px">
+<a href="/" style="display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none"><span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%)"></span>
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Venova</span></a>
+<button type="button" class="vx-sm-only vx-b vx-g vx-s" aria-label="{{themeLabel}}" onClick="{{toggleTheme}}" style="margin-left: auto; width: 44px; padding: 0">
+<sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if></button>
+<button type="button" class="vx-menu-btn vx-b vx-g vx-s" aria-expanded="{{menuOpen}}" aria-label="Menu" onClick="{{toggleMenu}}" style="width: 44px; padding: 0">
+<sc-if value="{{menuClosed}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if><sc-if value="{{menuOpenB}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if></button>
+</div>
+<div class="vx-drawer">
+<button type="button" class="vx-id" onClick="{{go.profile}}" aria-current="{{cur.profile}}" aria-label="Your profile: {{me.name}}, investor" style="background: var(--sigI)"><span aria-hidden="true" style="position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%); box-shadow: 0 0 13px rgba(242,163,58,0.65); pointer-events: none; right: 14px; top: 14px"></span><span style="display: flex; align-items: center; gap: 12px; padding-right: 34px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); box-shadow: 0 0 0 2px #F6C453, 0 0 18px rgba(246,196,83,0.55); color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 15px">{{me.ini}}</span><span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere">{{me.name}}</span><span style="display: block; margin-top: 1px; font-size: 12.5px; color: var(--sub)">{{pf.headlineCity}}</span></span></span><span style="display: flex; gap: 8px"><span class="vx-tile"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Cheques</span><span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{chequeLabel}}</span></span><span class="vx-tile"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Backed</span><span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{backedCount}}</span></span></span><span style="display: block"><span style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--sub); margin-bottom: 6px"><span>Conversations this month</span><span style="color: var(--ink); font-weight: 700">{{capShort}}</span></span><span style="display: block; height: 6px; border-radius: 999px; background: var(--track)"><span style="display: block; width: {{capPct}}%; height: 100%; border-radius: 999px; background: var(--acc); transition: width .4s"></span></span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--sub)"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12.5l2.4 2.4 4.6-4.8"></path></svg>{{visLine}}</span></button>
+<nav aria-label="Investor" style="display: flex; flex-direction: column; gap: 4px; margin-top: 16px">
+<button type="button" class="vx-nav" aria-current="{{cur.home}}" onClick="{{go.home}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="15.5" cy="8.5" r="1" fill="currentColor"></circle></svg><span>Brightest</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.requests}}" onClick="{{go.requests}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7z"></path></svg><span>Requests</span><sc-if value="{{newBadge}}" hint-placeholder-val="{{true}}"><span style="margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{newBadge}}</span></sc-if></button>
+<button type="button" class="vx-nav" aria-current="{{cur.messages}}" onClick="{{go.messages}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg><span>Messages</span><sc-if value="{{msgBadge}}" hint-placeholder-val="{{true}}"><span style="margin-left: auto; min-width: 22px; height: 22px; padding: 0 7px; box-sizing: border-box; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 11.5px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{msgBadge}}</span></sc-if></button>
+<button type="button" class="vx-nav" aria-current="{{cur.pipeline}}" onClick="{{go.pipeline}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"></rect><rect x="10" y="4" width="5" height="11" rx="1.5"></rect><rect x="17" y="4" width="4" height="7" rx="1.5"></rect></svg><span>Pipeline</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.thesis}}" onClick="{{go.thesis}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span>Your thesis</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.meetings}}" onClick="{{go.meetings}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg><span>Meetings</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.ecells}}" onClick="{{go.ecells}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8 7.5l3 8.5M16 7.5l-3 8.5M8.5 6h7"></path></svg><span>E-Cells and incubators</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.profile}}" onClick="{{go.profile}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span>Profile</span></button>
+<button type="button" class="vx-nav" aria-current="{{cur.settings}}" onClick="{{go.settings}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>Settings</span></button>
+<button type="button" class="vx-nav" onClick="{{logout}}" style="margin-top: 10px; color: var(--sub)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg><span>Log out</span></button>
+</nav>
+</div>
+</aside>
+<main class="vx-main" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 22px 36px 56px; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{isDemo}}" hint-placeholder-val="{{false}}"><div class="vx-demo" role="note"><span>You are in a demo account. Other visitors share it, and it resets every hour.</span><a href="/signup" style="color: inherit; font-weight: 700">Create your own account</a></div></sc-if>
+<header class="vx-head" data-empty="{{headEmpty}}" style="display: flex; align-items: center; gap: 14px; min-height: 44px">
+<div style="flex: 1 1 auto; min-width: 0"><sc-if value="{{hasTitle}}" hint-placeholder-val="{{true}}"><h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 30px; letter-spacing: -0.02em">{{pageTitle}}</h1></sc-if></div>
+<button type="button" class="vx-b vx-g vx-hide-sm" aria-label="{{themeLabel}}" onClick="{{toggleTheme}}" style="width: 44px; padding: 0">
+<sc-if value="{{isLight}}" hint-placeholder-val="{{true}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg></sc-if><sc-if value="{{isDark}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if>
+</button>
+</header>
+<sc-if value="{{is.home}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<section class="vx-hero" aria-label="This week" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; min-height: 560px; margin: -10px -12px 0; padding: 10px 12px 18px; border-radius: 32px; background: var(--hero)">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 500px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc-ink)">{{today}}</p>
+<h1 style="margin: 10px 0 12px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 48px; line-height: 1.04; letter-spacing: -0.03em">{{greeting}}, {{me.first}}.</h1>
+<p style="margin: 0 0 22px; font-size: 16.5px; line-height: 1.6; color: var(--sub)">{{heroLine}}</p>
+<div style="display: flex; gap: 10px; margin-bottom: 24px"><span class="vx-tile"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">New requests</span><span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{newReq}}</span></span><span class="vx-tile"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Conversations</span><span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{capShort}}</span></span><span class="vx-tile"><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Next 7 days</span><span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{weekCount}}</span></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="vx-b vx-p" onClick="{{go.requests}}">Review requests <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button><button type="button" class="vx-b vx-g" onClick="{{toWork}}">See every match ↓</button></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">Brightest this week</p>
+<sc-if value="{{hasTrio}}" hint-placeholder-val="{{true}}"><div style="display: flex; justify-content: center; align-items: flex-start; gap: 28px; flex-wrap: wrap"><sc-for list="{{trio}}" as="p" hint-placeholder-count="3"><button type="button" class="vx-pb" onClick="{{p.open}}" aria-label="{{p.name}}, match {{p.score}}" style="margin-top: {{p.mt}}px"><span style="width: {{p.size}}px; height: {{p.size}}px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 34% 30%, #FFF8E2 0%, #F6C453 44%, #E9800E 100%); box-shadow: inset -10px -14px 0 rgba(46,35,21,0.1), 0 0 0 10px rgba(246,196,83,0.14), 0 0 {{p.glow}}px rgba(242,163,58,0.55); color: #2E2315; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: {{p.fs}}px">{{p.score}}</span><span style="display: block; max-width: 170px; text-align: center"><span style="display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px">{{p.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub)">{{p.sector}} · {{p.stage}} · {{p.ask}}</span></span></button></sc-for></div>
+<p style="margin: 6px 0 0; font-size: 12.5px; color: var(--sub)">Closest fits to your thesis. Tap one to open it.</p></sc-if>
+<sc-if value="{{noTrio}}" hint-placeholder-val="{{false}}"><div style="max-width: 360px; text-align: center"><p style="margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: var(--sub)">{{noTrioText}}</p><button type="button" class="vx-b vx-g vx-s" onClick="{{go.thesis}}">Set your thesis</button></div></sc-if>
+</div>
+</section>
+<button type="button" onClick="{{toWork}}" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc-ink)">Your week</p><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--line)"></span><span class="vx-hide-sm" style="font-size: 13px; color: var(--sub)">Matches, requests and meetings ↓</span></button>
+<div id="vx-work" style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; scroll-margin-top: 20px">
+<section class="vx-card" aria-label="All your matches" style="flex: 3 1 520px; min-width: 0; padding: 20px 16px 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px 12px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">All your matches · {{matchTotal}}</h2><div role="group" aria-label="Filter by sector" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" class="vx-chip" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></div>
+<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ranked}}" as="s" hint-placeholder-count="6"><li class="vx-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 10px; border-top: 1px solid var(--line2); border-radius: 12px"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" style="flex-shrink: 0"><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--track)" stroke-width="4.5"></circle><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--acc)" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{s.score}} 100" transform="rotate(-90 23 23)"></circle><text x="23" y="27.5" text-anchor="middle" style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 13px; fill: var(--ink)">{{s.score}}</text></svg><div style="flex: 1 1 180px; min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 700">{{s.name}} <sc-if value="{{s.verified}}" hint-placeholder-val="{{true}}"><span title="Verified" style="color: var(--acc-ink)">✓</span></sc-if></p><p style="margin: 2px 0 0; font-size: 13px; color: var(--sub)">{{s.pitch}}</p></div><span style="flex: 0 0 124px; font-size: 12px; line-height: 1.45; color: var(--sub)">{{s.sectorShown}} · {{s.stage}}<br>{{s.city}} · {{s.ask}}</span><div style="display: flex; gap: 8px"><button type="button" class="vx-b vx-g vx-s" onClick="{{s.open}}">View</button><button type="button" class="vx-b vx-g vx-s" onClick="{{s.save}}" disabled="{{s.saveDis}}">{{s.saveLabel}}</button></div></li></sc-for></ul>
+<sc-if value="{{rankedEmpty}}" hint-placeholder-val="{{false}}"><div style="padding: 6px 8px 14px"><p class="vx-empty" style="margin: 0">{{rankedEmptyText}}</p></div></sc-if>
+</section>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="vx-card" style="padding: 22px 24px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Waiting on you</h2><button type="button" onClick="{{go.requests}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">All</button></div><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{newList}}" as="r" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line2)"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 46 46" style="flex-shrink: 0"><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--track)" stroke-width="4.5"></circle><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--acc)" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{r.score}} 100" transform="rotate(-90 23 23)"></circle><text x="23" y="27.5" text-anchor="middle" style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 13px; fill: var(--ink)">{{r.score}}</text></svg><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 700">{{r.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{r.sector}} · {{r.ask}} · {{r.ago}}</p></div><button type="button" class="vx-b vx-g vx-s" onClick="{{r.openReq}}">Read note</button></li></sc-for></ul><sc-if value="{{noNew}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">Every founder has an answer.</p></sc-if></section>
+<section class="vx-card" style="padding: 22px 24px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Coming up</h2><button type="button" onClick="{{go.meetings}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Calendar</button></div><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{weekItems}}" as="m" hint-placeholder-count="2"><li style="display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2)"><span style="width: 70px; flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--acc-ink)">{{m.day}}</span><span style="font-size: 13.5px">{{m.title}}<br><span style="color: var(--sub)">{{m.time}}</span></span></li></sc-for></ul><sc-if value="{{noWeek}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">No calls or demo days in the next seven days.</p></sc-if></section>
+<section class="vx-card" style="padding: 22px 24px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Updates</h2><sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{readAll}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{unreadText}} · mark read</button></sc-if></div><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{notices}}" as="n" hint-placeholder-count="3"><li style="display: flex; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line2)"><span aria-hidden="true" style="width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; flex-shrink: 0; background: {{n.dot}}"></span><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 13.5px; line-height: 1.5">{{n.body}}</p><p style="margin: 2px 0 0; font-size: 12px; color: var(--sub)">{{n.ago}}<sc-if value="{{n.hasPage}}" hint-placeholder-val="{{true}}"> · <button type="button" onClick="{{n.open}}" style="padding: 0; border: 0; background: transparent; color: var(--acc-ink); font: inherit; font-weight: 700; cursor: pointer">Open</button></sc-if></p></div></li></sc-for></ul><sc-if value="{{noNotices}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 6px 0 0">Nothing new yet. Requests, replies and verifications show up here.</p></sc-if></section>
+</div>
+</div></div>
+</sc-if>
+<sc-if value="{{is.startup}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<button type="button" class="vx-b vx-g vx-s" onClick="{{goBack}}" style="align-self: flex-start">← Back</button>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<section class="vx-card" style="flex: 3 1 440px; min-width: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 18px"><span aria-hidden="true" style="width: {{x.size}}px; height: {{x.size}}px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 36% 32%, #FFF6DA 0%, #F6C453 46%, #E9800E 100%); box-shadow: 0 0 0 8px rgba(246,196,83,0.16), 0 0 {{x.glow}}px rgba(242,163,58,0.55); color: #2E2315; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{x.score}}</span>
+<div style="min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px; overflow-wrap: anywhere">{{x.name}}</h2><p style="margin: 4px 0 0; font-size: 15px; color: var(--sub)">{{x.pitch}}</p>
+<p style="margin: 8px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12.5l2.4 2.4 4.6-4.8"></path></svg> {{x.verifyLine}}</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 130px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--soft)"><p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--sub)">Raising</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{x.askShown}}</p></div><div style="flex: 1 1 130px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--soft)"><p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--sub)">Stage</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{x.stageShown}}</p></div><div style="flex: 1 1 130px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--soft)"><p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--sub)">City</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{x.cityShown}}</p></div><div style="flex: 1 1 130px; box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: var(--soft)"><p style="margin: 0; font-size: 12px; font-weight: 700; color: var(--sub)">Readiness</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{x.readiness}} · {{x.word}}</p></div></div>
+<div><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">Founder</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.6">{{x.founderName}}</p></div>
+<div><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">Traction</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap">{{x.tractionShown}}</p></div>
+<div><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">Team</p><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap">{{x.teamShown}}</p></div>
+</section>
+<div style="flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section class="vx-card" style="padding: 22px 24px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Why it matches</h2><ul style="margin: 10px 0 0; padding: 0; list-style: none"><sc-for list="{{x.reasons}}" as="r" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line2)"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{r.bg}}; color: #2E2315"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"></path></svg></span><span style="font-size: 14px"><strong>{{r.k}}</strong> · {{r.v}}</span></li></sc-for></ul></section>
+<section class="vx-card" style="padding: 22px 24px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Deck</h2><p style="margin: 8px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">{{x.deckText}}</p><sc-if value="{{x.hasDeckLink}}" hint-placeholder-val="{{false}}"><a class="vx-b vx-g vx-s" href="{{x.deckUrl}}" target="_blank" rel="noopener noreferrer" style="margin-bottom: 14px">Open the deck</a></sc-if><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vx-b vx-p vx-s" onClick="{{x.save}}" disabled="{{x.saveDis}}">{{x.saveLabel}}</button><button type="button" class="vx-b vx-g vx-s" onClick="{{x.invite}}" disabled="{{x.inviteDis}}">{{x.inviteLabel}}</button></div><p style="margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--sub)">Founders start conversations. An invite tells them you would welcome a request.</p></section>
+</div>
+</div></div>
+</sc-if>
+<sc-if value="{{is.requests}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{noReqs}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">No requests yet. Founders who fit your thesis can send you up to three a week each; they appear here with their note.</p></sc-if>
+<sc-if value="{{hasReqs}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="vx-card" style="padding: 10px; flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{reqList}}" as="r" hint-placeholder-count="3"><button type="button" class="vx-row" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 0; border-radius: 16px; background: {{r.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer"><svg aria-hidden="true" width="42" height="42" viewBox="0 0 46 46" style="flex-shrink: 0"><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--track)" stroke-width="4.5"></circle><circle cx="23" cy="23" r="19" fill="none" style="stroke: var(--acc)" stroke-width="4.5" stroke-linecap="round" pathLength="100" stroke-dasharray="{{r.score}} 100" transform="rotate(-90 23 23)"></circle><text x="23" y="27.5" text-anchor="middle" style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 13px; fill: var(--ink)">{{r.score}}</text></svg><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{r.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub)">{{r.sector}} · {{r.ask}} · {{r.ago}}</span></span><span style="padding: 4px 10px; border-radius: 999px; background: {{r.sbg}}; color: {{r.sfg}}; font-size: 11.5px; font-weight: 700">{{r.statusWord}}</span></button></sc-for></section>
+<section class="vx-card" aria-label="Request" style="flex: 3 1 400px; min-width: 0; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 16px"><span aria-hidden="true" style="width: {{q.size}}px; height: {{q.size}}px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 36% 32%, #FFF6DA 0%, #F6C453 46%, #E9800E 100%); box-shadow: 0 0 0 8px rgba(246,196,83,0.16), 0 0 {{q.glow}}px rgba(242,163,58,0.55); color: #2E2315; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{q.score}}</span>
+<div style="min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px; overflow-wrap: anywhere">{{q.name}}</h2><p style="margin: 3px 0 0; font-size: 14px; color: var(--sub)">{{q.pitch}}</p></div></div>
+<blockquote style="margin: 0; padding: 16px 18px; border-left: 3px solid var(--acc); border-radius: 0 14px 14px 0; background: var(--soft); font-size: 14.5px; line-height: 1.6; white-space: pre-wrap">{{q.noteShown}}<span style="display: block; margin-top: 6px; font-size: 12.5px; color: var(--sub)">{{q.founder}}</span></blockquote>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{q.reasons}}" as="r" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12px; font-weight: 600">✓ {{r}}</span></sc-for>
+<span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">Readiness {{q.readiness}} · {{q.word}}</span>
+<span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">{{q.verifyShort}}</span></div>
+<sc-if value="{{q.isNew}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{notPassing}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="vx-b vx-p" onClick="{{accept}}" disabled="{{acceptDis}}">Accept and open a chat</button>
+<button type="button" class="vx-b vx-g" onClick="{{startPass}}">Pass</button>
+<button type="button" class="vx-b vx-g" onClick="{{q.open}}">Full profile</button></div>
+<sc-if value="{{acceptDis}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 13px; color: var(--sub)">You are at your monthly limit. Raise it in Your thesis, or pass with a reason.</p></sc-if>
+</sc-if>
+<sc-if value="{{passing}}" hint-placeholder-val="{{false}}">
+<div style="padding: 18px; border-radius: 16px; border: 1.5px solid var(--line)">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700">Tell {{q.name}} why. They see this reason, never a silent no.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{passReasons}}" as="c" hint-placeholder-count="5"><button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px"><button type="button" class="vx-b vx-p vx-s" onClick="{{confirmPass}}" disabled="{{passDis}}">Send pass</button><button type="button" class="vx-b vx-g vx-s" onClick="{{cancelPass}}">Cancel</button></div>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{q.isAccepted}}" hint-placeholder-val="{{false}}">
+<p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.5">Accepted. {{q.name}} is in Talking in your pipeline, and your chat is open.</p>
+<div style="padding: 18px; border-radius: 16px; border: 1.5px solid var(--line)">
+<p style="margin: 0 0 10px; font-size: 14px; font-weight: 700">{{q.meetTitle}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" type="date" aria-label="Date" value="{{mDate}}" onChange="{{onMDate}}" style="flex: 1 1 150px"><input class="vx-in" type="time" aria-label="Time" value="{{mTime}}" onChange="{{onMTime}}" style="flex: 1 1 120px">
+<button type="button" class="vx-b vx-p vx-s" onClick="{{bookCall}}" disabled="{{bookDis}}" style="min-height: 44px">Book the call</button></div>
+<p style="margin: 8px 0 0; font-size: 12.5px; color: var(--sub)">India time. The founder sees it in your chat.</p></div>
+<button type="button" class="vx-b vx-g" onClick="{{q.chat}}" style="align-self: flex-start">Open the chat</button>
+</sc-if>
+<sc-if value="{{q.isPassed}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.5">You passed. {{q.name}} was told: “{{q.passReason}}”</p></sc-if>
+</section>
+</div>
+</sc-if></div>
+</sc-if>
+<sc-if value="{{is.messages}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{noThreads}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">{{noThreadText}}</p></sc-if>
+<sc-if value="{{hasThreads}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section class="vx-card" style="padding: 10px; flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start"><sc-for list="{{threads}}" as="t" hint-placeholder-count="2"><button type="button" class="vx-row" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-radius: 14px; background: {{t.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: flex; align-items: center; justify-content: center; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 14px; flex-shrink: 0">{{t.ini}}</span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700">{{t.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span></span></button></sc-for></section>
+<section class="vx-card" aria-label="Conversation" style="flex: 3 1 380px; min-width: 0; padding: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 22px; border-bottom: 1px solid var(--line2)"><div style="flex: 1 1 200px; min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px">{{th.name}}</h2><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{th.sub}}</p></div>
+<sc-if value="{{th.hasMeeting}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12.5px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M3 10h18"></path></svg> {{th.meeting}}</span></sc-if><sc-if value="{{th.canMove}}" hint-placeholder-val="{{false}}"><button type="button" class="vx-b vx-g vx-s" onClick="{{th.askMove}}">Ask to move the call</button></sc-if></div>
+<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; max-height: 60vh; overflow-y: auto"><sc-for list="{{bubbles}}" as="b" hint-placeholder-count="3"><div style="display: flex; justify-content: {{b.jc}}"><p style="margin: 0; max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; background: {{b.bg}}; font-size: {{b.fs}}; line-height: 1.55; color: {{b.col}}; white-space: pre-wrap; overflow-wrap: anywhere">{{b.t}}<span style="display: block; margin-top: 4px; font-size: 11.5px; color: var(--sub)">{{b.who}} · {{b.ago}}</span></p></div></sc-for></div>
+<div style="padding: 14px 18px; border-top: 1px solid var(--line2); display: flex; gap: 10px">
+<label style="flex: 1"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</span><input class="vx-in" type="text" maxlength="2000" value="{{draftMsg}}" onChange="{{onDraftMsg}}" onKeyDown="{{msgKey}}" placeholder="Write a message"></label>
+<button type="button" class="vx-b vx-p" onClick="{{sendMsg}}" disabled="{{msgDis}}">Send</button>
+</div>
+</section>
+</div>
+</sc-if></div>
+</sc-if>
+<sc-if value="{{is.pipeline}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px; align-items: start">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="5">
+<section aria-label="{{col.name}}" style="padding: 14px; border-radius: 20px; background: var(--soft); display: flex; flex-direction: column; gap: 10px; min-height: 160px">
+<div style="display: flex; align-items: center; gap: 8px; padding: 2px 4px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: {{col.dot}}"></span><h2 style="margin: 0; font-size: 14px; font-weight: 700">{{col.name}}</h2><span style="margin-left: auto; font-size: 13px; font-weight: 700; color: var(--sub)">{{col.count}}</span></div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px"><sc-for list="{{col.cards}}" as="c" hint-placeholder-count="2"><li class="vx-card" style="padding: 14px; border-radius: 16px; box-shadow: none; display: flex; flex-direction: column; gap: 8px"><button type="button" onClick="{{c.open}}" style="padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 700; text-align: left; cursor: pointer">{{c.name}}</button><span style="font-size: 12.5px; color: var(--sub)">{{c.meta}}</span><sc-if value="{{c.canMove}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px"><button type="button" class="vx-b vx-g vx-s" onClick="{{c.move}}" style="min-height: 34px; padding: 0 12px; font-size: 12.5px">{{c.moveLabel}}</button><button type="button" class="vx-b vx-g vx-s" onClick="{{c.pass}}" style="min-height: 34px; padding: 0 12px; font-size: 12.5px">Pass</button></div></sc-if><sc-if value="{{c.hasNote}}" hint-placeholder-val="{{false}}"><span style="font-size: 12.5px; font-weight: 600; color: var(--acc-ink)">{{c.note}}</span></sc-if></li></sc-for></ul>
+<sc-if value="{{col.empty}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 10px 4px; font-size: 13px; color: var(--sub)">{{col.hint}}</p></sc-if>
+</section>
+</sc-for>
+</div></div>
+</sc-if>
+<sc-if value="{{is.thesis}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<section class="vx-card" style="padding: 22px 26px 14px; flex: 3 1 480px; min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">What you back</h2><p style="margin: 6px 0 4px; font-size: 13.5px; color: var(--sub)">Changes save straight away. Founders outside your thesis never see you in their matches.</p><div style="padding: 16px 0; border-top: 1px solid var(--line2)"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Sectors</p><div role="group" aria-label="Sectors" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{secChips}}" as="c" hint-placeholder-count="5"><button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div><div style="padding: 16px 0; border-top: 1px solid var(--line2)"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Stages</p><div role="group" aria-label="Stages" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{stageChips}}" as="c" hint-placeholder-count="5"><button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div><div style="padding: 16px 0; border-top: 1px solid var(--line2)"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Cheque size</p><div role="group" aria-label="Cheque size" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{chequeChips}}" as="c" hint-placeholder-count="5"><button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div><div style="padding: 16px 0; border-top: 1px solid var(--line2)"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Where</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">Pick cities, or anywhere in India.</p><div role="group" aria-label="Where" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{geoChips}}" as="c" hint-placeholder-count="5"><button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button></sc-for></div></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px 0 6px; border-top: 1px solid var(--line2)"><div style="flex: 1 1 220px"><p style="margin: 0; font-size: 14.5px; font-weight: 700">New conversations a month</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">Accepting stops at this number, so every founder gets a real reply.</p></div><div style="display: flex; align-items: center; gap: 12px"><button type="button" class="vx-b vx-g" aria-label="Fewer" onClick="{{capDown}}" disabled="{{capMin}}" style="width: 44px; padding: 0">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">{{cap}}</span><button type="button" class="vx-b vx-g" aria-label="More" onClick="{{capUp}}" disabled="{{capMax}}" style="width: 44px; padding: 0">+</button></div></div></section>
+<section class="vx-card" style="flex: 2 1 280px; min-width: 0; padding: 26px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">Matching you right now</p>
+<p aria-live="polite" style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 64px; line-height: 1">{{matchTotal}}</p>
+<p style="margin: 0; font-size: 14px; color: var(--sub)">{{matchWord}}</p>
+<ul style="margin: 4px 0 0; padding: 0; list-style: none"><sc-for list="{{ranked5}}" as="s" hint-placeholder-count="5"><li style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line2); font-size: 13.5px"><span style="font-weight: 700">{{s.name}}</span><span style="color: var(--sub)">{{s.sector}} · {{s.ask}}</span></li></sc-for></ul>
+<button type="button" class="vx-b vx-g vx-s" onClick="{{go.home}}" style="align-self: flex-start; margin-top: 6px">See them ranked</button>
+</section>
+</div></div>
+</sc-if>
+<sc-if value="{{is.meetings}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; gap: 10px; flex-wrap: wrap" role="group" aria-label="Pick a day"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" class="vx-row" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="flex: 1 1 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; border: 1.5px solid {{d.bd}}; border-radius: 18px; background: {{d.bg}}; color: var(--ink); font: inherit; cursor: pointer"><span style="font-size: 12.5px; font-weight: 700; color: var(--sub)">{{d.dow}}</span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px">{{d.n}}</span><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{d.dot}}"></span><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{d.sr}}</span></button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section class="vx-card" style="padding: 22px 24px; flex: 3 1 420px; min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">{{dayTitle}}</h2><ul style="margin: 10px 0 0; padding: 0; list-style: none"><sc-for list="{{dayMeet}}" as="m" hint-placeholder-count="1"><li style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 0; border-top: 1px solid var(--line2)"><span style="width: 88px; white-space: nowrap; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px">{{m.time}}</span><div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 700">{{m.title}}</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{m.sub}}</p></div><sc-if value="{{m.isCall}}" hint-placeholder-val="{{true}}"><div style="display: flex; gap: 8px"><button type="button" class="vx-b vx-g vx-s" onClick="{{m.chat}}">Chat</button><button type="button" class="vx-b vx-g vx-s" onClick="{{m.resch}}" disabled="{{m.reschDis}}">{{m.reschLabel}}</button></div></sc-if></li></sc-for></ul><sc-if value="{{dayEmpty}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 6px; font-size: 14px; color: var(--sub)">Nothing that day. Book calls from an accepted request.</p></sc-if></section>
+<section class="vx-card" style="padding: 22px 24px; flex: 2 1 280px; min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Coming up</h2><ul style="margin: 10px 0 0; padding: 0; list-style: none"><sc-for list="{{allMeet}}" as="m" hint-placeholder-count="4"><li style="display: flex; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line2)"><span style="width: 70px; flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--acc-ink)">{{m.day}}</span><span style="font-size: 13.5px"><strong>{{m.title}}</strong><br><span style="color: var(--sub)">{{m.time}} · {{m.sub}}</span></span></li></sc-for></ul><sc-if value="{{noAll}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0; font-size: 14px; color: var(--sub)">Nothing booked yet.</p></sc-if></section>
+</div></div>
+</sc-if>
+<sc-if value="{{is.ecells}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<section class="vx-card" style="padding: 22px 24px; flex: 2 1 320px; min-width: 0"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">E-Cells and incubators</h2><p style="margin: 6px 0 4px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">At colleges, schools and institutes. Follow one to get its demo days.</p><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{ecellList}}" as="e" hint-placeholder-count="4"><li style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line2)"><span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: var(--chip); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--chip-ink)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-7 6.5-7 11a7 7 0 0 0 14 0c0-4.5-3-11-7-11z"></path></svg></span><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">{{e.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{e.sub}}</p></div><button type="button" class="vx-b vx-s {{e.cls}}" aria-pressed="{{e.pressed}}" onClick="{{e.toggle}}">{{e.label}}</button></li></sc-for></ul><sc-if value="{{noHubs}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">No E-Cells or incubators have joined yet.</p></sc-if></section>
+<section aria-label="Demo days" style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Demo days</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px"><sc-for list="{{demoList}}" as="d" hint-placeholder-count="3"><article class="vx-card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 14px"><div style="width: 58px; padding: 8px 0; border-radius: 14px; background: var(--soft); text-align: center; flex-shrink: 0"><span style="display: block; font-size: 11.5px; font-weight: 700; color: var(--acc-ink)">{{d.mon}}</span><span style="display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">{{d.n}}</span></div><div style="min-width: 0"><h3 style="margin: 0; font-size: 15.5px; font-weight: 700">{{d.title}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{d.host}} · {{d.when}}{{d.venueShown}}</p></div></div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{d.lineup}}" as="l" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">{{l}}</span></sc-for></div><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto"><span style="font-size: 13px; font-weight: 700">Going?</span><div role="group" aria-label="RSVP" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft)"><sc-for list="{{d.opts}}" as="o" hint-placeholder-count="3"><button type="button" class="vx-tab" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="min-height: 36px; padding: 0 14px; font-size: 13px">{{o.t}}</button></sc-for></div></div></article></sc-for></div>
+<sc-if value="{{noDemo}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">No demo days coming up. Follow an E-Cell or incubator to hear about theirs.</p></sc-if>
+</section>
+</div></div>
+</sc-if>
+<sc-if value="{{is.profile}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<section aria-label="Your profile" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; padding: 28px 30px; border-radius: 28px; border: 1px solid var(--line); background: var(--sigI)">
+<span aria-hidden="true" style="position: absolute; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%); box-shadow: 0 0 75px rgba(242,163,58,0.65); pointer-events: none; right: -40px; top: -50px; opacity: 0.55"></span><span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); box-shadow: 0 0 0 2px #F6C453, 0 0 18px rgba(246,196,83,0.55); color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 30px">{{me.ini}}</span>
+<div style="flex: 1 1 240px; min-width: 0; position: relative"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc-ink)">Investor</p>
+<h2 style="margin: 6px 0 4px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 32px; letter-spacing: -0.02em; overflow-wrap: anywhere">{{me.name}}</h2>
+<p style="margin: 0; font-size: 15px; color: var(--sub)">{{pf.headlineCity}}</p>
+<p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12.5l2.4 2.4 4.6-4.8"></path></svg> {{visLine}}</p></div>
+<div style="flex: 1 1 320px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; position: relative"><div style="min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--tile)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Cheques</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{chequeLabel}}</p></div><div style="min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--tile)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Backed</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{backedCount}}</p></div><div style="min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--tile)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Conversations</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{capShort}}</p></div><div style="min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--tile)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">Matches now</p><p style="margin: 4px 0 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">{{matchTotal}}</p></div></div>
+</section>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<div style="flex: 3 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<section class="vx-card" style="padding: 20px 18px 10px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">About you</h2><p style="margin: 6px 0 8px; font-size: 13.5px; color: var(--sub)">Founders read this before they choose you.</p><sc-for list="{{meRows}}" as="r" hint-placeholder-count="4"><div class="vx-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 10px; border-top: 1px solid var(--line2); border-radius: 10px"><span style="flex: 0 0 150px; font-size: 13px; font-weight: 700; color: var(--sub)">{{r.k}}</span><sc-if value="{{r.view}}" hint-placeholder-val="{{true}}"><div style="flex: 1 1 220px; min-width: 0; display: flex; align-items: center; gap: 12px"><span style="flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; color: {{r.col}}">{{r.shown}}</span><button type="button" class="vx-b vx-g vx-s" onClick="{{r.edit}}" aria-label="Edit {{r.k}}">{{r.editLabel}}</button></div></sc-if><sc-if value="{{r.editing}}" hint-placeholder-val="{{false}}"><div style="flex: 1 1 220px; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><sc-if value="{{r.isText}}" hint-placeholder-val="{{true}}"><input class="vx-in" type="{{r.inputType}}" value="{{r.draft}}" onChange="{{r.onDraft}}" onKeyDown="{{r.onKey}}" placeholder="{{r.ph}}" aria-label="{{r.k}}" style="flex: 1 1 200px; min-height: 40px"></sc-if><sc-if value="{{r.isLong}}" hint-placeholder-val="{{false}}"><textarea class="vx-in" value="{{r.draft}}" onChange="{{r.onDraft}}" placeholder="{{r.ph}}" aria-label="{{r.k}}" style="flex: 1 1 100%; min-height: 84px"></textarea></sc-if><sc-if value="{{r.isSelect}}" hint-placeholder-val="{{false}}"><select class="vx-in" value="{{r.draft}}" onChange="{{r.onDraft}}" aria-label="{{r.k}}" style="flex: 1 1 200px; min-height: 40px"><sc-for list="{{r.options}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></sc-if><button type="button" class="vx-b vx-p vx-s" onClick="{{r.save}}">Save</button><button type="button" class="vx-b vx-g vx-s" onClick="{{r.cancel}}">Cancel</button></div></sc-if></div></sc-for></section>
+<section class="vx-card" style="padding: 22px 24px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Portfolio</h2></div><ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{portfolio}}" as="p" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line2)"><span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; background: radial-gradient(circle at 34% 30%, #FFF8E2 0%, #F6C453 44%, #E9800E 100%)"></span><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">{{p.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{p.sub}}</p></div><button type="button" class="vx-b vx-g vx-s" onClick="{{p.remove}}" aria-label="Remove {{p.name}}">Remove</button></li></sc-for></ul><sc-if value="{{noPort}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 0">Add companies you have backed. Founders like to see them.</p></sc-if><div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px"><input class="vx-in" type="text" maxlength="80" placeholder="Company" aria-label="Company" value="{{pName}}" onChange="{{onPName}}" style="flex: 2 1 160px"><input class="vx-in" type="text" maxlength="120" placeholder="Sector · stage" aria-label="Sector and stage" value="{{pDetail}}" onChange="{{onPDetail}}" style="flex: 2 1 160px"><input class="vx-in" type="text" maxlength="10" placeholder="Year" aria-label="Year" value="{{pYear}}" onChange="{{onPYear}}" style="flex: 1 1 80px"><button type="button" class="vx-b vx-g vx-s" onClick="{{addPort}}" disabled="{{addPortDis}}" style="min-height: 44px">Add</button></div></section>
+</div>
+<div style="flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<section class="vx-card" style="padding: 22px 24px"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">How founders see you</p><div style="display: flex; align-items: center; gap: 12px; margin-top: 12px"><span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); box-shadow: 0 0 0 2px #F6C453, 0 0 18px rgba(246,196,83,0.55); color: var(--ink); font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 15px">{{me.ini}}</span><div style="min-width: 0"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; overflow-wrap: anywhere">{{me.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{pf.line}}</p></div></div><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px"><sc-for list="{{thesisSecs}}" as="t" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12px; font-weight: 600">{{t}}</span></sc-for></div><p style="margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Takes {{cap}} new conversations a month.</p><button type="button" class="vx-b vx-g vx-s" onClick="{{go.thesis}}" style="margin-top: 14px">Edit your thesis</button></section>
+<section class="vx-card" style="padding: 22px 24px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Visibility</h2><div style="display: flex; align-items: center; gap: 14px; margin-top: 12px"><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">{{visTitle}}</p><p style="margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: var(--sub)">{{visText}}</p></div><button type="button" class="vx-sw" role="switch" aria-checked="{{visible}}" aria-label="Visible to founders" onClick="{{toggleVis}}"></button></div></section>
+</div>
+</div></div>
+</sc-if>
+<sc-if value="{{is.settings}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 22px; align-items: start">
+<section class="vx-card" style="padding: 20px 24px 8px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Appearance</h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 0; border-top: 1px solid var(--line2)"><div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Theme</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub); overflow-wrap: anywhere">Light or dark. Kept on this device.</p></div><div role="group" aria-label="Theme" style="display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft)"><button type="button" class="vx-tab" aria-pressed="{{lightPressed}}" onClick="{{setLight}}">Light</button><button type="button" class="vx-tab" aria-pressed="{{darkPressed}}" onClick="{{setDark}}">Dark</button></div></div></section>
+<section class="vx-card" style="padding: 20px 24px 14px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Account</h2><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 0; border-top: 1px solid var(--line2)"><div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Signed in as</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub); overflow-wrap: anywhere">{{me.email}}</p></div><button type="button" class="vx-b vx-g vx-s" onClick="{{logout}}">Log out</button></div><div style="padding: 14px 0; border-top: 1px solid var(--line2)"><p style="margin: 0 0 10px; font-size: 14.5px; font-weight: 700">Change password</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" type="password" autocomplete="current-password" placeholder="Current password" aria-label="Current password" value="{{pwCur}}" onChange="{{onPwCur}}" style="flex: 1 1 180px"><input class="vx-in" type="password" autocomplete="new-password" placeholder="New password, 8+ characters" aria-label="New password" value="{{pwNew}}" onChange="{{onPwNew}}" style="flex: 1 1 180px"><button type="button" class="vx-b vx-g vx-s" onClick="{{changePw}}" disabled="{{pwDis}}" style="min-height: 44px">Change</button></div></div><div style="padding: 14px 0 4px; border-top: 1px solid var(--line2)"><sc-if value="{{delClosed}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px"><div style="flex: 1 1 200px"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Delete account</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">Removes your account and everything in it. This cannot be undone.</p></div><button type="button" class="vx-b vx-g vx-s" onClick="{{openDel}}">Delete account</button></div></sc-if><sc-if value="{{delOpen}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 10px; font-size: 14px; font-weight: 700">Type your password to delete your account for good.</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" value="{{delPw}}" onChange="{{onDelPw}}" style="flex: 1 1 200px"><button type="button" class="vx-b vx-s" onClick="{{doDelete}}" disabled="{{delDis}}" style="min-height: 44px; background: #8A2E12; color: #FFFDF8">Delete for good</button><button type="button" class="vx-b vx-g vx-s" onClick="{{closeDel}}" style="min-height: 44px">Cancel</button></div></sc-if></div></section>
+<section class="vx-card" style="padding: 20px 24px"><h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; letter-spacing: -0.01em">Your data</h2><p style="margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--sub)">Read how Venova uses your information in the <a href="/privacy">Privacy Policy</a> and the rules in the <a href="/terms">Terms of Use</a>. Questions or a privacy request: <a href="mailto:venova.org@gmail.com">venova.org@gmail.com</a>.</p></section>
+</div></div>
+</sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}"><div class="vx-toast" role="status" aria-live="polite" data-bad="{{toastBad}}">{{toast}}</div></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+  nav(pages) {
+    var self = this, st = this.state || {}, cur = st.page || pages[0][0];
+    var go = {}, curm = {}, is = {}, title = '';
+    pages.forEach(function (p) {
+      go[p[0]] = function () { self.setState({ page: p[0], editing: null, draft: null, menu: false, pe: null, sd: null, leaveOpen: false }); try { window.scrollTo(0, 0); } catch (e) {} };
+      curm[p[0]] = p[0] === cur ? 'page' : 'false';
+      is[p[0]] = p[0] === cur;
+      if (p[0] === cur) title = p[1];
+    });
+    var theme = st.theme || this.props.initialTheme || 'light';
+    var setTheme = function (t) { self.setState({ theme: t }); try { localStorage.setItem('venova-theme', t); } catch (e) {} };
+    var menu = !!st.menu;
+    return {
+      go: go, cur: curm, is: is, pageTitle: title, hasTitle: !!title, headEmpty: title ? 'false' : 'true', theme: theme,
+      isLight: theme === 'light', isDark: theme === 'dark',
+      themeLabel: theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme',
+      toggleTheme: function () { setTheme(((self.state || {}).theme || self.props.initialTheme || 'light') === 'dark' ? 'light' : 'dark'); },
+      setLight: function () { setTheme('light'); },
+      setDark: function () { setTheme('dark'); },
+      lightPressed: theme === 'light' ? 'true' : 'false', darkPressed: theme === 'dark' ? 'true' : 'false',
+      menuState: menu ? 'open' : 'closed', menuOpen: menu ? 'true' : 'false', menuClosed: !menu, menuOpenB: menu,
+      toggleMenu: function () { self.setState({ menu: !(self.state || {}).menu }); },
+      logout: function () { if (self.props.logout) self.props.logout(); },
+      toWork: function () { try { var el = document.getElementById('vx-work'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} },
+      toast: st.toast || '', toastBad: st.toastBad ? 'true' : 'false',
+      isDemo: !!(this.props.data && this.props.data.me && this.props.data.me.demo)
+    };
+  }
+  run(type, payload, okMsg) {
+    var self = this;
+    if (!this.props.act) return Promise.resolve({ ok: false });
+    return this.props.act(Object.assign({ type: type }, payload || {})).then(function (r) {
+      r = r || {};
+      var msg = r.ok ? (okMsg != null ? okMsg : r.msg) : (r.error || 'Something went wrong.');
+      self.setState({ toast: msg || '', toastBad: !r.ok });
+      clearTimeout(self._tt);
+      if (msg) self._tt = setTimeout(function () { self.setState({ toast: '' }); }, 4200);
+      return r;
+    });
+  }
+  rows(defs) {
+    var self = this, st = this.state || {}, ed = st.editing;
+    return defs.map(function (d) {
+      var val = d.value == null ? '' : String(d.value), on = ed === d.id;
+      var kind = d.options ? 'select' : (d.long ? 'long' : 'text');
+      var save = function () {
+        var s2 = self.state || {}; var nv = s2.draft == null ? val : String(s2.draft);
+        self.setState({ editing: null, draft: null });
+        if (nv.trim() !== val.trim()) d.save(nv.trim());
+      };
+      return { k: d.label, shown: val || d.empty || 'Not added yet', col: val ? 'var(--ink)' : 'var(--sub)', editLabel: val ? 'Edit' : 'Add',
+        editing: on, view: !on, isText: kind === 'text', isLong: kind === 'long', isSelect: kind === 'select', inputType: d.type || 'text', ph: d.ph || '',
+        options: (d.options || []).map(function (o) { return typeof o === 'object' ? o : { v: o, t: o }; }),
+        draft: on ? (st.draft != null ? st.draft : (val || (d.options ? (typeof d.options[0] === 'object' ? d.options[0].v : d.options[0]) : ''))) : '',
+        edit: function () { self.setState({ editing: d.id, draft: val || (d.options ? (typeof d.options[0] === 'object' ? d.options[0].v : d.options[0]) : '') }); },
+        onDraft: function (e) { self.setState({ draft: e.target.value }); },
+        onKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); save(); } if (e.key === 'Escape') self.setState({ editing: null, draft: null }); },
+        save: save,
+        cancel: function () { self.setState({ editing: null, draft: null }); } };
+    });
+  }
+  field(name) {
+    var st = this.state || {};
+    return { value: (st.f && st.f[name]) || '', on: function (e) { var f = Object.assign({}, (this.state || {}).f || {}); f[name] = e.target.value; this.setState({ f: f }); }.bind(this) };
+  }
+  clearFields(names) {
+    var f = Object.assign({}, (this.state || {}).f || {});
+    names.forEach(function (n) { delete f[n]; });
+    this.setState({ f: f });
+  }
+  accountVals() {
+    var self = this, st = this.state || {}, f = st.f || {};
+    var fv = function (n) { return f[n] || ''; };
+    var on = function (n) { return function (e) { var f2 = Object.assign({}, (self.state || {}).f || {}); f2[n] = e.target.value; self.setState({ f: f2 }); }; };
+    return {
+      pwCur: fv('pwCur'), pwNew: fv('pwNew'), onPwCur: on('pwCur'), onPwNew: on('pwNew'), pwDis: !fv('pwCur') || fv('pwNew').length < 8,
+      changePw: function () { self.run('changePassword', { current: fv('pwCur'), next: fv('pwNew') }).then(function (r) { if (r.ok) self.clearFields(['pwCur', 'pwNew']); }); },
+      delPw: fv('delPw'), onDelPw: on('delPw'), delOpen: !!st.delOpen, delClosed: !st.delOpen,
+      openDel: function () { self.setState({ delOpen: true }); }, closeDel: function () { self.setState({ delOpen: false }); self.clearFields(['delPw']); },
+      delDis: !fv('delPw'),
+      doDelete: function () { self.run('deleteAccount', { password: fv('delPw') }).then(function (r) { if (r.ok && r.deleted) { try { window.location.href = '/?deleted=1'; } catch (e) {} } }); }
+    };
+  }
+  messageVals(threads, empty, extra) {
+    var self = this, st = this.state || {};
+    var T = threads || [];
+    var cur = T.filter(function (t) { return t.requestId === st.thread; })[0] || T[0] || null;
+    var draft = st.draftMsg || '';
+    var send = function () {
+      var txt = ((self.state || {}).draftMsg || '').trim();
+      if (!txt || !cur) return;
+      self.setState({ draftMsg: '' });
+      self.run('sendMessage', { requestId: cur.requestId, body: txt }, '');
+    };
+    return {
+      hasThreads: T.length > 0, noThreads: T.length === 0, noThreadText: empty,
+      threads: T.map(function (t) { var last = t.messages[t.messages.length - 1]; var on = cur && t.requestId === cur.requestId;
+        return { name: t.name, ini: t.ini, last: last ? last.body : t.sub, pressed: on ? 'true' : 'false', bg: on ? 'var(--soft)' : 'transparent', pick: function () { self.setState({ thread: t.requestId }); } }; }),
+      th: cur ? Object.assign({ name: cur.name, sub: cur.sub, hasMeeting: !!cur.meeting, meeting: cur.meeting ? (cur.meeting.status === 'move_asked' ? 'Moving: ' : 'Call: ') + cur.meeting.when : '' }, extra ? extra(cur) : {}) : {},
+      bubbles: cur ? cur.messages.map(function (m) {
+        return { t: m.body, ago: m.ago, jc: m.system ? 'center' : (m.mine ? 'flex-end' : 'flex-start'), bg: m.system ? 'transparent' : (m.mine ? 'var(--chip)' : 'var(--soft)'),
+          who: m.system ? 'Venova' : (m.mine ? 'You' : cur.name), fs: m.system ? '13px' : '14px', col: m.system ? 'var(--sub)' : 'var(--ink)' };
+      }) : [],
+      draftMsg: draft, onDraftMsg: function (e) { self.setState({ draftMsg: e.target.value }); },
+      msgKey: function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } },
+      msgDis: !draft.trim(), sendMsg: send
+    };
+  }
+  noticeVals(goMap) {
+    var self = this, d = this.props.data || {}, go = goMap || {};
+    var list = (d.notices || []).slice(0, 6);
+    var unread = list.filter(function (n) { return n.unread; }).length;
+    return {
+      notices: list.map(function (n) { return { body: n.body, ago: n.ago, dot: n.unread ? 'var(--acc)' : 'transparent', open: go[n.page] || function () {}, hasPage: !!go[n.page] }; }),
+      noNotices: list.length === 0, unreadText: unread ? unread + ' new' : '', hasUnread: unread > 0,
+      readAll: function () { self.run('readNotices', {}, ''); }
+    };
+  }
+
+  renderVals() {
+    var self = this, st = this.state || {}, d = this.props.data || {};
+    var S = d.startups || [], R = d.requests || [], T = d.thesis || { sec: [], stg: [], chq: [], geo: [] };
+    var byId = {}; S.forEach(function (s) { byId[s.id] = s; });
+    var vs = byId[st.view] || null;
+    var v = this.nav([['home', ''], ['startup', vs ? vs.name : 'Startup'], ['requests', 'Requests'], ['messages', 'Messages'], ['pipeline', 'Pipeline'], ['thesis', 'Your thesis'],
+      ['meetings', 'Meetings'], ['ecells', 'E-Cells, incubators and demo days'], ['profile', 'Profile'], ['settings', 'Settings']]);
+    if ((st.page || 'home') === 'startup') v.cur[st.back || 'home'] = 'page';
+    Object.assign(v, this.accountVals(), this.noticeVals({ home: v.go.home, requests: v.go.requests, messages: v.go.messages, ecells: v.go.ecells, pipeline: v.go.pipeline }));
+    var me = d.me || {}, P = d.profile || {};
+    v.me = me;
+    var hour = Number(new Intl.DateTimeFormat('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()));
+    v.greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+    v.today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(new Date());
+    v.chequeLabel = d.chequeLabel || 'Not set';
+    v.pf = { headlineCity: [P.headline || 'Investor', P.city].filter(Boolean).join(' · '), line: [P.headline || 'Investor', (T.stg || []).join(', '), d.chequeLabel].filter(Boolean).join(' · ') };
+    var cap = d.capacity || 4, used = d.used || 0;
+    v.cap = cap; v.capShort = used + ' of ' + cap; v.capPct = Math.min(100, Math.round(used / cap * 100));
+    v.capMin = cap <= 1; v.capMax = cap >= 12;
+    v.capDown = function () { self.run('setCapacity', { value: cap - 1 }, ''); };
+    v.capUp = function () { self.run('setCapacity', { value: cap + 1 }, ''); };
+    v.backedCount = (d.portfolio || []).length;
+    v.visible = P.visible ? 'true' : 'false';
+    v.visLine = P.visible ? 'Visible to founders' : 'Paused · hidden from founders';
+    v.visTitle = P.visible ? 'Visible to founders' : 'Paused';
+    v.visText = P.visible ? 'Founders who fit your thesis can find you and send requests.' : 'Founders stop seeing you until you switch this back on.';
+    v.toggleVis = function () { self.run('setVisible', { value: !P.visible }); };
+
+    var open = function (id) { return function () { self.setState({ view: id, back: (self.state || {}).page || 'home', page: 'startup' }); try { window.scrollTo(0, 0); } catch (e) {} }; };
+    var mk = function (s) {
+      return Object.assign({}, s, { sectorShown: (s.sector || 'Sector not set') + ((s.sectorsExtra || []).length ? ' + ' + s.sectorsExtra.join(', ') : ''), size: 64, glow: Math.max(10, Math.round(10 + (s.score - 60) * 0.9)), open: open(s.id),
+        save: function () { self.run('pipeSet', { startupId: s.id, stage: 'Saved' }); }, saveDis: !!s.pipe, saveLabel: s.pipe ? 'In pipeline · ' + s.pipe : 'Save to pipeline' });
+    };
+    var matches = S.filter(function (s) { return s.score >= 60; });
+    v.matchTotal = matches.length;
+    v.matchWord = matches.length === 1 ? 'startup on Venova fits this thesis.' : 'startups on Venova fit this thesis.';
+    var t3 = matches.slice(0, 3).map(mk), SZ = [[128, 18, 58, 26], [164, 0, 90, 32], [112, 92, 46, 22]];
+    var order = t3.length === 3 ? [t3[1], t3[0], t3[2]] : t3;
+    v.trio = order.map(function (p, i) { var z = t3.length === 3 ? SZ[i] : SZ[1 + (i % 2)]; return Object.assign({}, p, { size: z[0], mt: t3.length === 3 ? z[1] : 0, glow: z[2], fs: z[3] }); });
+    v.hasTrio = t3.length > 0; v.noTrio = !t3.length;
+    v.noTrioText = (T.sec || []).length ? 'No startup fits your thesis yet. New founders join every week, or widen your thesis.' : 'Choose the sectors, stages and cheque size you back, and your brightest matches appear here.';
+    var flt = st.filter || 'All';
+    var fsecs = ['All'].concat((T.sec || []));
+    if (fsecs.indexOf(flt) < 0) flt = 'All';
+    v.filters = fsecs.map(function (k) { return { label: k, pressed: k === flt ? 'true' : 'false', pick: function () { self.setState({ filter: k }); } }; });
+    v.ranked = matches.filter(function (s) { return flt === 'All' || s.sector === flt || (s.sectorsExtra || []).indexOf(flt) >= 0; }).map(mk);
+    v.ranked5 = v.ranked.slice(0, 5);
+    v.rankedEmpty = v.ranked.length === 0;
+    v.rankedEmptyText = matches.length ? 'No matches in this sector yet.' : v.noTrioText;
+
+    // one startup
+    var x = vs ? mk(vs) : null;
+    if (x) {
+      var REASON = [['sec', 'Sector', x.sectorShown], ['stg', 'Stage', x.stage], ['chq', 'Cheque', x.ask || 'No ask yet']];
+      Object.assign(x, { size: 76,
+        verifyLine: x.verified ? 'Verified by ' + x.hubName : 'Not verified by an E-Cell or incubator yet',
+        askShown: x.ask || '–', stageShown: x.stage || '–', cityShown: x.city || '–',
+        tractionShown: x.traction || 'Not added yet', teamShown: x.team || 'Not added yet',
+        reasons: REASON.map(function (r) { return { k: r[1], v: r[2] + (x[r[0]] ? ' fits your thesis' : ' is outside your thesis'), bg: x[r[0]] ? '#F6C453' : 'var(--track)' }; }),
+        hasDeckLink: !!x.deckUrl,
+        deckText: x.deckUrl ? 'The founder shared their deck with you.' : x.hasDeck ? 'The deck opens once they send you a request.' : 'No deck added yet.',
+        invite: function () { self.run('invite', { startupId: x.id }); },
+        inviteDis: !!x.invited || !!x.requestStatus, inviteLabel: x.requestStatus ? 'Already sent you a request' : (x.invited ? 'Invited' : 'Invite to request') });
+    }
+    v.x = x || {};
+    v.goBack = function () { self.setState({ page: (self.state || {}).back || 'home' }); };
+
+    // requests
+    var NEW = R.filter(function (r) { return r.status === 'sent' || r.status === 'opened'; });
+    v.newReq = NEW.length; v.newBadge = NEW.length || '';
+    v.newList = NEW.slice(0, 4).map(function (r) { return { name: r.name, sector: r.sector, ask: r.ask, score: r.score, ago: r.ago, openReq: function () { self.setState({ page: 'requests', reqSel: r.id, passing: false }); if (r.status === 'sent') self.run('openRequest', { id: r.id }, ''); } }; });
+    v.noNew = NEW.length === 0;
+    v.hasReqs = R.length > 0; v.noReqs = !R.length;
+    var sel = R.filter(function (r) { return r.id === st.reqSel; })[0] || NEW[0] || R[0] || null;
+    var SSTY = { sent: ['var(--btn)', 'var(--btn-ink)', 'New'], opened: ['var(--btn)', 'var(--btn-ink)', 'New'], accepted: ['#F2A33A', '#2E2315', 'Accepted'], passed: ['var(--soft)', 'var(--sub)', 'Passed'] };
+    v.reqList = R.map(function (r) { var on = sel && r.id === sel.id;
+      return { name: r.name, sector: r.sector || 'Sector not set', ask: r.ask || 'No ask', score: r.score, ago: r.ago, statusWord: SSTY[r.status][2], sbg: SSTY[r.status][0], sfg: SSTY[r.status][1],
+        pressed: on ? 'true' : 'false', bg: on ? 'var(--soft)' : 'transparent',
+        pick: function () { self.setState({ reqSel: r.id, passing: false, reason: null }); if (r.status === 'sent') self.run('openRequest', { id: r.id }, ''); } }; });
+    if (sel) {
+      v.q = { name: sel.name, pitch: sel.pitch || 'No pitch yet', noteShown: sel.note || 'No note.', founder: sel.founder ? '— ' + sel.founder + ', founder' : '', score: sel.score, size: 58, glow: 40,
+        reasons: [sel.sec && 'Sector', sel.stg && 'Stage', sel.chq && 'Cheque'].filter(Boolean), readiness: sel.readiness, word: sel.word,
+        verifyShort: sel.verified ? 'Verified by ' + sel.hubName : 'Not verified yet',
+        isNew: sel.status === 'sent' || sel.status === 'opened', isAccepted: sel.status === 'accepted', isPassed: sel.status === 'passed', passReason: sel.passReason,
+        open: open(sel.startupId), chat: function () { self.setState({ page: 'messages', thread: sel.id }); },
+        meetTitle: 'Book a first call with ' + sel.name };
+    } else v.q = {};
+    var passing = !!st.passing;
+    v.passing = passing; v.notPassing = !passing;
+    v.acceptDis = used >= cap;
+    v.accept = function () { if (sel) self.run('acceptRequest', { id: sel.id }); };
+    v.startPass = function () { self.setState({ passing: true, reason: null }); };
+    v.cancelPass = function () { self.setState({ passing: false, reason: null }); };
+    var PR = ['Too early for me', 'Outside my sectors', 'Cheque size does not fit', 'No room this month', 'Not the right fit'];
+    v.passReasons = PR.map(function (t) { return { t: t, pressed: st.reason === t ? 'true' : 'false', pick: function () { self.setState({ reason: t }); } }; });
+    v.passDis = !st.reason;
+    v.confirmPass = function () { var s = self.state || {}; if (!s.reason || !sel) return; self.setState({ passing: false }); self.run('passRequest', { id: sel.id, reason: s.reason }); };
+    var mf = st.f || {};
+    v.mDate = mf.mDate || ''; v.mTime = mf.mTime || '';
+    var setF = function (k) { return function (e) { var f2 = Object.assign({}, (self.state || {}).f || {}); f2[k] = e.target.value; self.setState({ f: f2 }); }; };
+    v.onMDate = setF('mDate'); v.onMTime = setF('mTime');
+    v.bookDis = !(mf.mDate && mf.mTime);
+    v.bookCall = function () { if (!sel) return; self.run('scheduleMeeting', { requestId: sel.id, date: mf.mDate, time: mf.mTime }).then(function (r) { if (r.ok) self.clearFields(['mDate', 'mTime']); }); };
+
+    // messages
+    var M = d.meetings || [];
+    Object.assign(v, this.messageVals(d.threads || [], 'Accept a request and a chat with that founder opens here.', function (cur) {
+      var meet = M.filter(function (m) { return m.requestId === cur.requestId && m.status === 'scheduled'; })[0];
+      return { canMove: !!meet, askMove: function () { if (meet) self.run('askMove', { meetingId: meet.id }); } };
+    }));
+    var unreadMsg = (d.notices || []).filter(function (n) { return n.unread && n.page === 'messages'; }).length;
+    v.msgBadge = unreadMsg || '';
+
+    // pipeline
+    var COLS = [['Saved', '#EFE0C2', 'Save startups from Brightest to keep them here.'], ['Talking', '#F6C453', 'Accept a request to start talking.'], ['Diligence', '#F2A33A', 'Move a startup here when you dig in.'], ['Invested', '#E9800E', 'Your cheques land here.'], ['Passed', 'var(--track)', 'Nothing passed yet.']];
+    var NEXT = { Saved: 'Talking', Talking: 'Diligence', Diligence: 'Invested' };
+    var PL = d.pipeline || [];
+    v.cols = COLS.map(function (c) {
+      var cards = PL.filter(function (p) { return p.stage === c[0] && byId[p.startupId]; }).map(function (p) {
+        var s = byId[p.startupId];
+        return { name: s.name, meta: [s.sector, s.ask, s.city].filter(Boolean).join(' · '), canMove: !!NEXT[c[0]], moveLabel: NEXT[c[0]] ? 'Move to ' + NEXT[c[0]] + ' →' : '',
+          move: function () { self.run('pipeSet', { startupId: s.id, stage: NEXT[c[0]] }, ''); }, pass: function () { self.run('pipeSet', { startupId: s.id, stage: 'Passed', note: 'Passed from ' + c[0] }, ''); },
+          hasNote: !!p.note, note: p.note, open: open(s.id) };
+      });
+      return { name: c[0], dot: c[1], count: cards.length, cards: cards, empty: cards.length === 0, hint: c[2] };
+    });
+
+    // thesis
+    var O = d.options || {};
+    var toggle = function (grp, key) { return function () { var t2 = JSON.parse(JSON.stringify(T)); var arr = t2[grp] || []; var i = arr.indexOf(key); if (i >= 0) arr.splice(i, 1); else arr.push(key); t2[grp] = arr; self.run('setThesis', { thesis: t2 }, ''); }; };
+    var chips = function (grp, list) { return (list || []).map(function (k) { var key = typeof k === 'object' ? k.k : k, t = typeof k === 'object' ? k.label : k; return { t: t, pressed: (T[grp] || []).indexOf(key) >= 0 ? 'true' : 'false', pick: toggle(grp, key) }; }); };
+    v.secChips = chips('sec', O.sectors); v.stageChips = chips('stg', O.stages); v.chequeChips = chips('chq', O.cheques); v.geoChips = chips('geo', O.geo);
+    v.thesisSecs = T.sec || [];
+
+    // meetings: a strip of seven days from today, India time
+    var fmt = function (dt, o) { return new Intl.DateTimeFormat('en-IN', Object.assign({ timeZone: 'Asia/Kolkata' }, o)).format(new Date(dt)); };
+    var dayKey = function (dt) { return fmt(dt, { year: 'numeric', month: '2-digit', day: '2-digit' }); };
+    var items = M.map(function (m) { return { at: m.startsAt, title: m.title, sub: m.status === 'move_asked' ? 'You asked to move this call' : 'Video or phone call', isCall: true, id: m.id, requestId: m.requestId, status: m.status }; })
+      .concat((d.demoDays || []).filter(function (x) { return x.rsvp === 'Going'; }).map(function (x) { return { at: x.startsAt, title: x.title, sub: x.host + (x.venue ? ' · ' + x.venue : ''), isCall: false }; }))
+      .sort(function (a, b) { return new Date(a.at) - new Date(b.at); });
+    var days = [];
+    for (var k = 0; k < 7; k++) days.push(new Date(Date.now() + k * 86400000));
+    var day = st.day || 0;
+    v.days = days.map(function (dt, i) { var has = items.some(function (m) { return dayKey(m.at) === dayKey(dt); });
+      return { dow: i === 0 ? 'Today' : fmt(dt, { weekday: 'short' }), n: fmt(dt, { day: 'numeric' }), pressed: i === day ? 'true' : 'false', bg: i === day ? 'var(--chip)' : 'var(--panel)', bd: i === day ? 'var(--acc)' : 'var(--line)',
+        dot: has ? 'var(--acc)' : 'transparent', sr: has ? ', has plans' : '', pick: function () { self.setState({ day: i }); } }; });
+    v.dayTitle = (day === 0 ? 'Today, ' : fmt(days[day], { weekday: 'long' }) + ', ') + fmt(days[day], { day: 'numeric', month: 'long' });
+    v.dayMeet = items.filter(function (m) { return dayKey(m.at) === dayKey(days[day]); }).map(function (m) {
+      return { time: fmt(m.at, { hour: 'numeric', minute: '2-digit' }), title: m.title, sub: m.sub, isCall: m.isCall,
+        chat: function () { self.setState({ page: 'messages', thread: m.requestId }); },
+        reschDis: m.status === 'move_asked', reschLabel: m.status === 'move_asked' ? 'New time asked' : 'Ask to move',
+        resch: function () { self.run('askMove', { meetingId: m.id }); } };
+    });
+    v.dayEmpty = v.dayMeet.length === 0;
+    v.allMeet = items.map(function (m) { return { day: dayKey(m.at) === dayKey(new Date()) ? 'Today' : fmt(m.at, { weekday: 'short', day: 'numeric' }), title: m.title, time: fmt(m.at, { hour: 'numeric', minute: '2-digit' }), sub: m.sub }; });
+    v.noAll = !items.length;
+    var weekEnd = Date.now() + 7 * 86400000;
+    v.weekItems = v.allMeet.filter(function (m, i) { return new Date(items[i].at).getTime() < weekEnd; }).slice(0, 4);
+    v.noWeek = !v.weekItems.length; v.weekCount = v.weekItems.length;
+
+    // e-cells, incubators, demo days
+    v.ecellList = (d.hubs || []).map(function (h) { return { name: h.name, sub: h.sub, label: h.following ? 'Following' : 'Follow', pressed: h.following ? 'true' : 'false', cls: h.following ? 'vx-g' : 'vx-p',
+      toggle: function () { self.run('follow', { hubId: h.id, on: !h.following }, ''); } }; });
+    v.noHubs = !(d.hubs || []).length;
+    v.demoList = (d.demoDays || []).map(function (x) { return { title: x.title, host: x.host, mon: x.mon, n: x.n, when: x.when, venueShown: x.venue ? ' · ' + x.venue : '', lineup: x.lineup.length ? x.lineup : ['Line-up not shared yet'],
+      opts: ['Going', 'Maybe', "Can't go"].map(function (o) { return { t: o, pressed: x.rsvp === o ? 'true' : 'false', pick: function () { self.run('rsvp', { demoDayId: x.id, status: o }, ''); } }; }) }; });
+    v.noDemo = !(d.demoDays || []).length;
+
+    // hero line
+    v.heroLine = (t3.length ? t3.map(function (p) { return p.name; }).join(', ').replace(/, ([^,]*)$/, ' and $1') + (t3.length === 1 ? ' shines' : ' shine') + ' brightest this week. ' : '') +
+      (NEW.length ? NEW.length + (NEW.length === 1 ? ' founder is' : ' founders are') + ' waiting on a reply.' : 'No founder is waiting on you.');
+
+    // profile
+    var up = function (field) { return function (val) { self.run('updateInvestor', { field: field, value: val }); }; };
+    v.meRows = this.rows([
+      { id: 'iname', label: 'Name', value: me.name, save: function (x2) { self.run('setName', { value: x2 }); } },
+      { id: 'headline', label: 'Headline', value: P.headline, ph: 'Angel investor', save: up('headline') },
+      { id: 'icity', label: 'City', value: P.city, save: up('city') },
+      { id: 'background', label: 'Background', value: P.background, long: true, ph: 'What you did before investing', save: up('background') },
+      { id: 'iemail', label: 'Email', value: me.email, type: 'email', save: function (x2) { self.run('setEmail', { value: x2 }); } },
+      { id: 'ilinkedin', label: 'LinkedIn', value: P.linkedin, ph: 'linkedin.com/in/your-name', save: up('linkedin') }]);
+    v.portfolio = (d.portfolio || []).map(function (p) { return { name: p.name, sub: [p.detail, p.year].filter(Boolean).join(' · '), remove: function () { self.run('removePortfolio', { id: p.id }, ''); } }; });
+    v.noPort = !v.portfolio.length;
+    v.pName = mf.pName || ''; v.pDetail = mf.pDetail || ''; v.pYear = mf.pYear || '';
+    v.onPName = setF('pName'); v.onPDetail = setF('pDetail'); v.onPYear = setF('pYear');
+    v.addPortDis = !(mf.pName || '').trim();
+    v.addPort = function () { self.run('addPortfolio', { name: mf.pName, detail: mf.pDetail, year: mf.pYear }).then(function (r) { if (r.ok) self.clearFields(['pName', 'pDetail', 'pYear']); }); };
+    return v;
+  }
+}
+</script>
+</body>
+</html>

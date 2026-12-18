@@ -1,0 +1,1794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Venova landing page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFDF8;font-variation-settings:'SOFT' 100,'WONK' 0}
+.vn-press{transition:transform 0.12s}
+.vn-mini{display:none}
+@media (min-width: 700px){.vn-mini{display:flex;width:96px}}
+#faq{scroll-margin-top:160px}
+.vn-press:active{transform:scale(0.96)}
+a{color:#2E2315}a:hover{color:#6B5A43}
+summary{cursor:pointer}
+.vn-nav{display:flex}
+.vn-menu-btn{display:none}
+@media (max-width: 980px){.vn-nav{display:none}.vn-menu-btn{display:inline-flex}}
+.vn-login{display:inline-flex}
+.vn-trybtn{display:inline-flex}
+@media (max-width: 700px){.vn-trybtn{display:none}}
+@media (max-width: 520px){.vn-login{display:none}}
+.vn-hero{position:sticky;top:0;height:100vh;max-height:980px;overflow:hidden}
+.vn-in{position:relative;height:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head" "stage" "left";gap:10px;padding:90px 16px 16px;max-width:1360px;margin:0 auto}
+.vn-head{grid-area:head;text-align:center}
+.vn-stagebox{grid-area:stage;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vn-stage{width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.vn-left{grid-area:left;text-align:center}
+.vn-right{display:none}
+.vn-q{display:none}
+.vn-cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.vn-chap{align-self:end}
+@media (min-width: 1100px){
+.vn-in{grid-template-columns:284px minmax(0,1fr) 290px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"left head right" "left stage right";column-gap:44px;row-gap:6px;padding:100px 32px 22px}
+.vn-left{text-align:left;align-self:center}
+.vn-right{display:grid;grid-area:right;align-self:center}
+.vn-q{display:block}
+.vn-cta{justify-content:flex-start}
+.vn-chap{align-self:center}
+}
+section{scroll-margin-top:84px}
+.vn-aud{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .25s}
+.vn-aud:hover{transform:translateY(-6px);box-shadow:0 26px 44px -26px rgba(46,35,21,.5);border-color:#F2A33A !important}
+.vn-aud .vn-dot{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vn-aud:hover .vn-dot{transform:scale(1.3)}
+.vn-faq{transition:background-color .2s}
+.vn-faq:hover{background:#F3E5C4 !important}
+.vn-faq[open]{background:#FFF3C4 !important}
+.vn-pr{transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.vn-pr:hover{transform:translateY(-3px);border-top-color:#E9800E !important}
+.vn-pr:hover h3{color:#B35A00}
+.vn-step{transition:border-color .2s,background-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.vn-step:hover{transform:translateY(-2px)}
+.vn-hcard{transition:border-color .25s,box-shadow .25s}
+.vn-hcard:hover{border-color:#F2A33A !important;box-shadow:0 30px 50px -28px rgba(242,163,58,.55) !important}
+.vn-dotbtn{background:transparent;border:0;padding:9px 0;cursor:pointer;display:flex;align-items:center}
+.vn-dotbtn span{transition:width .3s,background-color .3s}
+.vn-dotbtn:hover span{background:#F6C453 !important}
+.vn-pearl{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .25s}
+.vn-pearl:hover,.vn-pearl:focus-visible{transform:scale(1.14)}
+.vn-pearl .vn-tipr{position:absolute;left:42px;top:50%;transform:translate(-6px,-50%);opacity:0;white-space:nowrap;background:#FFFDF8;color:#2E2315;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:13px;font-weight:600;padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.vn-pearl:hover .vn-tipr,.vn-pearl:focus-visible .vn-tipr{opacity:1;transform:translate(0,-50%)}
+.vn-next{transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.vn-next:hover{transform:translate(3px,3px);background:#F6C453 !important}
+.vn-hit{transition:fill-opacity .25s}
+.vc-ch{position:absolute;left:0;top:0;width:1440px;height:800px;transform-origin:0 0;visibility:hidden;color:#2E2315;font-family:'Plus Jakarta Sans',system-ui,sans-serif;pointer-events:none}
+.vc-ch[data-on]>*{pointer-events:auto}
+.vc-ch>.vc-deco,.vc-ch>.vc-veil,.vc-ch>.vc-vline,.vc-ch>.vc-hline,.vc-ch>.vc-dots,.vc-ch>.vc-ringsvg{pointer-events:none !important}
+.vc-ringhit{pointer-events:none}
+.vc-ch[data-on] .vc-ringhit{pointer-events:stroke;cursor:pointer}
+.vc-veil{position:absolute;inset:0;background:radial-gradient(ellipse 60% 56% at 50% 54%,rgba(255,253,248,.8) 0%,rgba(255,253,248,.45) 55%,rgba(255,253,248,0) 100%)}
+.vc-deco{position:absolute;left:0;top:0;overflow:visible}
+.vc-a{position:absolute;margin:0;box-sizing:border-box}
+.vc-eb{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;fill:#B35A00}
+.vc-h{letter-spacing:-.02em;line-height:1.08;text-align:center;color:#2E2315}
+.vc-sub{line-height:1.5;color:#6B5A43;text-align:center;text-wrap:balance}
+.vc-pl{display:block;border-radius:50%;background:radial-gradient(circle at 36% 34%,#FFF3C4 0%,#F6C453 45%,#E9800E 100%);box-shadow:0 0 0 5px rgba(246,196,83,.16);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.vc-col{text-align:center;padding:10px 8px 16px;border-radius:28px;transition:background-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.vc-col:hover,.vc-col:focus-visible{background:rgba(255,250,236,.75);transform:translateY(-4px)}
+.vc-col:hover .vc-pl,.vc-col:focus-visible .vc-pl,.vc-hov:hover .vc-pl,.vc-hov:focus-visible .vc-pl{transform:scale(1.12);box-shadow:0 0 0 8px rgba(246,196,83,.22),0 0 30px rgba(242,163,58,.5)}
+.vc-t3{margin:16px 0 10px;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.vc-rule{display:block;width:28px;height:2px;margin:0 auto 14px;border-radius:2px;background:#F2A33A}
+.vc-list{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.5;color:#6B5A43}
+.vc-list li{text-wrap:balance}
+.vc-list li+li{margin-top:8px}
+.vc-vline{width:1px;background:linear-gradient(180deg,rgba(201,164,114,0),rgba(201,164,114,.55) 20%,rgba(201,164,114,.55) 80%,rgba(201,164,114,0))}
+.vc-hline{height:1px;background:linear-gradient(90deg,rgba(201,164,114,0),rgba(201,164,114,.55) 20%,rgba(201,164,114,.55) 80%,rgba(201,164,114,0))}
+.vc-panel{padding:16px 20px;border-radius:24px;background:rgba(255,253,248,.66);border:1px solid rgba(201,164,114,.42);box-shadow:0 24px 44px -34px rgba(107,90,67,.55)}
+.vc-ptitle{margin:0 0 8px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.vc-psub{margin:-4px 0 12px;font-size:12.5px;line-height:1.5;color:#6B5A43}
+.vc-field{margin-bottom:9px}
+.vc-lab{margin:0 0 5px;font-size:11px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B5A43}
+.vc-segs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:3px;border-radius:12px;background:rgba(239,224,194,.85)}
+.vc-knob{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 4);border-radius:9px;background:radial-gradient(circle at 40% 25%,#FFF3C4 0%,#F6C453 55%,#F2A33A 100%);box-shadow:0 5px 12px -6px rgba(179,90,0,.65);transition:transform .38s cubic-bezier(.3,1.3,.5,1)}
+.vc-seg{position:relative;min-height:32px;padding:0 2px;border:0;background:transparent;font-family:inherit;font-weight:600;font-size:12px;cursor:pointer;transition:color .2s}
+.vc-seg:hover{color:#B35A00 !important}
+.vc-checks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.vc-chk{display:flex;align-items:center;gap:6px;min-height:28px;padding:0 8px;border-radius:9px;border:1.5px solid;font-family:inherit;font-weight:600;font-size:12px;color:#2E2315;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s}
+.vc-chk:hover{border-color:#F2A33A !important}
+.vc-chkdot{width:15px;height:15px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#2E2315}
+.vc-chkl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-chkp{font-size:10.5px;font-weight:700;color:#B35A00}
+.vc-invs{display:flex;flex-direction:column;gap:8px}
+.vc-inv{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;height:44px;box-sizing:border-box;padding:0 10px 0 12px;border-radius:13px;border:1.5px solid;color:#2E2315;text-align:left;font-family:inherit;cursor:pointer;transition:background-color .2s,border-color .2s}
+.vc-inv:hover{border-color:#F2A33A !important}
+.vc-invn{min-width:0;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-chip{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;color:#2E2315}
+.vc-send{width:100%;min-height:44px;margin-top:14px;border-radius:999px;border:0;color:#2E2315;font-family:inherit;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 14px 28px -18px rgba(179,90,0,.7)}
+.vc-legend{display:flex;justify-content:center;gap:4px}
+.vc-leg{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 8px;border-radius:999px;border:1px solid transparent;background:transparent;font-family:inherit;font-weight:700;font-size:12px;color:#2E2315;cursor:pointer;white-space:nowrap;transition:background-color .2s,border-color .2s}
+.vc-leg:hover,.vc-leg[aria-pressed="true"]{background:rgba(255,253,248,.9);border-color:rgba(201,164,114,.6)}
+.vc-legdot{width:9px;height:9px;border-radius:3px}
+.vc-dots{height:0;border-top:2px dotted rgba(185,140,80,.75)}
+.vc-step{position:absolute;top:360px;width:300px;padding:0;border:0;background:transparent;font-family:inherit;color:#2E2315;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center}
+.vc-num{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:#2E2315}
+.vc-step:hover .vc-num{transform:scale(1.08)}
+.vc-stept{display:block;margin-top:16px;font-weight:700;font-size:19px;line-height:1.3;transition:color .25s}
+.vc-stepd{display:block;margin-top:6px;font-size:14.5px;line-height:1.5;color:#6B5A43;text-wrap:balance;transition:opacity .3s}
+.vc-cta{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;background:#2E2315;color:#FFFDF8;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 16px 30px -16px rgba(46,35,21,.7);transition:transform .25s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.vc-cta:hover{transform:translateY(-2px);background:#4A3B26}
+.vc-q{position:absolute;width:320px;height:72px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:0 18px;border-radius:18px;border:1.5px solid;font-family:inherit;text-align:left;color:#2E2315;cursor:pointer;transition:background-color .2s,border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.vc-q:hover{transform:translateY(-2px);border-color:#F2A33A !important}
+.vc-qn{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;flex-shrink:0}
+.vc-qt{font-weight:600;font-size:14.5px;line-height:1.35}
+.vc-body{margin:0;font-size:15.5px;line-height:1.62;color:#6B5A43;text-wrap:pretty}
+.vc-hov{border-radius:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.vc-hov:hover h3{color:#B35A00}
+.vc-nova{box-shadow:0 0 0 7px rgba(246,196,83,.2),0 0 40px rgba(242,163,58,.55)}
+.vc-t4{margin:0 0 4px;font-size:16px;font-weight:700;line-height:1.35;transition:color .2s}
+.vc-small{margin:0;font-size:13.5px;line-height:1.5;color:#6B5A43;text-wrap:balance}
+.vc-ckitem{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;white-space:nowrap}
+.vc-tick{width:18px;height:18px;display:flex;align-items:center;justify-content:center;box-shadow:none}
+.vc-formp{padding:18px 22px 20px}
+.vc-tabs{display:flex;background:#EFE0C2;border-radius:999px;padding:4px;gap:4px}
+.vc-tab{flex:1;min-height:36px;border:0;border-radius:999px;color:#2E2315;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.vc-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.vc-roles{display:flex;justify-content:center;gap:6px}
+.vc-role{min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid;color:#2E2315;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer}
+.vc-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vc-fl{display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.3;font-weight:600;min-width:0}
+.vc-inp{min-height:38px;padding:0 12px;border:1.5px solid #D9C7A8;border-radius:11px;background:#FFFDF8;color:#2E2315;font-family:inherit;font-size:14px;min-width:0}
+.vc-inp:focus-visible{outline:2px solid #F2A33A;outline-offset:1px;border-color:#F2A33A}
+.vc-agree{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.45;color:#6B5A43}
+.vc-agree input{width:16px;height:16px;margin:1px 0 0;accent-color:#B35A00;flex-shrink:0}
+.vc-submit{min-height:42px;border-radius:999px;border:0;background:#2E2315;color:#FFFDF8;font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background-color .2s}
+.vc-submit:hover{background:#4A3B26}
+.vc-note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#F3DC85;font-size:12.5px;line-height:1.4;text-align:center}
+.vc-nav{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,248,.9);border:1px solid rgba(201,164,114,.5);box-shadow:0 16px 32px -18px rgba(46,35,21,.55)}
+.vc-arrow{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2E2315;text-decoration:none;font-size:15px;font-weight:700;transition:background-color .2s,opacity .2s}
+.vc-arrow:hover{background:rgba(243,220,133,.45)}
+.vc-arrow[aria-disabled="true"]{opacity:.25;pointer-events:none}
+.vc-dot{position:relative;width:30px;height:30px;box-sizing:border-box;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:11.5px;color:#6B5A43;border:1.5px solid rgba(185,140,80,.45);transition:background-color .2s,border-color .2s,transform .2s,box-shadow .2s}
+.vc-dot:hover{transform:translateY(-2px);border-color:#F2A33A}
+.vc-dot::after{content:attr(data-label);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:#2E2315;color:#FFFDF8;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.vc-dot:hover::after,.vc-dot:focus-visible::after{opacity:1}
+.vc-ol{position:absolute;left:0;top:0;text-align:center;pointer-events:none;color:#2E2315;white-space:nowrap;opacity:0}
+.vc-ol b{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1}
+.vc-ol span{display:block;margin-top:3px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600}
+.vc-nav[data-cur="0"] .vc-dot[data-k="0"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-nav[data-cur="1"] .vc-dot[data-k="0"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="1"] .vc-dot[data-k="1"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-nav[data-cur="2"] .vc-dot[data-k="0"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="2"] .vc-dot[data-k="1"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="2"] .vc-dot[data-k="2"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-nav[data-cur="3"] .vc-dot[data-k="0"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="3"] .vc-dot[data-k="1"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="3"] .vc-dot[data-k="2"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="3"] .vc-dot[data-k="3"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-nav[data-cur="4"] .vc-dot[data-k="0"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="4"] .vc-dot[data-k="1"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="4"] .vc-dot[data-k="2"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="4"] .vc-dot[data-k="3"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="4"] .vc-dot[data-k="4"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-nav[data-cur="5"] .vc-dot[data-k="0"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="5"] .vc-dot[data-k="1"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="5"] .vc-dot[data-k="2"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="5"] .vc-dot[data-k="3"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="5"] .vc-dot[data-k="4"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
+.vc-nav[data-cur="5"] .vc-dot[data-k="5"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+</style>
+</helmet>
+<div id="top" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2E2315; background: #FFFDF8">
+
+<header style="position: sticky; top: 0; z-index: 20; height: 76px; margin-bottom: -76px; padding: 10px 12px 0; box-sizing: border-box; pointer-events: none">
+<div style="pointer-events: auto; position: relative; max-width: 1240px; height: 56px; margin: 0 auto; padding: 0 10px 0 18px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-radius: 18px; border: 1px solid rgba(217,199,168,0.7); background: linear-gradient(100deg, rgba(246,239,227,0.94) 0%, rgba(251,241,218,0.94) 55%, rgba(248,228,186,0.94) 100%); backdrop-filter: blur(12px); box-shadow: 0 14px 34px -20px rgba(46,35,21,0.45), inset 0 1px 0 rgba(255,255,255,0.7)">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #2E2315; min-height: 44px">
+<span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 70%); box-shadow: 0 0 0 4px #F3DC85"></span>
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em">Venova</span>
+</a>
+<nav aria-label="Main" class="vn-nav" style="gap: 26px; font-size: 15px; font-weight: 500">
+<a href="#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="#pilot" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">For institutions</a>
+<a href="#faq" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">FAQ</a>
+<a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px">
+<a href="#join" onClick="{{goLogin}}" class="vn-login" style="align-items: center; min-height: 44px; padding: 0 12px; font-weight: 600; font-size: 15px; text-decoration: none">Log in</a>
+<a href="#demo" class="vn-trybtn" style="align-items: center; min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1.5px solid #2E2315; box-sizing: border-box; color: #2E2315; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap">Try a match</a>
+<a href="#join" onClick="{{goSignup}}" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 12px; background: #2E2315; color: #FFFDF8; font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap">Get started</a>
+<button type="button" class="vn-menu-btn" aria-label="Menu" aria-expanded="{{menuExpanded}}" onClick="{{toggleMenu}}" style="align-items: center; justify-content: center; width: 44px; height: 44px; border: 1.5px solid #D9C7A8; border-radius: 12px; background: rgba(255,253,248,0.7); color: #2E2315; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h14M3 10h14M3 14h14"></path></svg></button>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Menu" style="position: absolute; left: 0; right: 0; top: 64px; background: #FBF4E6; border: 1px solid rgba(217,199,168,0.7); border-radius: 18px; padding: 6px 18px 12px; display: flex; flex-direction: column; font-size: 16px; font-weight: 500; box-shadow: 0 24px 40px -24px rgba(46,35,21,0.4)">
+<a href="#how" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid #EFE6B8">How it works</a>
+<a href="#demo" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid #EFE6B8">Try a match</a>
+<a href="#pilot" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid #EFE6B8">For institutions</a>
+<a href="#faq" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid #EFE6B8">FAQ</a>
+<a href="#about" onClick="{{closeMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid #EFE6B8">About</a>
+<a href="#join" onClick="{{goLoginMenu}}" style="display: flex; align-items: center; min-height: 48px; text-decoration: none">Log in</a>
+</nav>
+</sc-if>
+</div>
+</header>
+
+<section id="how" ref="{{trackRef}}" style="position: relative; height: {{howH}}; background: {{bg}}">
+<div class="vn-hero" style="background: {{bg}}; color: {{ink}}">
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{starsO}}"><path d="{{starsD}}" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{starsD2}}" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none" opacity="{{twinkle}}"></path></svg>
+<div class="vn-in">
+<div class="vn-head">
+<div style="display: grid; max-width: 760px; margin: 0 auto">
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c1o}}; visibility: {{c1v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">Investor matching for early-stage founders</p>
+<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h1w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h1>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c2o}}; visibility: {{c2v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">01 · Crack it open</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h2w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h2>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c3o}}; visibility: {{c3v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">02 · Readiness</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h3w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h2>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c4o}}; visibility: {{c4v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">03 · Discover</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h4w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h2>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c5o}}; visibility: {{c5v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">04 · Explained</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h5w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h2>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c6o}}; visibility: {{c6v}}">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: {{soft}}">05 · Nova</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(26px, 3.1vw, 46px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance"><sc-for list="{{h6w}}" as="w" hint-placeholder-count="5"><span style="display: inline-block; margin-right: 0.24em; padding: 0 0.05em; opacity: {{w.o}}; transform: translateY({{w.y}}px); background-image: linear-gradient(transparent 66%, {{hlC}} 66%); background-repeat: no-repeat; background-size: {{w.hw}}% 100%">{{w.t}}</span></sc-for></h2>
+</div>
+</div>
+<div role="group" aria-label="Chapters" style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 6px; opacity: {{dotsO}}">
+<button type="button" class="vn-dotbtn" aria-label="Chapter 1" onClick="{{goC1}}"><span style="display: block; height: 6px; width: {{d1w}}px; border-radius: 999px; background: {{d1c}}"></span></button>
+<button type="button" class="vn-dotbtn" aria-label="Chapter 2" onClick="{{goC2}}"><span style="display: block; height: 6px; width: {{d2w}}px; border-radius: 999px; background: {{d2c}}"></span></button>
+<button type="button" class="vn-dotbtn" aria-label="Chapter 3" onClick="{{goC3}}"><span style="display: block; height: 6px; width: {{d3w}}px; border-radius: 999px; background: {{d3c}}"></span></button>
+<button type="button" class="vn-dotbtn" aria-label="Chapter 4" onClick="{{goC4}}"><span style="display: block; height: 6px; width: {{d4w}}px; border-radius: 999px; background: {{d4c}}"></span></button>
+<button type="button" class="vn-dotbtn" aria-label="Chapter 5" onClick="{{goC5}}"><span style="display: block; height: 6px; width: {{d5w}}px; border-radius: 999px; background: {{d5c}}"></span></button>
+<button type="button" class="vn-dotbtn" aria-label="Chapter 6" onClick="{{goC6}}"><span style="display: block; height: 6px; width: {{d6w}}px; border-radius: 999px; background: {{d6c}}"></span></button>
+</div>
+</div>
+<div class="vn-stagebox">
+<div class="vn-stage">
+<dc-import name="Stage" progress="{{p}}" hint-size="100%,100%"></dc-import>
+</div>
+</div>
+<div class="vn-left">
+<div style="display: grid">
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c1o}}; transform: translateX({{l1x}}px); visibility: {{c1v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q1a}}</span><span style="color: #E9800E; opacity: {{q1c}}">|</span><span style="color: transparent">{{q1b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a1o}}">Venova matches early-stage founders with investors by sector, stage and cheque size, and shows both sides why.</p><div class="vn-cta" style="margin-top: 20px">
+<span style="display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 16px 0 8px; border-radius: 999px; background: #F6EFE3; font-size: 14px; font-weight: 600; color: #2E2315">
+<span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 72%); display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2E2315" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v7M3 6.5 6 9.5 9 6.5"></path></svg></span>Scroll to crack the egg</span>
+</div>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c2o}}; transform: translateX({{l2x}}px); visibility: {{c2v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q2a}}</span><span style="color: #E9800E; opacity: {{q2c}}">|</span><span style="color: transparent">{{q2b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a2o}}">A deck, real traction and the team behind it. Add them and investors can finally see what is inside.</p>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c3o}}; transform: translateX({{l3x}}px); visibility: {{c3v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q3a}}</span><span style="color: #E9800E; opacity: {{q3c}}">|</span><span style="color: transparent">{{q3b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a3o}}">Your readiness score fills as you complete your profile. The richer the yolk, the readier you are.</p>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c4o}}; transform: translateX({{l4x}}px); visibility: {{c4v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q4a}}</span><span style="color: #E9800E; opacity: {{q4c}}">|</span><span style="color: transparent">{{q4b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a4o}}">Venova checks each one’s sector, stage and cheque size against yours. The ones who don’t fit fade away.</p>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c5o}}; transform: translateX({{l5x}}px); visibility: {{c5v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q5a}}</span><span style="color: #E9800E; opacity: {{q5c}}">|</span><span style="color: transparent">{{q5b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a5o}}">Every match shows its score and its reasons. A near-miss tells you the one thing to change.</p>
+</div>
+<div class="vn-chap" style="grid-area: 1 / 1; opacity: {{c6o}}; transform: translateX({{l6x}}px); visibility: {{c6v}}">
+<p class="vn-q" style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">You might be wondering</p>
+<p class="vn-q" style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em"><span>{{q6a}}</span><span style="color: #E9800E; opacity: {{q6c}}">|</span><span style="color: transparent">{{q6b}}</span></p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{soft}}; opacity: {{a6o}}">Your best matches, three requests a week, each with a short note, so every one counts.</p><div class="vn-cta" style="margin-top: 20px">
+<a href="#join" onClick="{{goSignup}}" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: #F2A33A; color: #2E2315; font-weight: 600; font-size: 15px; text-decoration: none">Start your profile</a>
+</div>
+</div>
+</div>
+</div>
+<div class="vn-right">
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c1o}}; transform: translateX({{r1x}}px); visibility: {{c1v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">What Venova checks</p>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span>Sector</span><span style="font-weight: 600">35</span></div>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 10px; overflow: hidden"><div style="height: 100%; width: 100%; border-radius: 999px; background: #E9800E"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span>Stage</span><span style="font-weight: 600">25</span></div>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 10px; overflow: hidden"><div style="height: 100%; width: 71%; border-radius: 999px; background: #F2A33A"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span>Cheque size</span><span style="font-weight: 600">25</span></div>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 10px; overflow: hidden"><div style="height: 100%; width: 71%; border-radius: 999px; background: #F6C453"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span>Geography</span><span style="font-weight: 600">5</span></div>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 10px; overflow: hidden"><div style="height: 100%; width: 14%; border-radius: 999px; background: #F3DC85"></div></div>
+<div style="display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px"><span>Readiness</span><span style="font-weight: 600">10</span></div>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 10px; overflow: hidden"><div style="height: 100%; width: 29%; border-radius: 999px; background: #EFE6B8"></div></div>
+<p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: {{soft}}">70 and above is a match. 50 to 69 is a near-miss, with the reason it missed.</p>
+</div>
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c2o}}; transform: translateX({{r2x}}px); visibility: {{c2v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">Your profile</p>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t1bg}}; border: 1.5px solid {{t1bd}}; color: #2E2315">{{t1mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t1c}}; font-weight: 500">Pitch deck</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t1c}}">{{t1s}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t2bg}}; border: 1.5px solid {{t2bd}}; color: #2E2315">{{t2mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t2c}}; font-weight: 500">Traction numbers</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t2c}}">{{t2s}}</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t3bg}}; border: 1.5px solid {{t3bd}}; color: #2E2315">{{t3mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t3c}}; font-weight: 500">Team details</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t3c}}">{{t3s}}</span>
+</div>
+<p style="margin: 10px 0 0; font-size: 13px; color: {{soft}}">{{profileNote}}</p>
+</div>
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c3o}}; transform: translateX({{r3x}}px); visibility: {{c3v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">Readiness score</p>
+<div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1">{{rd}}</span><span style="font-size: 15px; color: {{soft}}">/ 100</span></div>
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; color: {{accentText}}">{{rdWord}}</p>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t4bg}}; border: 1.5px solid {{t4bd}}; color: #2E2315">{{t4mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t4c}}; font-weight: 500">Pitch deck</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t4c}}">+20</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t5bg}}; border: 1.5px solid {{t5bd}}; color: #2E2315">{{t5mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t5c}}; font-weight: 500">Traction</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t5c}}">+20</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t6bg}}; border: 1.5px solid {{t6bd}}; color: #2E2315">{{t6mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t6c}}; font-weight: 500">Team</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t6c}}">+15</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t7bg}}; border: 1.5px solid {{t7bd}}; color: #2E2315">{{t7mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t7c}}; font-weight: 500">Funding ask</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t7c}}">+15</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 14px">
+<span style="width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; background: {{t8bg}}; border: 1.5px solid {{t8bd}}; color: #2E2315">{{t8mk}}</span>
+<span style="flex: 1; min-width: 0; color: {{t8c}}; font-weight: 500">Verified by E-Cell</span>
+<span style="font-size: 13px; font-weight: 600; color: {{t8c}}">+15</span>
+</div>
+</div>
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c4o}}; transform: translateX({{r4x}}px); visibility: {{c4v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">Investor sweep</p>
+<div style="height: 6px; border-radius: 999px; background: {{trackC}}; margin-bottom: 16px; overflow: hidden"><div style="height: 100%; width: {{swp}}%; border-radius: 999px; background: #F2A33A"></div></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; font-size: 14px; align-items: baseline">
+<span>Investors checked</span><span style="font-weight: 600">{{sc}} / 36</span>
+<span>Filtered out</span><span style="font-weight: 600">{{sf}}</span>
+<span>Near-misses</span><span style="font-weight: 600">{{sn}}</span>
+<span style="font-weight: 600">Matches</span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; color: {{accentText}}">{{sm}}</span>
+</div>
+</div>
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c5o}}; transform: translateX({{r5x}}px); visibility: {{c5v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">Top match, line by line</p>
+<p style="margin: 0 0 10px; font-size: 16px; font-weight: 600">Angel network <span style="font-family: Fraunces, Georgia, serif; font-size: 22px; color: {{accentText}}">· 89</span></p>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid {{cardBd}}; font-size: 14px; opacity: {{e1o}}"><span>Sector: any sector</span><span style="font-weight: 600; white-space: nowrap">25 / 35</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid {{cardBd}}; font-size: 14px; opacity: {{e2o}}"><span>Stage: Seed ✓</span><span style="font-weight: 600; white-space: nowrap">25 / 25</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid {{cardBd}}; font-size: 14px; opacity: {{e3o}}"><span>Cheque: ₹40L fits ✓</span><span style="font-weight: 600; white-space: nowrap">25 / 25</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid {{cardBd}}; font-size: 14px; opacity: {{e4o}}"><span>Geography ✓</span><span style="font-weight: 600; white-space: nowrap">5 / 5</span></div>
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid {{cardBd}}; font-size: 14px; opacity: {{e5o}}"><span>Readiness: 85%</span><span style="font-weight: 600; white-space: nowrap">9 / 10</span></div>
+</div>
+<div class="vn-chap vn-hcard" style="grid-area: 1 / 1; opacity: {{c6o}}; transform: translateX({{r6x}}px); visibility: {{c6v}}; background: {{cardBg}}; border: 1px solid {{cardBd}}; border-radius: 20px; padding: 20px 22px; box-shadow: 0 28px 48px -30px rgba(46,35,21,0.45)">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{soft}}">This week</p>
+<div style="display: flex; gap: 8px; margin-bottom: 14px">
+<span style="width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: {{w1bg}}; border: 1.5px solid #F2A33A; color: #2E2315">{{w1mk}}</span>
+<span style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px dashed {{cardBd2}}; box-sizing: border-box"></span>
+<span style="width: 34px; height: 34px; border-radius: 50%; border: 1.5px dashed {{cardBd2}}; box-sizing: border-box"></span>
+</div>
+<p style="margin: 0 0 4px; font-size: 15px; font-weight: 600">{{sentLine}}</p>
+<p style="margin: 0; font-size: 14px; color: {{soft}}">{{leftLine}}</p>
+</div>
+</div>
+</div>
+<sc-if value="{{shellOn}}" hint-placeholder-val="{{false}}">
+<div ref="{{layerRef}}" onMouseMove="{{shellMove}}" onMouseLeave="{{shellLeave}}" onClick="{{shellClick}}" style="position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #1C140B; opacity: 0; visibility: hidden">
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{shStarsO}}"><path d="{{starsD}}" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{starsD2}}" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none" opacity="{{twinkle}}"></path></svg>
+<canvas ref="{{cvRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
+<div ref="{{cloneRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; pointer-events: none; visibility: hidden">
+<sc-if value="{{chOn}}" hint-placeholder-val="{{false}}"><dc-import name="Stage" progress="{{one}}" hint-size="100%,100%"></dc-import></sc-if>
+</div>
+<sc-if value="{{chOn}}" hint-placeholder-val="{{false}}">
+<div class="vc-ch" id="who" data-k="0" role="region" aria-label="Who it's for">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb0" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb0" startOffset="50%" text-anchor="middle">01 · Who it's for</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Built for every side of a first cheque</h2>
+<p class="vc-a vc-sub" style="left: 410px; top: 246px; width: 620px; font-size: 17px">Founders, investors and the institutions that back them each get something different from a match.</p>
+<div class="vc-a vc-col" tabindex="0" style="left: 230px; top: 372px; width: 300px"><span class="vc-pl" aria-hidden="true" style="width: 46px; height: 46px; margin: 0 auto"></span><h3 class="vc-t3">Founders</h3><span class="vc-rule" aria-hidden="true"></span><ul class="vc-list"><li>Investors for your stage and sector</li><li>A readiness score with what to fix</li><li>Honest reasons when it's not a fit</li></ul></div>
+<div class="vc-a vc-col" tabindex="0" style="left: 570px; top: 372px; width: 300px"><span class="vc-pl" aria-hidden="true" style="width: 46px; height: 46px; margin: 0 auto"></span><h3 class="vc-t3">Investors</h3><span class="vc-rule" aria-hidden="true"></span><ul class="vc-list"><li>Fewer requests, each with a note</li><li>Founders verified by their E-Cell</li><li>The match reasons on every request</li></ul></div>
+<div class="vc-a vc-col" tabindex="0" style="left: 910px; top: 372px; width: 300px"><span class="vc-pl" aria-hidden="true" style="width: 46px; height: 46px; margin: 0 auto"></span><h3 class="vc-t3">E-Cells and incubators</h3><span class="vc-rule" aria-hidden="true"></span><ul class="vc-list"><li>Verify startups, invite your investors</li><li>Requests and meetings in one place</li><li>Demo days without spreadsheets</li></ul></div>
+<span class="vc-a vc-vline" aria-hidden="true" style="left: 550px; top: 382px; height: 220px"></span>
+<span class="vc-a vc-vline" aria-hidden="true" style="left: 890px; top: 382px; height: 220px"></span>
+</div>
+<div class="vc-ch" id="demo" data-k="1" role="region" aria-label="Try a match">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb1" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb1" startOffset="50%" text-anchor="middle">02 · Try a match</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 270px; top: 180px; width: 900px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px">Tweak your startup. Watch the scores move.</h2>
+<p class="vc-a vc-sub" style="left: 340px; top: 236px; width: 760px; font-size: 16px">Five sample investors, scored live. Hover the ring to see where every point comes from.</p>
+<div class="vc-a vc-panel" style="left: 130px; top: 284px; width: 340px"><p class="vc-ptitle">Your startup</p><div class="vc-field"><p class="vc-lab">Sector</p><div role="group" aria-label="Sector" class="vc-segs"><span aria-hidden="true" class="vc-knob" style="transform: translateX({{secX}}%)"></span><sc-for list="{{sectorPills2}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press vc-seg" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="color: {{o.fg2}}">{{o.label}}</button></sc-for></div></div><div class="vc-field"><p class="vc-lab">Stage</p><div role="group" aria-label="Stage" class="vc-segs"><span aria-hidden="true" class="vc-knob" style="transform: translateX({{stageX}}%)"></span><sc-for list="{{stagePills2}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press vc-seg" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="color: {{o.fg2}}">{{o.label}}</button></sc-for></div></div><div class="vc-field"><div style="display: flex; justify-content: space-between; align-items: baseline"><p class="vc-lab">Raising</p><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; color: #B35A00">{{askLabel}}</span></div><div role="group" aria-label="Amount you are raising" style="position: relative; height: 40px"><div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 10px; height: 4px; border-radius: 999px; background: #E8D7B5"><div style="height: 100%; width: {{askFill}}%; border-radius: 999px; background: #F2A33A; transition: width .38s cubic-bezier(.3,1.3,.5,1)"></div></div><span aria-hidden="true" style="position: absolute; top: 2px; left: calc(14px + (100% - 28px) * {{askPos}}); width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%); box-shadow: 0 0 0 5px rgba(246,196,83,0.25); transition: left .38s cubic-bezier(.3,1.3,.5,1)"></span><sc-for list="{{askStops}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press" aria-pressed="{{o.pressed}}" aria-label="{{o.aria}}" onClick="{{o.pick}}" style="position: absolute; top: 0; left: calc(14px + (100% - 28px) * {{o.pos}}); width: 52px; margin-left: -26px; height: 40px; padding: 0; border: 0; background: transparent; color: {{o.fg2}}; font-family: inherit; font-weight: 600; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer"><span style="width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: {{o.dot2}}"></span><span>{{o.label}}</span></button></sc-for></div></div><div style="display: flex; align-items: center; gap: 12px"><div aria-hidden="true" style="position: relative; width: 34px; height: 34px; border-radius: 50%; background: {{yolk}}; box-shadow: inset -4px -5px 0 rgba(46,35,21,0.12), 0 0 0 4px rgba(246,196,83,0.18); transition: background-color .4s; flex-shrink: 0"></div><div style="flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; font-size: 14px">Readiness</span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px">{{readiness}}<span style="font-family: inherit; font-size: 11px; color: #6B5A43">/100</span></span></div></div><div class="vc-checks"><sc-for list="{{checks}}" as="c" hint-placeholder-count="6"><button type="button" class="vc-press vc-chk" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" title="{{c.label}}" style="border-color: {{c.bd2}}; background: {{c.bg2}}"><span class="vc-chkdot" style="background: {{c.dot2}}">{{c.mk}}</span><span class="vc-chkl">{{c.label2}}</span><span class="vc-chkp">+{{c.pts}}</span></button></sc-for></div></div>
+<div class="vc-a vc-panel" style="left: 970px; top: 284px; width: 340px"><p class="vc-ptitle">Investors</p><p class="vc-psub">{{summary}}</p><div class="vc-invs"><sc-for list="{{investors2}}" as="v" hint-placeholder-count="5"><button type="button" class="vc-press vc-inv" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="border-color: {{v.bd}}; background: {{v.bg}}"><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 19px; color: {{v.scoreC}}">{{v.score}}</span><span class="vc-invn">{{v.name}}</span><span class="vc-chip" style="background: {{v.chipBg}}">{{v.status}}</span></button></sc-for></div><button type="button" class="vc-press vc-send" onClick="{{sendRequest}}" disabled="{{reqDisabled}}" style="background: {{reqBg}}">{{reqLabel}}</button></div>
+<div class="vc-a" style="left: 510px; top: 288px; width: 420px; text-align: center"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 21px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sel.name}}</p><p style="margin: 4px 0 0; font-size: 13px; color: #6B5A43">{{sel.line}}</p></div>
+<svg class="vc-a vc-ringsvg" aria-hidden="false" width="1440" height="800" viewBox="0 0 1440 800" style="left: 0; top: 0; overflow: visible"><sc-for list="{{ring}}" as="z" hint-placeholder-count="5"><path d="{{z.d}}" fill="none" stroke="#2E2315" stroke-width="27" stroke-opacity="{{z.on}}" style="pointer-events: none; transition: stroke-opacity .2s"></path><path d="{{z.d}}" fill="none" stroke="#EFE0C2" stroke-width="22" style="pointer-events: none"></path><path d="{{z.d}}" fill="none" stroke="{{z.color}}" stroke-width="22" pathLength="100" stroke-dasharray="{{z.dash}}" style="pointer-events: none; transition: stroke-dasharray .5s cubic-bezier(.3,1.3,.5,1)"></path><path class="vc-ringhit" d="{{z.d}}" fill="none" stroke="transparent" stroke-width="40" onMouseEnter="{{z.pick}}" onClick="{{z.pick}}"><title>{{z.short}}</title></path></sc-for><line x1="720.0" y1="383.0" x2="720.0" y2="349.0" stroke="#2E2315" stroke-width="2" stroke-linecap="round"></line><text x="720.0" y="402.0" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6B5A43">50</text><line x1="796.9" y1="422.2" x2="824.4" y2="402.2" stroke="#2E2315" stroke-width="2" stroke-linecap="round"></line><text x="784.7" y="435.0" text-anchor="middle" style="font-size: 11px; font-weight: 700; fill: #6B5A43">70</text></svg>
+<div class="vc-a" style="left: 620px; top: 436px; width: 200px; text-align: center; pointer-events: none"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 60px; line-height: 1; color: {{sel.scoreC}}">{{sel.score}}</p><p style="margin: 10px 0 0"><span class="vc-chip" style="background: {{sel.chipBg}}; font-size: 12.5px; padding: 4px 12px">{{sel.status}}</span></p></div>
+<div class="vc-a" style="left: 500px; top: 608px; width: 440px"><div class="vc-legend"><sc-for list="{{ring}}" as="z" hint-placeholder-count="5"><button type="button" class="vc-press vc-leg" aria-pressed="{{z.pressed}}" onMouseEnter="{{z.pick}}" onClick="{{z.pick}}"><span class="vc-legdot" style="background: {{z.color}}"></span>{{z.short}} <span style="color: #6B5A43; font-weight: 500">{{z.pts}}</span></button></sc-for></div></div>
+<p class="vc-a" role="status" style="left: 500px; top: 648px; width: 440px; font-size: 13.5px; line-height: 1.5; text-align: center; color: #4A3B26"><strong>{{focus.title}}</strong> · {{focus.text}}</p>
+</div>
+<div class="vc-ch" id="pilot" data-k="2" role="region" aria-label="For institutions">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb2" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb2" startOffset="50%" text-anchor="middle">03 · For institutions</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Bring Venova to your E-Cell</h2>
+<p class="vc-a vc-sub" style="left: 410px; top: 246px; width: 620px; font-size: 17px">Free for one semester. We set up your startups; you invite the investors who already come to your pitch nights.</p>
+<span class="vc-a vc-dots" aria-hidden="true" style="left: 380px; top: 391px; width: 680px"></span>
+<sc-for list="{{pSteps}}" as="q" hint-placeholder-count="3"><button type="button" class="vc-press vc-step" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" onMouseEnter="{{q.pick}}" style="left: {{q.x}}px"><span class="vc-pl vc-num" style="box-shadow: {{q.glow}}">{{q.n}}</span><span class="vc-stept" style="color: {{q.tc}}">{{q.t}}</span><span class="vc-stepd" style="opacity: {{q.dO}}">{{q.d}}</span></button></sc-for>
+<div class="vc-a" style="left: 510px; top: 588px; width: 420px; text-align: center"><a href="#join" onClick="{{goInstitution}}" class="vc-cta">Join the pilot <span aria-hidden="true">→</span></a><p style="margin: 12px 0 0; font-size: 13px; color: #6B5A43">Free for one semester. No card needed.</p></div>
+</div>
+<div class="vc-ch" id="faq" data-k="3" role="region" aria-label="Questions">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb3" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb3" startOffset="50%" text-anchor="middle">04 · Questions</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Questions, answered</h2>
+<p class="vc-a vc-sub" style="left: 410px; top: 246px; width: 620px; font-size: 16px">Pick a question. Its answer opens below.</p>
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><button type="button" class="vc-press vc-q" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" onMouseEnter="{{q.pick}}" style="left: {{q.x}}px; top: {{q.y}}px; border-color: {{q.bd}}; background: {{q.bg}}"><span class="vc-qn" style="color: {{q.nc}}">{{q.n}}</span><span class="vc-qt">{{q.q}}</span></button></sc-for>
+<span class="vc-a vc-hline" aria-hidden="true" style="left: 660px; top: 486px; width: 120px"></span>
+<div class="vc-a" role="status" style="left: 340px; top: 510px; width: 760px; text-align: center"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">{{faqA.q}}</p><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #4A3B26">{{faqA.a}}</p></div>
+</div>
+<div class="vc-ch" id="about" data-k="4" role="region" aria-label="About Venova">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb4" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb4" startOffset="50%" text-anchor="middle">05 · About Venova</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 270px; top: 176px; width: 900px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px">Started at a hackathon.<br>Built for the founders around us.</h2>
+<div class="vc-a" style="left: 230px; top: 300px; width: 440px"><p class="vc-lab" style="margin-bottom: 10px">Our story</p><p class="vc-body">Venova began as our entry to <strong style="color: #2E2315">Hackatopia 2K26</strong>, a 24-hour national-level hackathon, where it was shortlisted in the online round. We kept building it for the founders, investors and E-Cells around us, starting in Mumbai.</p><p class="vc-body" style="margin-top: 12px">Investor lists are easy to find. Knowing which investors fit your startup, and why the others keep saying no, is not. That gap is the whole product.</p></div>
+<div class="vc-a vc-hov" tabindex="0" style="left: 770px; top: 300px; width: 440px"><p class="vc-lab" style="margin-bottom: 10px">Why “Venova”</p><div style="display: flex; align-items: center; gap: 16px"><span class="vc-pl vc-nova" aria-hidden="true" style="width: 52px; height: 52px; flex-shrink: 0"></span><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em">Venture <span style="color: #E9800E">+</span> nova</p></div><p class="vc-body" style="margin-top: 14px">In astronomy, a nova is a star that suddenly flares many times brighter than before. We named Venova after that moment: when a new venture finally gets seen by the right people.</p></div>
+<span class="vc-a vc-vline" aria-hidden="true" style="left: 720px; top: 306px; height: 196px"></span>
+<span class="vc-a vc-hline" aria-hidden="true" style="left: 230px; top: 548px; width: 980px"></span>
+<div class="vc-a vc-hov" tabindex="0" style="left: 240px; top: 574px; width: 280px; text-align: center"><span class="vc-pl" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 auto 10px"></span><h3 class="vc-t4">Every match is explained</h3><p class="vc-small">The score, the reasons, and the one thing to fix.</p></div>
+<div class="vc-a vc-hov" tabindex="0" style="left: 580px; top: 574px; width: 280px; text-align: center"><span class="vc-pl" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 auto 10px"></span><h3 class="vc-t4">Fewer, better requests</h3><p class="vc-small">Three a week, each with a note worth opening.</p></div>
+<div class="vc-a vc-hov" tabindex="0" style="left: 920px; top: 574px; width: 280px; text-align: center"><span class="vc-pl" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 auto 10px"></span><h3 class="vc-t4">Never a cut of your raise</h3><p class="vc-small">No fees on capital, no shares, no holding money.</p></div>
+</div>
+<div class="vc-ch" id="join" data-k="5" role="region" aria-label="Get started">
+<div class="vc-veil" aria-hidden="true"></div>
+<svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb5" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb5" startOffset="50%" text-anchor="middle">06 · Get started</textPath></text></svg>
+<h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Your first match is one profile away.</h2>
+<p class="vc-a vc-sub" style="left: 340px; top: 240px; width: 760px; font-size: 16px">Pilot institutions verify their members, so everyone you meet is who they say they are.</p>
+<div class="vc-a" style="left: 270px; top: 284px; width: 900px; display: flex; justify-content: center; gap: 28px"><span class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Free for founders and investors</span><span class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Your deck stays private</span><span class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Verified through your E-Cell</span></div>
+<div class="vc-a vc-panel vc-formp" style="left: 470px; top: 326px; width: 500px"><div class="vc-tabs"><button type="button" onClick="{{showSignup}}" aria-pressed="{{signupPressed}}" class="vc-tab" style="background: {{signupTabBg}}">Sign up</button><button type="button" onClick="{{showLogin}}" aria-pressed="{{loginPressed}}" class="vc-tab" style="background: {{loginTabBg}}">Log in</button></div><sc-if value="{{isSignup}}" hint-placeholder-val="{{true}}"><form onSubmit="{{submit}}" class="vc-form"><div role="group" aria-label="I am joining as" class="vc-roles"><sc-for list="{{rolePills}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" class="vc-role" style="border-color: {{o.bd}}; background: {{o.bg}}">{{o.label}}</button></sc-for></div><div class="vc-grid2"><label class="vc-fl">Full name<input type="text" autocomplete="name" class="vc-inp"></label><label class="vc-fl">Email<input type="email" autocomplete="email" class="vc-inp"></label><label class="vc-fl">Password<input type="password" autocomplete="new-password" class="vc-inp"></label><label class="vc-fl">{{roleField}}<input type="text" placeholder="{{rolePlaceholder}}" class="vc-inp"></label></div><label class="vc-agree"><input type="checkbox"><span>I agree to the <a href="#footer">Terms</a> and <a href="#footer">Privacy Policy</a>, and to Venova using my profile to make matches.</span></label><button type="submit" class="vc-press vc-submit">Create account</button></form></sc-if><sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}"><form onSubmit="{{submit}}" class="vc-form"><div class="vc-grid2"><label class="vc-fl">Email<input type="email" autocomplete="email" class="vc-inp"></label><label class="vc-fl">Password<input type="password" autocomplete="current-password" class="vc-inp"></label></div><a href="#join" style="align-self: center; font-size: 13px; font-weight: 600; color: #2E2315">Forgot password?</a><button type="submit" class="vc-press vc-submit">Log in</button></form></sc-if><sc-if value="{{noteOn}}" hint-placeholder-val="{{false}}"><p role="status" class="vc-note">This is a design preview. Accounts open when the pilot launches.</p></sc-if></div>
+</div>
+</sc-if>
+<div ref="{{introRef}}" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 104px 24px 120px; text-align: center; pointer-events: none; opacity: 0; background: linear-gradient(180deg, rgba(28,20,11,0.92) 0%, rgba(28,20,11,0.7) 55%, rgba(28,20,11,0) 100%)">
+<p style="margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #F3DC85">Chamber by chamber</p>
+<p style="margin: 0 auto 12px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; color: #FFFDF8">Now watch it grow.</p>
+<p style="margin: 0 auto; max-width: 560px; font-size: 17px; line-height: 1.55; color: #EFE6B8">A nautilus outgrows each chamber and builds a bigger one. Startups do the same. Here are the six chambers between your idea and your first cheque.</p>
+</div>
+<div ref="{{outroRef}}" style="position: absolute; left: 0; right: 0; top: 0; z-index: 5; padding: 100px 24px 0; text-align: center; pointer-events: none; opacity: 0">
+<p style="margin: 0 auto 10px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(28px, 3vw, 42px); line-height: 1.1; letter-spacing: -0.02em; color: #FFFDF8">Six chambers. One first cheque.</p>
+<p style="margin: 0 auto 18px; max-width: 520px; font-size: 16px; line-height: 1.55; color: #EFE6B8">Click any chamber to step back into it, or start growing your own.</p>
+<a href="#join" onClick="{{goSignup}}" class="vn-press" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #F2A33A; color: #2E2315; font-weight: 600; font-size: 15px; text-decoration: none; pointer-events: none">Start your profile</a>
+</div>
+<nav ref="{{railRef}}" class="vc-nav" aria-label="Chambers">
+<a class="vc-arrow" data-dir="prev" href="#who" aria-label="Previous chamber">‹</a>
+<a href="#who" class="vc-dot" data-k="0" data-label="Who it's for" aria-label="Chamber 1: Who it's for">01</a>
+<a href="#demo" class="vc-dot" data-k="1" data-label="Try a match" aria-label="Chamber 2: Try a match">02</a>
+<a href="#pilot" class="vc-dot" data-k="2" data-label="For institutions" aria-label="Chamber 3: For institutions">03</a>
+<a href="#faq" class="vc-dot" data-k="3" data-label="Questions" aria-label="Chamber 4: Questions">04</a>
+<a href="#about" class="vc-dot" data-k="4" data-label="About us" aria-label="Chamber 5: About us">05</a>
+<a href="#join" class="vc-dot" data-k="5" data-label="Get started" aria-label="Chamber 6: Get started">06</a>
+<a class="vc-arrow" data-dir="next" href="#demo" aria-label="Next chamber">›</a>
+</nav>
+<div ref="{{olRef}}" aria-hidden="true" style="position: absolute; inset: 0; z-index: 4; pointer-events: none"><div class="vc-ol" data-k="0"><b>01</b><span>Who it's for</span></div><div class="vc-ol" data-k="1"><b>02</b><span>Try a match</span></div><div class="vc-ol" data-k="2"><b>03</b><span>For institutions</span></div><div class="vc-ol" data-k="3"><b>04</b><span>Questions</span></div><div class="vc-ol" data-k="4"><b>05</b><span>About us</span></div><div class="vc-ol" data-k="5"><b>06</b><span>Get started</span></div></div>
+<div ref="{{tipRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; opacity: 0; transform: translate(-9999px, 0); padding: 8px 14px; border-radius: 999px; background: #FFFDF8; color: #2E2315; font-size: 13px; font-weight: 600; white-space: nowrap; box-shadow: 0 12px 26px -12px rgba(0,0,0,0.6); transition: opacity .2s"></div>
+</div>
+</sc-if>
+</div>
+</section>
+
+
+
+<sc-if value="{{flatOn}}" hint-placeholder-val="{{true}}">
+<section id="who" style="background: #F6EFE3; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="text-align: center; max-width: 720px; margin: 0 auto 48px">
+<h2 style="margin: 0 0 12px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; letter-spacing: -0.02em; text-wrap: balance">Built for every side of a first cheque</h2>
+<p style="margin: 0; font-size: 18px; color: #6B5A43">Founders, investors and the institutions that back them each get something different from a match.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px">
+<div class="vn-aud" style="background: #FFFDF8; border: 1px solid #EFE6B8; border-radius: 20px; padding: 32px">
+<span aria-hidden="true" class="vn-dot" style="display: block; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 72%); margin-bottom: 20px"></span>
+<h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 600">Founders</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #6B5A43">
+<li>A short list of investors who fund your stage and sector</li>
+<li>A readiness score with a checklist of what to fix</li>
+<li>Honest reasons when an investor isn't a fit yet</li>
+</ul>
+</div>
+<div class="vn-aud" style="background: #FFFDF8; border: 1px solid #EFE6B8; border-radius: 20px; padding: 32px">
+<span aria-hidden="true" class="vn-dot" style="display: block; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F3DC85 0%, #F6C453 72%); margin-bottom: 20px"></span>
+<h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 600">Investors</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #6B5A43">
+<li>Fewer, better-fit requests, each with a founder's note</li>
+<li>Verified founders, vouched for by their institution</li>
+<li>The match reasons on every request you open</li>
+</ul>
+</div>
+<div class="vn-aud" style="background: #FFFDF8; border: 1px solid #EFE6B8; border-radius: 20px; padding: 32px">
+<span aria-hidden="true" class="vn-dot" style="display: block; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F3DC85 72%); margin-bottom: 20px"></span>
+<h3 style="margin: 0 0 12px; font-size: 22px; font-weight: 600">E-Cells and incubators</h3>
+<ul style="margin: 0; padding-left: 20px; font-size: 16px; line-height: 1.7; color: #6B5A43">
+<li>Verify your startups and invite your investor network</li>
+<li>One dashboard for requests, replies and meetings</li>
+<li>Run demo days without spreadsheets</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="demo" style="padding: 48px 24px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 40px; margin-bottom: 20px">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6B5A43">Try a match</p>
+<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; letter-spacing: -0.02em">Tweak your startup. Watch the scores move.</h2>
+</div>
+<p style="flex: 0 1 340px; min-width: 0; margin: 0; font-size: 14px; line-height: 1.55; color: #6B5A43">Five sample investors, scored live. Tap or hover any part of the score bar to see why it earned those points.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+
+<div style="flex: 5 1 340px; min-width: 0; background: #2E2315; color: #FFFDF8; border-radius: 24px; padding: 20px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px">Your startup</p>
+<div>
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #EFE6B8">Sector</p>
+<div role="group" aria-label="Sector" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: #3D2F1D">
+<span aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 10px; background: #F6C453; transform: translateX({{secX}}%); transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.5, 1)"></span>
+<sc-for list="{{sectorPills}}" as="o" hint-placeholder-count="4">
+<button type="button" class="vn-press" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="position: relative; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{o.fg}}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: color 0.2s">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #EFE6B8">Stage</p>
+<div role="group" aria-label="Stage" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px; border-radius: 14px; background: #3D2F1D">
+<span aria-hidden="true" style="position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 10px; background: #F6C453; transform: translateX({{stageX}}%); transition: transform 0.38s cubic-bezier(0.3, 1.3, 0.5, 1)"></span>
+<sc-for list="{{stagePills}}" as="o" hint-placeholder-count="4">
+<button type="button" class="vn-press" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="position: relative; min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: {{o.fg}}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; transition: color 0.2s">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 4px">
+<p style="margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #EFE6B8">Raising</p>
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; color: #F6C453">{{askLabel}}</span>
+</div>
+<div role="group" aria-label="Amount you are raising" style="position: relative; height: 52px">
+<div aria-hidden="true" style="position: absolute; left: 16px; right: 16px; top: 14px; height: 4px; border-radius: 999px; background: #3D2F1D"><div style="height: 100%; width: {{askFill}}%; border-radius: 999px; background: #F6C453; transition: width 0.38s cubic-bezier(0.3, 1.3, 0.5, 1)"></div></div>
+<span aria-hidden="true" style="position: absolute; top: 6px; left: calc(16px + (100% - 32px) * {{askPos}}); width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #F6C453; box-shadow: 0 0 0 5px rgba(246,196,83,0.22); transition: left 0.38s cubic-bezier(0.3, 1.3, 0.5, 1)"></span>
+<sc-for list="{{askStops}}" as="o" hint-placeholder-count="4">
+<button type="button" class="vn-press" aria-pressed="{{o.pressed}}" aria-label="{{o.aria}}" onClick="{{o.pick}}" style="position: absolute; top: 0; left: calc(16px + (100% - 32px) * {{o.pos}}); width: 60px; margin-left: -30px; height: 52px; padding: 0; border: 0; background: transparent; color: {{o.fg}}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer"><span style="width: 8px; height: 8px; margin-top: 12px; border-radius: 50%; background: {{o.dot}}"></span><span>{{o.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px">
+<div aria-hidden="true" style="position: relative; width: 48px; height: 48px; border-radius: 50%; background: {{yolk}}; box-shadow: inset -5px -7px 0 rgba(46,35,21,0.12); transition: background-color 0.4s; flex-shrink: 0"><span style="position: absolute; left: 10px; top: 9px; width: 11px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.65); transform: rotate(-30deg)"></span></div>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-weight: 600; font-size: 15px">Readiness</span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">{{readiness}}<span style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #EFE6B8"> / 100</span></span></div>
+<div style="height: 6px; border-radius: 999px; background: #3D2F1D; margin-top: 6px; overflow: hidden"><div style="height: 100%; width: {{readiness}}%; border-radius: 999px; background: {{yolk}}; transition: width 0.45s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.4s"></div></div>
+<p style="margin: 6px 0 0; font-size: 13px; color: #EFE6B8">{{readinessWord}}</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="6">
+<button type="button" class="vn-press" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid {{c.bd}}; background: {{c.bg}}; color: #FFFDF8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 500; font-size: 13px; text-align: left; cursor: pointer; transition: background-color 0.2s, border-color 0.2s">
+<span style="width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{c.dotBg}}; color: #2E2315; transition: background-color 0.2s">{{c.mk}}</span>
+<span style="flex: 1; min-width: 0">{{c.label}}</span>
+<span style="font-size: 12px; font-weight: 600; color: #F6C453">+{{c.pts}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="flex: 7 1 480px; min-width: 0; background: #FFFDF8; border: 1px solid #EFE6B8; border-radius: 24px; padding: 22px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 30px 60px -40px rgba(46,35,21,0.35)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="min-width: 0">
+<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -0.01em">{{sel.name}}</h3>
+<p style="margin: 3px 0 0; font-size: 13px; color: #6B5A43">{{sel.line}}</p>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0">
+<span style="padding: 4px 10px; border-radius: 999px; background: {{sel.chipBg}}; font-size: 12px; font-weight: 700">{{sel.status}}</span>
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1; color: {{sel.scoreC}}">{{sel.score}}</span>
+</div>
+</div>
+<div aria-hidden="true" style="position: relative; height: 10px; border-radius: 999px; background: #F6EFE3; margin-bottom: 14px">
+<div style="height: 100%; width: {{sel.score}}%; border-radius: 999px; background: {{sel.barC}}; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.3s"></div>
+<span style="position: absolute; left: 50%; top: -3px; width: 2px; height: 16px; background: #6B5A43"></span>
+<span style="position: absolute; left: 50%; top: 15px; transform: translateX(calc(-100% - 4px)); font-size: 11px; font-weight: 600; color: #6B5A43; white-space: nowrap">near-miss 50</span>
+<span style="position: absolute; left: 70%; top: -3px; width: 2px; height: 16px; background: #2E2315"></span>
+<span style="position: absolute; left: 70%; top: 15px; transform: translateX(4px); font-size: 11px; font-weight: 700; white-space: nowrap">70 match</span>
+</div>
+<div style="display: flex; gap: 4px">
+<sc-for list="{{sel.segs}}" as="g" hint-placeholder-count="5">
+<button type="button" class="vn-press" aria-pressed="{{g.pressed}}" aria-label="{{g.aria}}" onClick="{{g.pick}}" onMouseEnter="{{g.pick}}" style="flex: {{g.max}} 1 0; min-width: 0; padding: 4px 0 0; border: 0; background: transparent; color: #2E2315; text-align: left; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">
+<span style="display: block; height: 20px; border-radius: 7px; background: #F6EFE3; overflow: hidden; box-shadow: {{g.ring}}; transition: box-shadow 0.2s"><span style="display: block; height: 100%; width: {{g.pct}}%; background: {{g.color}}; border-radius: 7px; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span>
+<span style="display: block; margin-top: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden">{{g.short}}</span>
+<span style="display: block; font-size: 12px; color: #6B5A43; white-space: nowrap; overflow: hidden">{{g.pts}}/{{g.max}}</span>
+</button>
+</sc-for>
+</div>
+<div role="status" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 14px; border-radius: 14px; background: #F6EFE3; font-size: 14px; line-height: 1.5">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 5px; border-radius: 3px; flex-shrink: 0; background: {{focus.color}}"></span>
+<span><strong>{{focus.title}}</strong> · {{focus.text}}</span>
+</div>
+<div>
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #6B5A43">{{summary}}</p>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{investors}}" as="v" hint-placeholder-count="5">
+<button type="button" class="vn-press" onClick="{{v.pick}}" aria-pressed="{{v.pressed}}" style="display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; min-height: 44px; padding: 4px 10px; border-radius: 12px; border: 1.5px solid {{v.bd}}; background: {{v.bg}}; color: #2E2315; text-align: left; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s, border-color 0.2s">
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; color: {{v.scoreC}}">{{v.score}}</span>
+<span style="min-width: 0; font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{v.name}}</span>
+<span aria-hidden="true" class="vn-mini" style="gap: 2px; height: 6px"><span style="flex: 35 1 0; min-width: 0; background: #F6EFE3; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{v.m1}}%; background: #E9800E; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span><span style="flex: 25 1 0; min-width: 0; background: #F6EFE3; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{v.m2}}%; background: #F2A33A; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span><span style="flex: 25 1 0; min-width: 0; background: #F6EFE3; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{v.m3}}%; background: #F6C453; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span><span style="flex: 5 1 0; min-width: 0; background: #F6EFE3; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{v.m4}}%; background: #D9A441; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span><span style="flex: 10 1 0; min-width: 0; background: #F6EFE3; border-radius: 3px; overflow: hidden"><span style="display: block; height: 100%; width: {{v.m5}}%; background: #B35A00; transition: width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1)"></span></span></span>
+<span style="padding: 3px 10px; border-radius: 999px; background: {{v.chipBg}}; font-size: 12px; font-weight: 700; white-space: nowrap; text-align: center">{{v.status}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<button type="button" class="vn-press" onClick="{{sendRequest}}" disabled="{{reqDisabled}}" style="min-height: 46px; border-radius: 999px; border: 0; background: {{reqBg}}; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; transition: background-color 0.2s">{{reqLabel}}</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="pilot" style="padding: 0 24px 96px">
+<div style="max-width: 1200px; margin: 0 auto; background: {{pil.bg}}; color: {{pil.fg}}; border-radius: 28px; padding: {{pil.pad}}; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{pil.eye}}">For E-Cells and incubators</p>
+<h2 style="margin: 0 0 12px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; letter-spacing: -0.02em">Bring Venova to your E-Cell</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: {{pil.sub}}">Free for one semester. We set up your startups; you invite the investors who already come to your pitch nights.</p>
+<div role="group" aria-label="How the pilot works" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
+<sc-for list="{{pilotSteps}}" as="q" hint-placeholder-count="3">
+<button type="button" class="vn-step" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" style="flex: 1 1 170px; min-width: 0; text-align: left; padding: 12px 14px; border-radius: 14px; border: 1.5px solid {{q.bd}}; background: {{q.bg}}; color: {{pil.fg}}; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; cursor: pointer">
+<span style="display: block; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 14px; color: {{q.num}}">{{q.n}}</span>
+<span style="display: block; font-weight: 600; font-size: 15px; margin-top: 2px">{{q.t}}</span>
+<span style="display: block; font-size: 13px; line-height: 1.45; margin-top: {{q.dm}}; color: {{pil.sub}}; opacity: {{q.dO}}; max-height: {{q.dH}}; overflow: hidden; transition: opacity .25s, max-height .3s, margin-top .3s">{{q.d}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<a href="#join" onClick="{{goInstitution}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #F2A33A; color: #2E2315; font-weight: 600; font-size: 16px; text-decoration: none">Join the pilot</a>
+</div>
+</section>
+
+<section id="faq" style="padding: 0 24px 96px">
+<div style="max-width: 800px; margin: 0 auto">
+<h2 style="margin: 0 0 32px; text-align: center; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; letter-spacing: -0.02em">Questions, answered</h2>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">Is Venova free?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">Yes for founders and investors. E-Cells and incubators get a free pilot semester, then pay for the cohort dashboard and demo-day tools.</p>
+</details>
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">Does Venova take a cut of the money I raise?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">No. Venova never holds money, offers shares or charges a fee on capital raised. It introduces you; the deal is between you and the investor.</p>
+</details>
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">How is a match score worked out?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">Sector is worth up to 35 points, stage 25, cheque size 25, geography 5 and your readiness score 10. Every point is shown, so you always know why.</p>
+</details>
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">Who can see my pitch deck?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">Only investors you send a request to, or who accept one from you. You can delete your account and data at any time.</p>
+</details>
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">Why only three requests a week?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">So every request is considered. Investors keep opening requests when each one comes with a reason and a note.</p>
+</details>
+<details class="vn-faq" style="background: #F6EFE3; border-radius: 16px; padding: 0 24px">
+<summary style="padding: 18px 0; font-weight: 600; font-size: 17px">Who can join as an investor?</summary>
+<p style="margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: #6B5A43">Angels, angel-network members and representatives of funds, who confirm this when they sign up.</p>
+</details>
+</div>
+</div>
+</section>
+
+<section id="about" style="background: #F6EFE3; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: stretch">
+<div style="flex: 7 1 460px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6B5A43">About Venova</p>
+<h2 style="margin: 0 0 20px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance">Started at a hackathon. Built for the founders around us.</h2>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.65; color: #6B5A43; max-width: 620px">
+<p style="margin: 0">Venova began as our entry to Hackatopia 2K26, a 24-hour national-level hackathon, where it was shortlisted in the online round. We kept building it afterwards for the founders, investors and E-Cells around us, starting in Mumbai.</p>
+<p style="margin: 0">Investor lists are easy to find. Knowing which investors actually fit your startup, and why the others keep saying no, is not. That gap is the whole product.</p>
+</div>
+</div>
+<div style="flex: 5 1 340px; min-width: 0; background: #2E2315; color: #FFFDF8; border-radius: 24px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F3DC85">Why “Venova”</p>
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%); box-shadow: 0 0 0 6px rgba(246,196,83,0.18), 0 0 40px rgba(242,163,58,0.55)"></span>
+</div>
+<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em">Venture <span style="color: #F6C453">+</span> nova</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #EFE6B8">In astronomy, a nova is a star that suddenly flares many times brighter than before. We named Venova after that moment: when a new venture finally gets seen by the right people.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px">
+<div class="vn-pr" style="border-top: 2px solid #2E2315; padding-top: 18px">
+<h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Every match is explained</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6B5A43">You see the score, the reasons behind it and the one thing to fix when an investor is almost a fit.</p>
+</div>
+<div class="vn-pr" style="border-top: 2px solid #2E2315; padding-top: 18px">
+<h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Fewer, better requests</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6B5A43">Three requests a week, each with a note. Investors open them because they are worth opening.</p>
+</div>
+<div class="vn-pr" style="border-top: 2px solid #2E2315; padding-top: 18px">
+<h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 700">Never a cut of your raise</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #6B5A43">Venova introduces people. It never holds money, offers shares or charges a fee on what you raise.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="join" style="background: #FFFDF8; padding: 96px 24px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6B5A43">Get started</p>
+<h2 style="margin: 0 0 16px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Your first match is one profile away.</h2>
+<p style="margin: 0 0 28px; font-size: 18px; line-height: 1.6; color: #6B5A43">Pilot institutions verify their members, so everyone you meet on Venova is who they say they are.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 16px">
+<li style="display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg>Free for founders and investors</li>
+<li style="display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg>Your deck stays private until you send a request</li>
+<li style="display: flex; align-items: center; gap: 12px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#B35A00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg>Verified through your E-Cell or incubator</li>
+</ul>
+</div>
+<div style="flex: 1 1 420px; max-width: 500px; min-width: 0; background: #FFFDF8; border: 1px solid #EFE6B8; border-radius: 24px; padding: 32px; box-sizing: border-box; box-shadow: 0 30px 60px -36px rgba(46,35,21,0.3)">
+<div style="display: flex; background: #F6EFE3; border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 24px">
+<button type="button" onClick="{{showSignup}}" aria-pressed="{{signupPressed}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{signupTabBg}}; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Sign up</button>
+<button type="button" onClick="{{showLogin}}" aria-pressed="{{loginPressed}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: {{loginTabBg}}; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Log in</button>
+</div>
+<sc-if value="{{isSignup}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 16px">
+<div role="group" aria-label="I am joining as">
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600">I'm joining as</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{rolePills}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1.5px solid {{o.bd}}; background: {{o.bg}}; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Full name<input type="text" autocomplete="name" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email<input type="email" autocomplete="email" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Password<input type="password" autocomplete="new-password" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">{{roleField}}<input type="text" placeholder="{{rolePlaceholder}}" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.5; color: #6B5A43"><input type="checkbox" style="width: 20px; height: 20px; margin: 0; accent-color: #B35A00; flex-shrink: 0"><span>I agree to the <a href="#footer">Terms</a> and <a href="#footer">Privacy Policy</a>, and to Venova using my profile to make matches.</span></label>
+<button type="submit" style="min-height: 48px; border-radius: 999px; border: 0; background: #2E2315; color: #FFFDF8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Create account</button>
+</form>
+</sc-if>
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}">
+<form onSubmit="{{submit}}" style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Email<input type="email" autocomplete="email" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Password<input type="password" autocomplete="current-password" style="min-height: 44px; padding: 0 14px; border: 1.5px solid #9C8A6B; border-radius: 12px; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 400; font-size: 15px"></label>
+<a href="#join" style="align-self: flex-end; display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600">Forgot password?</a>
+<button type="submit" style="min-height: 48px; border-radius: 999px; border: 0; background: #2E2315; color: #FFFDF8; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Log in</button>
+</form>
+</sc-if>
+<div style="display: flex; align-items: center; gap: 12px; margin: 20px 0; font-size: 13px; color: #6B5A43"><span style="flex: 1; height: 1px; background: #E6D9BF"></span>or<span style="flex: 1; height: 1px; background: #E6D9BF"></span></div>
+<button type="button" onClick="{{submit}}" style="width: 100%; min-height: 48px; border-radius: 999px; border: 1.5px solid #9C8A6B; background: #FFFDF8; color: #2E2315; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Continue with Google</button>
+<sc-if value="{{noteOn}}" hint-placeholder-val="{{false}}">
+<p role="status" style="margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #F3DC85; font-size: 14px; line-height: 1.5">This is a design preview. Accounts open when the pilot launches.</p>
+</sc-if>
+</div>
+</div>
+</section>
+</sc-if>
+
+<footer id="footer" style="padding: 56px 24px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 32px">
+<div>
+<a href="#top" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 70%); box-shadow: 0 0 0 4px #F3DC85"></span>
+<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; color: #2E2315">Venova</span>
+</a>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #6B5A43; max-width: 260px">Introductions between early-stage founders and the investors who fit them.</p>
+</div>
+<nav aria-label="Product" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5A43">Product</p>
+<a href="#how" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">How it works</a>
+<a href="#demo" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">Try a match</a>
+<a href="#pilot" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">For institutions</a>
+</nav>
+<nav aria-label="Company" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5A43">Company</p>
+<a href="#about" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">About</a>
+<a href="#faq" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">FAQ</a>
+<span style="display: inline-flex; align-items: center; min-height: 36px">[YOUR CONTACT EMAIL]</span>
+</nav>
+<nav aria-label="Legal" style="display: flex; flex-direction: column; gap: 4px; font-size: 15px">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #6B5A43">Legal</p>
+<a href="#footer" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">Privacy Policy</a>
+<a href="#footer" style="display: inline-flex; align-items: center; min-height: 36px; text-decoration: none">Terms of Use</a>
+</nav>
+</div>
+<div style="max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid #EFE6B8; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; line-height: 1.5; color: #6B5A43">
+<span>© 2026 Venova</span>
+<span style="max-width: 720px">Venova is a discovery and introduction tool. It is not a stock exchange or an intermediary, never holds money, offers shares or takes a fee on capital raised, and gives no investment advice.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"previewStep":{"editor":"range","min":0,"max":100,"step":1,"default":0,"unit":"%","section":"Animation"},"$preview":{"width":1440,"height":9800}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this._ticking = false;
+    this._onScroll = function () {
+      if (self._ticking) return;
+      self._ticking = true;
+      requestAnimationFrame(function () { self._ticking = false; self.measure(); });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    document.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this._onScroll);
+    this._tickB = function (now) { self.tick(now); };
+    this._act = -1;
+    this._hov = -1;
+    this._onAnchor = function (e) {
+      var st = self.state || {};
+      if (!st.shellOn) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var k = self.SHELL_IDS.indexOf(a.getAttribute('href').slice(1));
+      if (k < 0) return;
+      e.preventDefault();
+      self.goChamber(k);
+    };
+    document.addEventListener('click', this._onAnchor, true);
+    this.measure();
+  }
+  componentDidUpdate() {
+    var st = this.state || {};
+    this._chs = null;
+    if (st.shellOn && this._uS != null) this.applyCam(this._uS, false);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    document.removeEventListener('scroll', this._onScroll, { capture: true });
+    window.removeEventListener('resize', this._onScroll);
+    document.removeEventListener('click', this._onAnchor, true);
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+  measure() {
+    var el = this._track;
+    if (!el) return;
+    var st = this.state || {};
+    var upd = {};
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var on = vw >= 760 && vh >= 520 && vh <= 1600 && !calm;
+    if (on !== !!st.shellOn) upd.shellOn = on;
+    if (vw !== st.vw || vh !== st.vh) { upd.vw = vw; upd.vh = vh; }
+    var stickyH = Math.min(vh, 980);
+    var heroLen = 5200 - stickyH;
+    var r = el.getBoundingClientRect();
+    var p = Math.min(1, Math.max(0, -r.top / heroLen));
+    if (Math.abs(p - (st.p || 0)) > 0.001 || (p === 1 && st.p !== 1)) upd.p = p;
+    if (p < 1 || !st.star || upd.vw) {
+      var hero = el.querySelector('.vn-hero'), stg = el.querySelector('.vn-stage');
+      if (hero && stg) {
+        var hr = hero.getBoundingClientRect(), sr = stg.getBoundingClientRect();
+        var sw = Math.round(hr.width), sh = Math.round(hr.height);
+        var star = { x: Math.round(sr.left - hr.left + sr.width / 2), y: Math.round(sr.top - hr.top + sr.height / 2), s: Math.round(sr.width) };
+        if (sw !== st.sw || sh !== st.sh) { upd.sw = sw; upd.sh = sh; }
+        if (!st.star || star.x !== st.star.x || star.y !== st.star.y || star.s !== st.star.s) upd.star = star;
+      }
+    }
+    if (on) {
+      var want = p >= 0.84 || (!!st.chOn && p >= 0.7);
+      if (want !== !!st.chOn) upd.chOn = want;
+      this._uT = (-r.top - heroLen) / vh;
+      if (!this._raf) this._raf = requestAnimationFrame(this._tickB);
+    } else if (st.chOn) upd.chOn = false;
+    if (Object.keys(upd).length) this.setState(upd);
+  }
+  get SHELL_IDS() { return ['who', 'demo', 'pilot', 'faq', 'about', 'join']; }
+  get SHELL_LABELS() { return ["Who it's for", 'Try a match', 'For institutions', 'Questions', 'About us', 'Get started']; }
+  get SHELL_TIME() { return { intro: 1.3, dwell: 0.45, turn: 0.85, n: 6, outro: 1.0, hold: 0.4 }; }
+  get SHELL_META() { return {"ring": ["M639.7 556.1 L635.9 551.9 L632.2 547.6 L628.8 543.0 L625.6 538.3 L622.7 533.5 L620.0 528.5 L617.6 523.3 L615.4 518.1 L613.5 512.7 L611.9 507.3 L610.6 501.8 L609.5 496.2 L608.7 490.6 L608.2 484.9 L608.0 479.3 L608.1 473.6 L608.5 467.9 L609.1 462.3 L610.0 456.7 L611.3 451.2 L612.8 445.7 L614.5 440.3 L616.6 435.0 L618.9 429.8 L621.5 424.8 L624.3 419.8 L627.3 415.1 L630.7 410.5 L634.2 406.0 L637.9 401.8 L641.9 397.7 L646.1 393.9", "M648.5 391.8 L651.6 389.3 L654.8 386.9 L658.1 384.6 L661.5 382.5 L665.0 380.4 L668.6 378.5 L672.2 376.7 L675.8 375.1 L679.6 373.6 L683.3 372.2 L687.2 370.9 L691.0 369.8 L694.9 368.8 L698.9 368.0 L702.8 367.3 L706.8 366.8 L710.8 366.4 L714.9 366.1 L718.9 366.0 L722.9 366.0 L726.9 366.2 L730.9 366.5 L734.9 367.0 L738.9 367.6 L742.9 368.4 L746.8 369.3 L750.7 370.3 L754.5 371.5 L758.3 372.8 L762.1 374.2 L765.8 375.8 L769.4 377.5", "M772.2 378.9 L775.8 380.9 L779.2 382.9 L782.6 385.1 L785.9 387.4 L789.1 389.9 L792.2 392.4 L795.3 395.1 L798.2 397.8 L801.0 400.7 L803.7 403.6 L806.4 406.7 L808.9 409.8 L811.3 413.1 L813.5 416.4 L815.7 419.8 L817.7 423.3 L819.6 426.8 L821.4 430.4 L823.0 434.1 L824.6 437.8 L825.9 441.6 L827.2 445.5 L828.3 449.3 L829.2 453.2 L830.0 457.2 L830.7 461.1 L831.3 465.1 L831.6 469.1 L831.9 473.2 L832.0 477.2 L832.0 481.2 L831.8 485.2", "M831.5 488.3 L831.5 489.1 L831.4 489.8 L831.3 490.5 L831.2 491.2 L831.1 492.0 L831.0 492.7 L830.9 493.4 L830.8 494.1 L830.7 494.8 L830.6 495.6 L830.5 496.3 L830.4 497.0 L830.3 497.7 L830.1 498.4 L830.0 499.1 L829.8 499.9 L829.7 500.6 L829.6 501.3 L829.4 502.0 L829.2 502.7 L829.1 503.4 L828.9 504.1 L828.7 504.8 L828.6 505.5 L828.4 506.2 L828.2 506.9 L828.0 507.6 L827.8 508.3 L827.6 509.0 L827.4 509.7 L827.2 510.4 L827.0 511.1", "M826.0 514.1 L825.5 515.6 L825.0 517.0 L824.4 518.5 L823.9 519.9 L823.3 521.3 L822.7 522.8 L822.0 524.2 L821.4 525.6 L820.7 527.0 L820.0 528.4 L819.3 529.8 L818.6 531.1 L817.8 532.5 L817.1 533.9 L816.3 535.2 L815.5 536.5 L814.7 537.8 L813.8 539.1 L813.0 540.4 L812.1 541.7 L811.2 543.0 L810.3 544.2 L809.4 545.5 L808.4 546.7 L807.5 547.9 L806.5 549.1 L805.5 550.3 L804.5 551.5 L803.5 552.7 L802.4 553.8 L801.4 555.0 L800.3 556.1"]}; }
+  shellTotal() { var T = this.SHELL_TIME; return T.intro + T.n * T.dwell + (T.n - 1) * T.turn + T.outro + T.hold; }
+  goChamber(k) {
+    var el = this._track;
+    if (!el) return;
+    var T = this.SHELL_TIME;
+    var vh = window.innerHeight;
+    var heroLen = 5200 - Math.min(vh, 980);
+    var u = T.intro + k * (T.dwell + T.turn) + T.dwell * 0.5;
+    var top = el.getBoundingClientRect().top + window.scrollY + heroLen + u * vh;
+    if ((this.state || {}).shellOn && !(this.state || {}).chOn) this.setState({ chOn: true });
+    window.scrollTo({ top: Math.round(top), behavior: 'smooth' });
+  }
+  shellGeo() {
+    if (this._geo) return this._geo;
+    var G = 3, B = Math.log(G) / (2 * Math.PI), R0 = 1662, TH0 = -Math.PI / 2, OM = 0.055, EXT = 0.10, N = 6, SPAN = Math.PI / 2;
+    var g = Math.pow(G, 0.25);
+    var r = function (t) { return R0 * Math.exp(B * (t - TH0)); };
+    var pt = function (rad, t) { return [rad * Math.cos(t), rad * Math.sin(t)]; };
+    var P = function (q) { return Math.round(q[0]) + ' ' + Math.round(q[1]); };
+    var TH_END = TH0 + (N - 1) * SPAN + SPAN / 2;
+    var TH_MIN = TH0 - SPAN / 2 - 3.2 * 2 * Math.PI;
+    var sp = function (t0, t1, sc, stepDeg) {
+      var n = Math.max(2, Math.ceil(Math.abs(t1 - t0) / ((stepDeg || 4) * Math.PI / 180)));
+      var a = [];
+      for (var i = 0; i <= n; i++) { var t = t0 + (t1 - t0) * i / n; a.push(pt(r(t) * sc, t)); }
+      return a;
+    };
+    var band = function (t0, t1, si, so) { return 'M' + sp(t0, t1, so).map(P).join('L') + 'L' + sp(t1, t0, si).map(P).join('L') + 'Z'; };
+    var room = function (t0, t1) {
+      var outer = sp(t0, t1, 1 - OM);
+      var inner = [];
+      for (var i = 0; i <= 24; i++) { var t = t1 - (t1 - t0) * i / 24; inner.push(pt(r(t - 2 * Math.PI), t)); }
+      return 'M' + outer.map(P).join('L') + 'L' + inner.map(P).join('L') + 'Z';
+    };
+    var septum = function (th, thick, shade) {
+      var pin = pt(r(th - 2 * Math.PI), th), pout = pt(r(th) * (1 - OM * 0.5), th);
+      var L = Math.hypot(pout[0] - pin[0], pout[1] - pin[1]);
+      var nx = Math.sin(th), ny = -Math.cos(th);
+      var mid = [(pin[0] + pout[0]) / 2, (pin[1] + pout[1]) / 2];
+      var bu = 0.16 * L;
+      var a1 = shade ? bu - thick * 0.55 : bu, a2 = shade ? bu - thick * 1.9 : bu - thick;
+      return 'M' + P(pin) + 'Q' + P([mid[0] + nx * a1, mid[1] + ny * a1]) + ' ' + P(pout) + 'Q' + P([mid[0] + nx * a2, mid[1] + ny * a2]) + ' ' + P(pin) + 'Z';
+    };
+    var geo = { g: g, R0: R0 };
+    var inner = [], a = TH0 - SPAN / 2, bounds = [];
+    while (a > TH_MIN + 2 * Math.PI + 0.2) { bounds.push(a); a -= Math.PI / 4; }
+    bounds = bounds.sort(function (x, y) { return x - y; });
+    var allB = bounds.slice();
+    for (var i = 0; i + 1 < allB.length; i++) inner.push({ d: room(allB[i], allB[i + 1]) });
+    geo.inner = inner;
+    var rooms = [], hitsD = [], content = [];
+    for (var k = 0; k < N; k++) {
+      var t0 = TH0 - SPAN / 2 + k * SPAN;
+      content.push(t0);
+      var d = room(t0, t0 + SPAN);
+      rooms.push({ d: d });
+      hitsD.push(d);
+    }
+    geo.rooms = rooms;
+    geo.hitsD = hitsD;
+    geo.ext = band(TH_END - 2 * Math.PI, TH_END, 1.0, 1 + EXT);
+    geo.wall = band(TH_MIN, TH_END, 1 - OM, 1.0);
+    geo.growth = [0.3, 0.62].map(function (fr) { return { d: 'M' + sp(TH_MIN + 1.5, TH_END - 0.05, 1 - OM * fr).map(P).join('L'), w: Math.round(R0 * 0.0018) }; });
+    var septa = [];
+    bounds.concat(content).forEach(function (th) {
+      var thick = 0.026 * r(th);
+      septa.push({ d: septum(th, thick, false), shade: septum(th, thick, true), w: Math.max(1, Math.round(r(th) * 0.0028)) });
+    });
+    geo.septa = septa;
+    // the rounded aperture lip at the open end of the last chamber
+    var lo = pt(r(TH_END) * (1 + EXT), TH_END), li = pt(r(TH_END) * (1 - OM), TH_END);
+    var lm = [(lo[0] + li[0]) / 2, (lo[1] + li[1]) / 2], LL = Math.hypot(lo[0] - li[0], lo[1] - li[1]);
+    var tx = -Math.sin(TH_END), ty = Math.cos(TH_END);
+    geo.lip = 'M' + P(lo) + 'Q' + P([lm[0] + tx * LL * 0.9, lm[1] + ty * LL * 0.9]) + ' ' + P(li) + 'Z';
+    var stripes = [];
+    var t = TH_END - 2 * Math.PI + 0.06, si = 0;
+    while (t < TH_END - 0.5) {
+      var prog = (t - (TH_END - 2 * Math.PI)) / (2 * Math.PI);
+      var op = Math.max(0, 0.95 * Math.pow(1 - prog, 1.2));
+      var w = (3.4 + 2.6 * Math.abs(Math.sin(si * 1.9))) * Math.PI / 180;
+      var depth = 0.7 + 0.28 * Math.abs(Math.sin(si * 2.7));
+      var so = 1 + EXT, stip = 1 + EXT * (1 - depth);
+      var tip = t + w * 0.5 + 0.09;
+      stripes.push({
+        d: 'M' + P(pt(r(t) * so, t)) + 'L' + P(pt(r(t + w) * so, t + w)) + 'Q' + P(pt(r(tip - 0.02) * (stip + EXT * 0.3), tip - 0.02)) + ' ' + P(pt(r(tip) * stip, tip)) + 'Z',
+        c: ['#A0522D', '#B35A00', '#7A3E12'][si % 3], o: Math.round(op * 100) / 100
+      });
+      t += (6.5 + 3.5 * Math.abs(Math.sin(si * 2.3))) * Math.PI / 180;
+      si++;
+    }
+    geo.stripes = stripes;
+    geo.pearls = content.map(function (th) {
+      var rr = r(th - 2 * Math.PI) + (r(th) - r(th - 2 * Math.PI)) * 0.17;
+      var c = pt(rr, th);
+      return { x: Math.round(c[0]), y: Math.round(c[1]), r: Math.round(r(th) * 0.02), w: Math.max(1, Math.round(r(th) * 0.0028)) };
+    });
+    geo.coreR = Math.round(R0 * 0.03);
+    geo.glowR = Math.round(R0 * 0.32);
+    geo.sw = Math.round(R0 * 0.0035);
+    // bounding box of the whole shell
+    var pts = sp(TH_END - 2 * Math.PI, TH_END, 1 + EXT, 3);
+    var xs = pts.map(function (q) { return q[0]; }), ys = pts.map(function (q) { return q[1]; });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var pad = R0 * 0.2;
+    geo.bb = [minX, minY, maxX - minX, maxY - minY];
+    geo.bc = [(minX + maxX) / 2, (minY + maxY) / 2];
+    geo.x = Math.round(minX - pad) + 'px';
+    geo.y = Math.round(minY - pad) + 'px';
+    geo.w = Math.round(maxX - minX + 2 * pad) + 'px';
+    geo.h = Math.round(maxY - minY + 2 * pad) + 'px';
+    geo.vb = Math.round(minX - pad) + ' ' + Math.round(minY - pad) + ' ' + Math.round(maxX - minX + 2 * pad) + ' ' + Math.round(maxY - minY + 2 * pad);
+    geo.C0 = [0, -0.6 * R0];
+    this._geo = geo;
+    return geo;
+  }
+  canvasRes(ctx) {
+    if (this._res && this._res.ctx === ctx) return this._res;
+    var geo = this.shellGeo();
+    var nums = function (d) { var m = d.match(/-?[0-9.]+/g) || []; var xs = [], ys = []; for (var i = 0; i + 1 < m.length; i += 2) { xs.push(+m[i]); ys.push(+m[i + 1]); } return { x0: Math.min.apply(null, xs), y0: Math.min.apply(null, ys), x1: Math.max.apply(null, xs), y1: Math.max.apply(null, ys) }; };
+    var rg = function (cx, cy, r, stops) { var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; };
+    var lg = function (stops) { var g = ctx.createLinearGradient(0, 0, 1, 1); stops.forEach(function (s) { g.addColorStop(s[0], s[1]); }); return g; };
+    var G = {
+      nacre: rg(0.44, 0.40, 0.72, [[0, '#FFFEFA'], [0.5, '#FDF5E8'], [0.78, '#F8E2CF'], [0.92, '#EFCDA6'], [1, '#DDB07A']]),
+      nacreIn: rg(0.45, 0.40, 0.75, [[0, '#FBEFE6'], [0.6, '#F4D9C4'], [1, '#D9AE7C']]),
+      wall: lg([[0, '#EED7AE'], [1, '#C99A62']]),
+      ext: lg([[0, '#FCF1DD'], [1, '#E7C996']]),
+      pearl: rg(0.38, 0.34, 0.70, [[0, '#FFF3C4'], [0.45, '#F6C453'], [1, '#E9800E']]),
+      glow: rg(0.5, 0.5, 0.5, [[0, 'rgba(246,196,83,0.55)'], [1, 'rgba(246,196,83,0)']])
+    };
+    var items = [];
+    var add = function (d, o) {
+      var b = nums(d), p = new Path2D(d);
+      o.path = p;
+      o.cx = (b.x0 + b.x1) / 2; o.cy = (b.y0 + b.y1) / 2; o.rr = Math.hypot(b.x1 - b.x0, b.y1 - b.y0) / 2;
+      if (o.grad) {
+        var bw = Math.max(1, b.x1 - b.x0), bh = Math.max(1, b.y1 - b.y0);
+        var u = new Path2D();
+        u.addPath(p, new DOMMatrix([1 / bw, 0, 0, 1 / bh, -b.x0 / bw, -b.y0 / bh]));
+        o.unit = u; o.bb = [bw, 0, 0, bh, b.x0, b.y0];
+      }
+      items.push(o);
+      return o;
+    };
+    var circ = function (x, y, r) { return 'M' + (x - r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 0 ' + (x + r) + ' ' + y + 'A' + r + ' ' + r + ' 0 1 0 ' + (x - r) + ' ' + y + 'Z'; };
+    add(circ(0, 0, geo.glowR), { grad: G.glow });
+    add(geo.ext, { grad: G.ext, stroke: '#8A6A3F', lw: geo.sw });
+    geo.stripes.forEach(function (z) { add(z.d, { fill: z.c, alpha: +z.o }); });
+    geo.inner.forEach(function (z) { add(z.d, { grad: G.nacreIn }); });
+    var rooms = geo.rooms.map(function (z) { return add(z.d, { grad: G.nacre }); });
+    add(geo.wall, { grad: G.wall, stroke: '#8A6A3F', lw: geo.sw });
+    geo.growth.forEach(function (z) { add(z.d, { stroke: '#C9A472', lw: z.w, alpha: 0.55 }); });
+    geo.septa.forEach(function (z) { add(z.shade, { fill: '#D8B888', alpha: 0.55 }); add(z.d, { fill: '#F1E0C2', stroke: '#8A6A3F', lw: z.w }); });
+    add(geo.lip, { fill: '#E9D2A8', stroke: '#8A6A3F', lw: geo.sw });
+    geo.pearls.forEach(function (z) { add(circ(z.x, z.y, z.r), { grad: G.pearl, stroke: '#B35A00', lw: z.w }); });
+    add(circ(0, 0, geo.coreR), { grad: G.pearl });
+    this._res = { ctx: ctx, items: items, rooms: rooms, geo: geo };
+    return this._res;
+  }
+  roomCentroids() {
+    if (this._cents) return this._cents;
+    var geo = this.shellGeo();
+    this._cents = geo.rooms.map(function (z) {
+      var m = z.d.match(/-?[0-9.]+/g) || [], P = [];
+      for (var i = 0; i + 1 < m.length; i += 2) P.push([+m[i], +m[i + 1]]);
+      var A = 0, cx = 0, cy = 0, x0 = 1e9, x1 = -1e9;
+      for (var j = 0; j < P.length; j++) {
+        var p = P[j], q = P[(j + 1) % P.length], c = p[0] * q[1] - q[0] * p[1];
+        A += c; cx += (p[0] + q[0]) * c; cy += (p[1] + q[1]) * c;
+        x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]);
+      }
+      A /= 2;
+      return [cx / (6 * A), cy / (6 * A), Math.sqrt(Math.abs(A))];
+    });
+    return this._cents;
+  }
+  camMatrix(cam) {
+    var r = cam.rho * Math.PI / 180, c = Math.cos(r) * cam.sig, s = Math.sin(r) * cam.sig;
+    return [c, s, -s, c, cam.A[0] - (c * cam.tgt[0] - s * cam.tgt[1]), cam.A[1] - (s * cam.tgt[0] + c * cam.tgt[1])];
+  }
+  drawShell(cam, alpha) {
+    var cv = this._cv, layer = this._layer;
+    if (!cv || !layer || !cam) return;
+    var W = layer.clientWidth, H = layer.clientHeight;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var pw = Math.round(W * dpr), ph = Math.round(H * dpr);
+    if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
+    var ctx = cv.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pw, ph);
+    if (!(alpha > 0)) return;
+    var res = this.canvasRes(ctx);
+    var M = this.camMatrix(cam);
+    var sig = cam.sig;
+    ctx.setTransform(dpr * M[0], dpr * M[1], dpr * M[2], dpr * M[3], dpr * M[4], dpr * M[5]);
+    var items = res.items;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var sr = it.rr * sig;
+      if (sr < 0.35) continue;
+      var sx = M[0] * it.cx + M[2] * it.cy + M[4], sy = M[1] * it.cx + M[3] * it.cy + M[5];
+      if (sx + sr < 0 || sy + sr < 0 || sx - sr > W || sy - sr > H) continue;
+      ctx.globalAlpha = alpha * (it.alpha == null ? 1 : it.alpha);
+      if (it.grad) {
+        ctx.save();
+        ctx.transform(it.bb[0], it.bb[1], it.bb[2], it.bb[3], it.bb[4], it.bb[5]);
+        ctx.fillStyle = it.grad;
+        ctx.fill(it.unit);
+        ctx.restore();
+      } else if (it.fill) {
+        ctx.fillStyle = it.fill;
+        ctx.fill(it.path);
+      }
+      if (it.stroke) {
+        ctx.strokeStyle = it.stroke;
+        ctx.lineWidth = it.lw;
+        ctx.stroke(it.path);
+      }
+    }
+    var hv = this._hov;
+    if (hv >= 0 && res.rooms[hv]) {
+      ctx.globalAlpha = alpha * 0.3;
+      ctx.fillStyle = '#F6C453';
+      ctx.fill(res.rooms[hv].path);
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#F2A33A';
+      ctx.lineWidth = res.geo.R0 * 0.006 * Math.pow(res.geo.g, hv);
+      ctx.stroke(res.rooms[hv].path);
+    }
+    ctx.globalAlpha = 1;
+  }
+  camAt(u) {
+    var st = this.state || {};
+    var geo = this.shellGeo();
+    var W = st.sw || window.innerWidth, H = st.sh || window.innerHeight;
+    var KD = 1.15, RX = 9.9179, AY = 112;
+    var rr = RX * Math.PI / 180, ra = geo.R0 * (1 - 0.055);
+    var T0 = [Math.sin(rr) * (400 - AY) / KD, -ra + Math.cos(rr) * (400 - AY) / KD];
+    var sd = Math.min(1.2, H / 800, Math.max(W / 1440, W / 1200));
+    var V = sd * KD;
+    var Ac = [W / 2, H / 2];
+    var g = geo.g;
+    var T = this.SHELL_TIME;
+    var ss = function (k) { var s = Math.pow(g, k), a = k * Math.PI / 2; return [s * (T0[0] * Math.cos(a) - T0[1] * Math.sin(a)), s * (T0[0] * Math.sin(a) + T0[1] * Math.cos(a))]; };
+    var sm = function (x) { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (x * 6 - 15) + 10); };
+    var star = st.star || { x: W / 2, y: H / 2, s: Math.min(H * 0.6, 600) };
+    var sig0 = star.s / 300;
+    var ki = -Math.log(sig0 / V) / Math.log(g);
+    var base = { sd: sd, KD: KD, T0: T0, RX: RX, W: W, H: H, ki: ki };
+    if (u < T.intro) {
+      var t = Math.max(0, u) / T.intro;
+      var e = sm(t);
+      var kap = ki * (1 - e);
+      var w = sm((t - 0.08) / 0.8);
+      var tg = ss(kap);
+      var pull = 1 / (1 + 1.1 * Math.pow(Math.sin(Math.PI * t), 1.3));
+      return Object.assign(base, { A: [star.x + (Ac[0] - star.x) * w, star.y + (Ac[1] - star.y) * w], sig: V * Math.pow(g, -kap) * pull, rho: -90 * kap + RX, tgt: [tg[0] * w, tg[1] * w], phase: 0, t: t, act: -1, kap: kap });
+    }
+    var v = u - T.intro, seg = T.dwell + T.turn, last = T.n - 1;
+    var chEnd = last * seg + T.dwell;
+    if (v <= chEnd) {
+      var i = Math.min(last, Math.floor(v / seg)), w2 = v - i * seg, k2 = i, pl = 1, tt = 0;
+      if (i < last && w2 > T.dwell) { tt = (w2 - T.dwell) / T.turn; k2 = i + sm(tt); pl = 1 / (1 + 1.3 * Math.pow(Math.sin(Math.PI * tt), 1.2)); }
+      var near = Math.round(k2);
+      return Object.assign(base, { A: Ac, sig: V * Math.pow(g, -k2) * pl, rho: -90 * k2 + RX, tgt: ss(k2), phase: 1, t: tt, act: Math.abs(k2 - near) < 0.02 ? near : -1, kap: k2 });
+    }
+    var to = Math.min(1, (v - chEnd) / T.outro), e2 = sm(to);
+    var k5 = ss(last), s5 = V * Math.pow(g, -last);
+    var sigW = Math.min((W - 120) / geo.bb[3], (H - 76 - 268) / geo.bb[2]);
+    var sig = Math.exp(Math.log(s5) + (Math.log(sigW) - Math.log(s5)) * e2);
+    return Object.assign(base, { A: [Ac[0], Ac[1] + 112 * e2], sig: sig, rho: -90 * last + RX * (1 - e2), tgt: [k5[0] + (geo.bc[0] - k5[0]) * e2, k5[1] + (geo.bc[1] - k5[1]) * e2], phase: 2, t: to, act: to > 0.6 ? -2 : (to < 0.02 ? last : -1), kap: last, e2: e2 });
+  }
+  tick(now) {
+    this._raf = 0;
+    var target = this._uT == null ? 0 : this._uT;
+    var cur = this._uS == null ? target : this._uS;
+    var dt = this._tPrev ? Math.min(64, now - this._tPrev) : 16;
+    this._tPrev = now;
+    cur += (target - cur) * (1 - Math.exp(-dt / 120));
+    if (Math.abs(target - cur) < 0.0005) cur = target;
+    var moving = cur !== this._uS;
+    this._uS = cur;
+    this.applyCam(cur, moving);
+    if (cur !== target) this._raf = requestAnimationFrame(this._tickB);
+    else { this._tPrev = 0; this.settle(); }
+  }
+  settle() {
+    var self = this;
+    clearTimeout(this._wcT);
+    this._wcT = setTimeout(function () { (self._chs || []).forEach(function (el) { if (el) el.style.willChange = 'auto'; }); if (self._clone) self._clone.style.willChange = 'auto'; }, 140);
+  }
+  chEls() {
+    if (this._chs) return this._chs;
+    var layer = this._layer;
+    if (!layer) return [];
+    var a = [];
+    for (var k = 0; k < 6; k++) a.push(layer.querySelector('.vc-ch[data-k="' + k + '"]'));
+    this._chs = a;
+    this._chsOn = null;
+    return a;
+  }
+  setActive(k) {
+    var chs = this.chEls();
+    chs.forEach(function (el, i) {
+      if (!el) return;
+      if (i === k) { el.setAttribute('data-on', ''); el.inert = false; }
+      else { el.removeAttribute('data-on'); el.inert = true; }
+    });
+    this._chsOn = k;
+    var nav = this._rail;
+    if (nav) {
+      var ids = this.SHELL_IDS;
+      if (k >= 0 || k === -2) nav.setAttribute('data-cur', String(k));
+      var ds = nav.querySelectorAll('.vc-dot');
+      for (var i = 0; i < ds.length; i++) { if (i === k) ds[i].setAttribute('aria-current', 'step'); else ds[i].removeAttribute('aria-current'); }
+      var cur = k === -2 ? 6 : k;
+      if (k >= 0 || k === -2) {
+        var pv = nav.querySelector('[data-dir="prev"]'), nv = nav.querySelector('[data-dir="next"]');
+        if (pv) { if (cur > 0) { pv.setAttribute('href', '#' + ids[cur - 1]); pv.removeAttribute('aria-disabled'); } else pv.setAttribute('aria-disabled', 'true'); }
+        if (nv) { if (cur < 5) { nv.setAttribute('href', '#' + ids[cur + 1]); nv.removeAttribute('aria-disabled'); } else nv.setAttribute('aria-disabled', 'true'); }
+      }
+    }
+    this.setHover(-1);
+  }
+  setHover(k) {
+    if (k === this._hov) return;
+    this._hov = k;
+    var tip = this._tip, layer = this._layer;
+    if (tip) {
+      tip.style.opacity = k >= 0 ? '1' : '0';
+      if (k >= 0) tip.textContent = 'Go to 0' + (k + 1) + ' · ' + this.SHELL_LABELS[k];
+    }
+    if (layer) layer.style.cursor = k >= 0 ? 'pointer' : '';
+    if (this._cam) this.drawShell(this._cam, this._alpha);
+  }
+  hitChamber(x, y) {
+    var cam = this._cam, res = this._res;
+    if (!cam || !res) return -1;
+    var r = -cam.rho * Math.PI / 180, dx = (x - cam.A[0]) / cam.sig, dy = (y - cam.A[1]) / cam.sig;
+    var wx = cam.tgt[0] + dx * Math.cos(r) - dy * Math.sin(r), wy = cam.tgt[1] + dx * Math.sin(r) + dy * Math.cos(r);
+    var ctx = res.ctx;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    var hit = -1;
+    for (var k = 0; k < res.rooms.length; k++) { if (k !== this._act && ctx.isPointInPath(res.rooms[k].path, wx, wy)) { hit = k; break; } }
+    ctx.restore();
+    return hit;
+  }
+  applyCam(u, moving) {
+    var layer = this._layer;
+    if (!layer) return;
+    var st = this.state || {};
+    var c01 = function (x) { return Math.min(1, Math.max(0, x)); };
+    if (u < 0 || !(st.p >= 0.999)) {
+      if (layer.style.visibility !== 'hidden') { layer.style.opacity = '0'; layer.style.visibility = 'hidden'; }
+      if (this._rail) this._rail.style.display = 'none';
+      if (this._act !== -1) { this._act = -1; this.setActive(-1); }
+      return;
+    }
+    var cam = this.camAt(u);
+    this._cam = cam;
+    layer.style.visibility = 'visible';
+    layer.style.opacity = String(c01(u / 0.015));
+    var ti = cam.phase === 0 ? cam.t : 1;
+    this._alpha = c01((ti - 0.02) / 0.22);
+    this.drawShell(cam, this._alpha);
+    var M = this.camMatrix(cam);
+    var mtx = function (m) { return 'matrix(' + m[0].toFixed(5) + ',' + m[1].toFixed(5) + ',' + m[2].toFixed(5) + ',' + m[3].toFixed(5) + ',' + m[4].toFixed(2) + ',' + m[5].toFixed(2) + ')'; };
+    var mul = function (a, b) { return [a[0] * b[0] + a[2] * b[1], a[1] * b[0] + a[3] * b[1], a[0] * b[2] + a[2] * b[3], a[1] * b[2] + a[3] * b[3], a[0] * b[4] + a[2] * b[5] + a[4], a[1] * b[4] + a[3] * b[5] + a[5]]; };
+    var clone = this._clone;
+    if (clone) {
+      var co = 1 - c01((ti - 0.3) / 0.28);
+      if (co > 0) {
+        var cr = (90 * cam.ki - cam.RX) * Math.PI / 180, cc = Math.cos(cr), cs = Math.sin(cr);
+        var L = [cc, cs, -cs, cc, -(cc * 150 - cs * 150), -(cs * 150 + cc * 150)];
+        clone.style.transform = mtx(mul(M, L));
+        clone.style.opacity = String(co);
+        clone.style.visibility = 'visible';
+        if (moving) clone.style.willChange = 'transform';
+      } else if (clone.style.visibility !== 'hidden') clone.style.visibility = 'hidden';
+    }
+    var chs = this.chEls();
+    var geo = this.shellGeo(), g = geo.g, KD = cam.KD, T0 = cam.T0, W = cam.W, H = cam.H;
+    var rd = -cam.RX * Math.PI / 180, cd = Math.cos(rd) / KD, sdd = Math.sin(rd) / KD;
+    var Dm = [cd, sdd, -sdd, cd, T0[0] - (cd * 720 - sdd * 400), T0[1] - (sdd * 720 + cd * 400)];
+    for (var k = 0; k < chs.length; k++) {
+      var el = chs[k];
+      if (!el) continue;
+      var s = Math.pow(g, k), a = k * Math.PI / 2, ca = Math.cos(a) * s, sa = Math.sin(a) * s;
+      var N = mul(M, mul([ca, sa, -sa, ca, 0, 0], Dm));
+      var m = Math.hypot(N[0], N[1]);
+      var o = cam.phase === 2 ? (k === 5 ? c01(1 - cam.e2 * 4) : 0) : (cam.phase === 0 ? (k === 0 ? c01((cam.t - 0.86) / 0.14) : 0) : c01(1 - Math.abs(k - cam.kap) * 3.4));
+      var vis = o > 0.01 && m > 0.05 && m < 4;
+      if (vis) {
+        el.style.transform = mtx(N);
+        el.style.opacity = o.toFixed(3);
+        if (el.style.visibility !== 'visible') el.style.visibility = 'visible';
+        if (moving && el.style.willChange !== 'transform') el.style.willChange = 'transform';
+      } else if (el.style.visibility !== 'hidden') { el.style.visibility = 'hidden'; el.style.willChange = 'auto'; }
+    }
+    var ol = this._ol;
+    if (ol) {
+      var lo = cam.phase === 2 ? c01((cam.t - 0.55) / 0.3) : 0;
+      var labs = ol.children;
+      var cents = this.roomCentroids();
+      for (var j = 0; j < labs.length; j++) {
+        var lb = labs[j];
+        if (lo <= 0) { if (lb.style.opacity !== '0') lb.style.opacity = '0'; continue; }
+        var cw = cents[j], sx = M[0] * cw[0] + M[2] * cw[1] + M[4], sy = M[1] * cw[0] + M[3] * cw[1] + M[5];
+        var size = cw[2] * cam.sig;
+        var fb = Math.max(13, Math.min(30, size * 0.16)), fs = Math.max(10, Math.min(15, size * 0.075));
+        lb.style.transform = 'translate(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px) translate(-50%,-50%)';
+        lb.firstChild.style.fontSize = fb.toFixed(1) + 'px';
+        lb.lastChild.style.fontSize = fs.toFixed(1) + 'px';
+        lb.lastChild.style.display = size < 150 ? 'none' : 'block';
+        lb.style.opacity = (lo * (this._hov === j ? 1 : 0.92)).toFixed(3);
+      }
+    }
+    if (this._intro) this._intro.style.opacity = String(cam.phase === 0 ? c01((cam.t - 0.3) / 0.12) * (1 - c01((cam.t - 0.74) / 0.12)) : 0);
+    if (this._outro) {
+      var oo = cam.phase === 2 ? c01((cam.t - 0.5) / 0.3) : 0;
+      this._outro.style.opacity = String(oo);
+      var cta = this._outro.querySelector('a');
+      if (cta) cta.style.pointerEvents = oo > 0.5 ? 'auto' : 'none';
+    }
+    if (this._rail) this._rail.style.display = (cam.phase > 0 || cam.t > 0.85) ? 'flex' : 'none';
+    if (cam.act !== this._act || this._chsOn !== cam.act) { this._act = cam.act; this.setActive(cam.act); }
+  }
+  shellVals(dv) {
+    var self = this;
+    var st = this.state || {};
+    var on = !!st.shellOn;
+    var vh = st.vh || 900;
+    var MT = this.SHELL_META;
+    var out = { shellOn: on, flatOn: !on, chOn: on && !!st.chOn, one: 1 };
+    if (!this._refs) {
+      this._refs = {
+        layer: function (el) { self._layer = el; self._chs = null; if (el && self._uS != null) self.applyCam(self._uS); },
+        cv: function (el) { self._cv = el; self._res = null; if (el && self._cam) self.drawShell(self._cam, self._alpha); },
+        clone: function (el) { self._clone = el; },
+        intro: function (el) { self._intro = el; },
+        outro: function (el) { self._outro = el; },
+        tip: function (el) { self._tip = el; },
+        rail: function (el) { self._rail = el; },
+        next: function (el) { self._next = el; },
+        ol: function (el) { self._ol = el; }
+      };
+    }
+    var R = this._refs;
+    out.layerRef = R.layer; out.cvRef = R.cv; out.cloneRef = R.clone; out.introRef = R.intro; out.outroRef = R.outro; out.tipRef = R.tip; out.railRef = R.rail; out.olRef = R.ol;
+    out.howH = on ? Math.round(5200 + this.shellTotal() * vh) + 'px' : '5200px';
+    out.pil = { bg: '#2E2315', fg: '#FFFDF8', pad: '64px 48px', eye: '#F3DC85', sub: '#EFE6B8' };
+    var STEPS = [
+      { t: 'Sign up your E-Cell', d: 'Tell us about your institution and the startups in your cohort.' },
+      { t: 'Verify your startups', d: 'Your team confirms each founder, so investors see who vouched for them.' },
+      { t: 'Invite your investors', d: 'Bring the angels and funds who already come to your pitch nights.' }
+    ];
+    var ps = st.pilotStep == null ? 0 : st.pilotStep;
+    out.pilotSteps = STEPS.map(function (x, i) {
+      var sel = i === ps;
+      return {
+        n: '0' + (i + 1), t: x.t, d: x.d, pressed: sel ? 'true' : 'false',
+        bd: sel ? '#F2A33A' : 'rgba(243,220,133,0.28)', bg: sel ? 'rgba(242,163,58,0.14)' : 'rgba(255,253,248,0.04)',
+        num: '#F6C453', dO: sel ? 1 : 0, dH: sel ? '80px' : '0px', dm: sel ? '6px' : '0px',
+        pick: function () { self.setState({ pilotStep: i }); }
+      };
+    });
+    out.pSteps = STEPS.map(function (x, i) {
+      var sel = i === ps;
+      return {
+        n: '0' + (i + 1), t: x.t, d: x.d, pressed: sel ? 'true' : 'false', x: 720 + (i - 1) * 340 - 150,
+        glow: sel ? '0 0 0 8px rgba(246,196,83,0.28), 0 0 40px rgba(242,163,58,0.6)' : '0 0 0 5px rgba(246,196,83,0.14)',
+        tc: sel ? '#B35A00' : '#2E2315', dO: sel ? 1 : 0.62,
+        pick: function () { if ((self.state || {}).pilotStep !== i) self.setState({ pilotStep: i }); }
+      };
+    });
+    out.shStarsO = 1;
+    out.shellMove = function (e) {
+      var layer = self._layer;
+      if (!layer) return;
+      var b = layer.getBoundingClientRect();
+      var x = e.clientX - b.left, y = e.clientY - b.top;
+      var t = e.target;
+      var overUi = t && t.closest && t.closest('.vc-ch[data-on] .vc-a, .vc-ch[data-on] button, .vc-ch[data-on] a, .vc-nav');
+      var k = overUi ? -1 : self.hitChamber(x, y);
+      self.setHover(k);
+      if (self._tip && k >= 0) {
+        var tw = self._tip.offsetWidth || 180, tx = x + 16 + tw > b.width - 8 ? x - tw - 12 : x + 16, ty = y + 16 + 40 > b.height ? y - 46 : y + 16;
+        self._tip.style.transform = 'translate(' + Math.round(tx) + 'px,' + Math.round(ty) + 'px)';
+      }
+    };
+    out.shellLeave = function () { self.setHover(-1); };
+    out.shellClick = function () { var k = self._hov; if (k >= 0) { self.setHover(-1); self.goChamber(k); } };
+
+    // demo, restyled for nacre
+    var askI = st.askI == null ? 1 : st.askI;
+    out.sectorPills2 = dv.sectorPills.map(function (o) { return Object.assign({}, o, { fg2: o.pressed === 'true' ? '#2E2315' : '#6B5A43' }); });
+    out.stagePills2 = dv.stagePills.map(function (o) { return Object.assign({}, o, { fg2: o.pressed === 'true' ? '#2E2315' : '#6B5A43' }); });
+    out.askStops = dv.askStops.map(function (o, k) { return Object.assign({}, o, { fg2: k === askI ? '#B35A00' : '#6B5A43', dot2: k === askI ? 'transparent' : (k < askI ? '#F2A33A' : '#C9A472') }); });
+    out.checks = dv.checks.map(function (c) { var y = c.pressed === 'true'; return Object.assign({}, c, { label2: c.label === 'E-Cell verified' ? 'Verified' : c.label, bd2: y ? '#F2A33A' : 'rgba(201,164,114,0.55)', bg2: y ? 'rgba(246,196,83,0.24)' : 'rgba(255,253,248,0.55)', dot2: y ? '#F6C453' : '#E8D7B5' }); });
+    out.investors2 = dv.investors.map(function (v, i) {
+      var y = v.pressed === 'true';
+      return Object.assign({}, v, { bd: y ? '#F2A33A' : 'rgba(217,199,168,0.75)', bg: y ? '#FFF3C4' : 'rgba(255,253,248,0.8)' });
+    });
+    out.ring = dv.sel.segs.map(function (z, i) {
+      return { d: MT.ring[i], color: z.color, dash: z.pct + ' 100', on: z.pressed === 'true' ? 0.85 : 0, pressed: z.pressed, short: z.short, pts: z.pts, max: z.max, pick: z.pick };
+    });
+
+    // questions
+    var FAQ = [
+      ['Is Venova free?', 'Yes for founders and investors. E-Cells and incubators get a free pilot semester, then pay for the cohort dashboard and demo-day tools.'],
+      ['Does Venova take a cut of the money I raise?', 'No. Venova never holds money, offers shares or charges a fee on capital raised. It introduces you; the deal is between you and the investor.'],
+      ['How is a match score worked out?', 'Sector is worth up to 35 points, stage 25, cheque size 25, geography 5 and your readiness score 10. Every point is shown, so you always know why.'],
+      ['Who can see my pitch deck?', 'Only investors you send a request to, or who accept one from you. You can delete your account and data at any time.'],
+      ['Why only three requests a week?', 'So every request is considered. Investors keep opening requests when each one comes with a reason and a note.'],
+      ['Who can join as an investor?', 'Angels, angel-network members and representatives of funds, who confirm this when they sign up.']
+    ];
+    var fs = st.faqSel == null ? 0 : st.faqSel;
+    out.faqs = FAQ.map(function (q, i) {
+      var sel = i === fs;
+      return {
+        q: q[0], n: '0' + (i + 1), x: 720 + (i % 3 - 1) * 340 - 160, y: 296 + Math.floor(i / 3) * 84, pressed: sel ? 'true' : 'false',
+        bd: sel ? '#F2A33A' : 'rgba(201,164,114,0.45)', bg: sel ? '#FFF3C4' : 'rgba(255,253,248,0.7)', nc: sel ? '#B35A00' : '#C9A472',
+        pick: function () { if ((self.state || {}).faqSel !== i) self.setState({ faqSel: i }); }
+      };
+    });
+    out.faqA = { q: FAQ[fs][0], a: FAQ[fs][1] };
+    return out;
+  }
+  demoVals() {
+    var self = this;
+    var st = this.state || {};
+    var SECTORS = [{ v: 'Healthtech' }, { v: 'Fintech' }, { v: 'Edtech' }, { v: 'Climate' }];
+    var STAGES = [{ v: 'Idea', l: 'Idea' }, { v: 'Pre-seed', l: 'Pre-seed' }, { v: 'Seed', l: 'Seed' }, { v: 'Pre-Series A', l: 'Pre-A' }];
+    var STAGE_ORDER = ['Idea', 'Pre-seed', 'Seed', 'Pre-Series A'];
+    var ASKS = [{ label: '₹15L', v: 15 }, { label: '₹40L', v: 40 }, { label: '₹1 Cr', v: 100 }, { label: '₹3 Cr', v: 300 }];
+    var CHECKS = [
+      { id: 'deck', label: 'Pitch deck', pts: 20 },
+      { id: 'traction', label: 'Traction', pts: 20 },
+      { id: 'team', label: 'Team', pts: 15 },
+      { id: 'ask', label: 'Funding ask', pts: 15 },
+      { id: 'reg', label: 'Registered', pts: 15 },
+      { id: 'verified', label: 'E-Cell verified', pts: 15 }
+    ];
+    var INVESTORS = [
+      { id: 'a', name: 'Healthcare angel', city: 'Mumbai', sectors: ['Healthtech'], stages: ['Pre-seed', 'Seed'], min: 25, max: 75 },
+      { id: 'b', name: 'Fintech micro-VC', city: 'Bengaluru', sectors: ['Fintech'], stages: ['Seed', 'Pre-Series A'], min: 100, max: 300 },
+      { id: 'c', name: 'Sector-agnostic angel network', city: 'Pune', sectors: [], stages: ['Idea', 'Pre-seed'], min: 10, max: 50 },
+      { id: 'd', name: 'Climate fund', city: 'Delhi', sectors: ['Climate'], stages: ['Seed', 'Pre-Series A'], min: 50, max: 200 },
+      { id: 'e', name: 'Edtech angel', city: 'Hyderabad', sectors: ['Edtech'], stages: ['Pre-seed', 'Seed'], min: 20, max: 60 }
+    ];
+    var COLORS = { sector: '#E9800E', stage: '#F2A33A', cheque: '#F6C453', geo: '#D9A441', ready: '#B35A00' };
+    var sector = st.sector || 'Healthtech';
+    var stage = st.stage || 'Seed';
+    var askI = st.askI == null ? 1 : st.askI;
+    var ask = ASKS[askI].v;
+    var checked = st.checked || { deck: true, team: true, ask: true };
+    var sent = st.sent || {};
+    var left = st.left == null ? 3 : st.left;
+
+    var bare = function (v) { return v >= 100 ? (v / 100) + ' Cr' : v + 'L'; };
+    var money = function (v) { return '₹' + bare(v); };
+    var range = function (inv) { return '₹' + bare(inv.min) + '–' + bare(inv.max); };
+    var segPill = function (on) { return { fg: on ? '#2E2315' : '#FFFDF8', pressed: on ? 'true' : 'false' }; };
+
+    var R = 0;
+    var checks = CHECKS.map(function (c) {
+      var on = !!checked[c.id];
+      if (on) R += c.pts;
+      return {
+        label: c.label, pts: c.pts, pressed: on ? 'true' : 'false',
+        bg: on ? 'rgba(246,196,83,0.14)' : 'transparent', bd: on ? '#F6C453' : '#4A3B26',
+        dotBg: on ? '#F6C453' : '#4A3B26', mk: on ? '✓' : '',
+        toggle: function () {
+          var next = Object.assign({}, (self.state && self.state.checked) || { deck: true, team: true, ask: true });
+          next[c.id] = !next[c.id];
+          self.setState({ checked: next });
+        }
+      };
+    });
+    var stops = [[0, '#EFE6B8'], [40, '#F3DC85'], [70, '#F6C453'], [90, '#F2A33A'], [100, '#E9800E']];
+    var hex = function (h) { var n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+    var mixRgb = function (x, y, t) { return [0, 1, 2].map(function (k) { return Math.round(x[k] + (y[k] - x[k]) * t); }); };
+    var yolkRgb = hex(stops[0][1]);
+    for (var i = 1; i < stops.length; i++) {
+      if (R <= stops[i][0]) { yolkRgb = mixRgb(hex(stops[i - 1][1]), hex(stops[i][1]), (R - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0])); break; }
+    }
+    var readinessWord = R < 40 ? 'Raw. Add the basics investors check first.' : R < 70 ? 'Setting. A few gaps left.' : R < 90 ? 'Jammy. Nearly investor-ready.' : 'Ready. Every item is done.';
+
+    var si = STAGE_ORDER.indexOf(stage);
+    var scored = INVESTORS.map(function (inv) {
+      var f = [];
+      var sp, stx;
+      if (inv.sectors.length === 0) { sp = 25; stx = 'They invest in any sector, so sector earns partial points.'; }
+      else if (inv.sectors.indexOf(sector) >= 0) { sp = 35; stx = 'They invest in ' + sector + '. Full marks.'; }
+      else { sp = 0; stx = 'They invest only in ' + inv.sectors.join(', ') + '.'; }
+      f.push({ id: 'sector', short: 'Sector', max: 35, pts: sp, text: stx, loss: inv.sectors.length ? 35 - sp : 0 });
+      var gap = Math.min.apply(null, inv.stages.map(function (x) { return Math.abs(STAGE_ORDER.indexOf(x) - si); }));
+      var gp = gap === 0 ? 25 : gap === 1 ? 10 : 0;
+      f.push({ id: 'stage', short: 'Stage', max: 25, pts: gp, text: gp === 25 ? 'They back ' + stage + ' startups. Full marks.' : 'They usually invest at ' + inv.stages.join(' or ') + (gp ? ', one stage away from you.' : '.'), loss: 25 - gp });
+      var tp, ttx;
+      if (ask >= inv.min && ask <= inv.max) { tp = 25; ttx = 'Your ' + money(ask) + ' ask sits inside their ' + range(inv) + ' range.'; }
+      else if (ask < inv.min && ask >= inv.min * 0.5) { tp = 10; ttx = 'Your ' + money(ask) + ' ask is just under their ' + money(inv.min) + ' minimum.'; }
+      else if (ask > inv.max && ask <= inv.max * 1.5) { tp = 10; ttx = 'Your ' + money(ask) + ' ask is just over their ' + money(inv.max) + ' maximum.'; }
+      else if (ask < inv.min) { tp = 0; ttx = 'They write cheques from ' + money(inv.min) + '.'; }
+      else { tp = 0; ttx = 'They write cheques up to ' + money(inv.max) + '.'; }
+      f.push({ id: 'cheque', short: 'Cheque', max: 25, pts: tp, text: ttx, loss: 25 - tp });
+      f.push({ id: 'geo', short: 'Geo', max: 5, pts: 5, text: 'They invest across India.', loss: 0 });
+      var rp = Math.round(R / 10);
+      f.push({ id: 'ready', short: 'Ready', max: 10, pts: rp, text: 'Your profile is ' + R + '% complete.' + (rp < 10 ? ' Finish it to earn the rest.' : ''), loss: 10 - rp });
+      var total = f.reduce(function (sum, x) { return sum + x.pts; }, 0);
+      var worst = f.slice().sort(function (x, y) { return y.loss - x.loss; })[0];
+      var kind = total >= 70 ? 'match' : total >= 50 ? 'near' : 'hidden';
+      var line = (inv.sectors.length ? inv.sectors.join(', ') : 'Any sector') + ' · ' + inv.stages.join(', ') + ' · ' + range(inv);
+      return { id: inv.id, name: inv.name + ', ' + inv.city, line: line, score: total, kind: kind, f: f, worst: worst };
+    });
+    scored.sort(function (x, y) { return y.score - x.score; });
+    var selId = st.selId || scored[0].id;
+    var sel = scored.filter(function (x) { return x.id === selId; })[0] || scored[0];
+    var focusId = st.focus || (sel.worst.loss > 0 ? sel.worst.id : 'sector');
+    var focusF = sel.f.filter(function (x) { return x.id === focusId; })[0];
+
+    var look = {
+      match: { status: 'Match', scoreC: '#B35A00', barC: '#E9800E', chipBg: '#F3DC85' },
+      near: { status: 'Near-miss', scoreC: '#8A6A1F', barC: '#F6C453', chipBg: '#F6EFE3' },
+      hidden: { status: 'Hidden', scoreC: '#6F6C48', barC: '#C9C2A3', chipBg: '#EFE6B8' }
+    };
+    var counts = { match: 0, near: 0, hidden: 0 };
+    scored.forEach(function (x) { counts[x.kind] += 1; });
+    var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+
+    var investors = scored.map(function (x) {
+      var on = x.id === sel.id;
+      var o = {
+        name: x.name, score: x.score, status: look[x.kind].status, scoreC: look[x.kind].scoreC, chipBg: look[x.kind].chipBg,
+        bd: on ? '#F2A33A' : 'transparent', bg: on ? '#FFF8E6' : 'transparent', pressed: on ? 'true' : 'false',
+        pick: function () { self.setState({ selId: x.id, focus: null }); }
+      };
+      x.f.forEach(function (ff, k) { o['m' + (k + 1)] = Math.round(100 * ff.pts / ff.max); });
+      return o;
+    });
+    var segs = sel.f.map(function (ff) {
+      var on = ff.id === focusId;
+      return {
+        short: ff.short, max: ff.max, pts: ff.pts, pct: Math.round(100 * ff.pts / ff.max), color: COLORS[ff.id],
+        ring: on ? '0 0 0 2px #2E2315' : 'none', pressed: on ? 'true' : 'false',
+        aria: ff.short + ': ' + ff.pts + ' of ' + ff.max + ' points',
+        pick: function () { if (!self.state || self.state.focus !== ff.id) self.setState({ focus: ff.id }); }
+      };
+    });
+
+    var isSent = !!sent[sel.id];
+    var reqDisabled = sel.kind === 'hidden' || isSent || left <= 0;
+    var reqLabel = sel.kind === 'hidden' ? 'Hidden: not a match yet'
+      : isSent ? 'Request sent ✓ · ' + left + ' left this week'
+      : left <= 0 ? 'No requests left this week'
+      : 'Send request · ' + left + ' left this week';
+    var askPos = askI / (ASKS.length - 1);
+
+    return {
+      secX: SECTORS.map(function (x) { return x.v; }).indexOf(sector) * 100,
+      stageX: STAGE_ORDER.indexOf(stage) * 100,
+      sectorPills: SECTORS.map(function (x) { return Object.assign({ label: x.v, title: x.v, pick: function () { self.setState({ sector: x.v, focus: null }); } }, segPill(x.v === sector)); }),
+      stagePills: STAGES.map(function (x) { return Object.assign({ label: x.l, title: x.v, pick: function () { self.setState({ stage: x.v, focus: null }); } }, segPill(x.v === stage)); }),
+      askLabel: ASKS[askI].label,
+      askFill: Math.round(askPos * 100),
+      askPos: askPos.toFixed(4),
+      askStops: ASKS.map(function (x, k) {
+        var on = k === askI;
+        return { label: x.label, aria: 'Raising ' + x.label, pos: (k / (ASKS.length - 1)).toFixed(4), pressed: on ? 'true' : 'false', fg: on ? '#F6C453' : '#EFE6B8', dot: on ? 'transparent' : (k < askI ? '#F6C453' : '#6B5A43'), pick: function () { self.setState({ askI: k, focus: null }); } };
+      }),
+      checks: checks,
+      readiness: R,
+      readinessWord: readinessWord,
+      yolk: 'rgb(' + yolkRgb.join(',') + ')',
+      summary: plural(counts.match, 'match', 'matches') + ' · ' + plural(counts.near, 'near-miss', 'near-misses') + ' · ' + counts.hidden + ' hidden from you',
+      investors: investors,
+      sel: { name: sel.name, line: sel.line, score: sel.score, status: look[sel.kind].status, scoreC: look[sel.kind].scoreC, barC: look[sel.kind].barC, chipBg: look[sel.kind].chipBg, segs: segs },
+      focus: { title: focusF.short + ' ' + focusF.pts + '/' + focusF.max, text: focusF.text, color: COLORS[focusF.id] },
+      reqDisabled: reqDisabled,
+      reqLabel: reqLabel,
+      reqBg: reqDisabled ? '#EFE6B8' : '#F2A33A',
+      sendRequest: function () {
+        var s2 = self.state || {};
+        var l2 = s2.left == null ? 3 : s2.left;
+        var sentNow = s2.sent || {};
+        if (reqDisabled || sentNow[sel.id] || l2 <= 0) return;
+        var next = Object.assign({}, sentNow);
+        next[sel.id] = true;
+        self.setState({ sent: next, left: l2 - 1 });
+      }
+    };
+  }
+  authVals() {
+    var self = this;
+    var st = this.state || {};
+    var tab = st.tab || 'signup';
+    var role = st.role || 'founder';
+    var ROLES = [
+      { id: 'founder', label: 'Founder', field: 'Startup name', ph: 'What your startup is called' },
+      { id: 'investor', label: 'Investor', field: 'LinkedIn profile', ph: 'linkedin.com/in/your-name' },
+      { id: 'institution', label: 'E-Cell or incubator', field: 'Institution name', ph: 'Your college E-Cell or incubator' }
+    ];
+    var cur = ROLES.filter(function (r) { return r.id === role; })[0];
+    return {
+      isSignup: tab === 'signup',
+      isLogin: tab === 'login',
+      signupPressed: tab === 'signup' ? 'true' : 'false',
+      loginPressed: tab === 'login' ? 'true' : 'false',
+      signupTabBg: tab === 'signup' ? '#FFFDF8' : 'transparent',
+      loginTabBg: tab === 'login' ? '#FFFDF8' : 'transparent',
+      showSignup: function () { self.setState({ tab: 'signup', noteOn: false }); },
+      showLogin: function () { self.setState({ tab: 'login', noteOn: false }); },
+      goSignup: function () { self.setState({ tab: 'signup', noteOn: false }); },
+      goLogin: function () { self.setState({ tab: 'login', noteOn: false }); },
+      goInstitution: function () { self.setState({ tab: 'signup', role: 'institution', noteOn: false }); },
+      rolePills: ROLES.map(function (r) {
+        var on = r.id === role;
+        return { label: r.label, pressed: on ? 'true' : 'false', bg: on ? '#F2A33A' : '#FFFDF8', bd: on ? '#B35A00' : '#D9C7A8', pick: function () { self.setState({ role: r.id }); } };
+      }),
+      roleField: cur.field,
+      rolePlaceholder: cur.ph,
+      noteOn: !!st.noteOn,
+      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ noteOn: true }); }
+    };
+  }
+  goHero(k) {
+    var el = this._track;
+    if (!el) return;
+    var starts = [0, 0.1, 0.35, 0.56, 0.72, 0.86];
+    var heroLen = 5200 - Math.min(window.innerHeight, 980);
+    var top = el.getBoundingClientRect().top + window.scrollY + (starts[k] + (k ? 0.03 : 0)) * heroLen;
+    window.scrollTo({ top: Math.round(top), behavior: 'smooth' });
+  }
+  renderVals() {
+    var self = this;
+    if (!this._setTrack) this._setTrack = function (el) { self._track = el; };
+    var scrolled = (this.state && this.state.p) || 0;
+    var preview = Number(this.props.previewStep == null ? 0 : this.props.previewStep) / 100;
+    var p = Math.max(scrolled, preview);
+    var c01 = function (x) { return Math.min(1, Math.max(0, x)); };
+    var ramp = function (a, b) { return c01((p - a) / (b - a)); };
+    var ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
+    var win = function (a, b) {
+      var inn = a < 0 ? 1 : ramp(a + 0.004, a + 0.04);
+      var out = b > 1 ? 1 : 1 - ramp(b - 0.036, b - 0.004);
+      return Math.min(inn, out);
+    };
+    var starts = [0, 0.1, 0.35, 0.56, 0.72, 0.86];
+    var bounds = starts.slice(1);
+    var shellOn = !!(this.state && this.state.shellOn);
+    var w = [win(-1, bounds[0]), win(bounds[0], bounds[1]), win(bounds[1], bounds[2]), win(bounds[2], bounds[3]), win(bounds[3], bounds[4]), win(bounds[4], shellOn ? 0.975 : 2)];
+    var step = 0;
+    for (var i = 0; i < bounds.length; i++) { if (p >= bounds[i]) step = i + 1; }
+    var night = ramp(0.84, 0.93);
+    var dark = night >= 0.5;
+    var A = [255, 253, 248], B = [28, 20, 11];
+    var bgA = [0, 1, 2].map(function (k) { return Math.round(A[k] + (B[k] - A[k]) * night); });
+    var ink = dark ? '#FFFDF8' : '#2E2315';
+    var soft = dark ? '#EFE6B8' : '#6B5A43';
+    var cardBd2 = dark ? '#6B5A43' : '#D9C7A8';
+    var st = this.state || {};
+    var base = {
+      trackRef: this._setTrack,
+      p: p,
+      dotsO: shellOn ? (1 - ramp(0.93, 0.985)).toFixed(3) : 1,
+      goC1: function () { self.goHero(0); }, goC2: function () { self.goHero(1); }, goC3: function () { self.goHero(2); },
+      goC4: function () { self.goHero(3); }, goC5: function () { self.goHero(4); }, goC6: function () { self.goHero(5); },
+      bg: 'rgb(' + bgA.join(',') + ')',
+      ink: ink, soft: soft,
+      trackC: dark ? '#4A3B26' : '#EFE6B8',
+      cardBg: dark ? '#2A2015' : '#FFFDF8',
+      cardBd: dark ? '#4A3B26' : '#EFE6B8',
+      cardBd2: cardBd2,
+      accentText: dark ? '#F6C453' : '#B35A00',
+      hlC: dark ? '#E9800E' : '#F6C453',
+      menuOpen: !!st.menuOpen,
+      menuExpanded: st.menuOpen ? 'true' : 'false',
+      toggleMenu: function () { self.setState({ menuOpen: !(self.state && self.state.menuOpen) }); },
+      closeMenu: function () { self.setState({ menuOpen: false }); },
+      goLoginMenu: function () { self.setState({ menuOpen: false, tab: 'login', noteOn: false }); }
+    };
+
+    // Headings: words rise in one by one; the key word's underline fills with its stage
+    var titles = [
+      { w: ['Where', 'new', 'ventures', 'find', 'the', 'investors', 'who', 'fit.'], key: 7, hl: 1 },
+      { w: ['Every', 'startup', 'starts', 'in', 'a', 'shell.'], key: 5, hl: ramp(0.1, 0.2) },
+      { w: ['Watch', 'your', 'yolk', 'set.'], key: 2, hl: ramp(0.4, 0.54) },
+      { w: ['Find', 'the', 'few', 'who', 'fit.'], key: 4, hl: ramp(0.62, 0.72) },
+      { w: ['See', 'why', 'you', 'matched.'], key: 1, hl: ramp(0.73, 0.8) },
+      { w: ['Your', 'venture,', 'a', 'new', 'star.'], key: 4, hl: ramp(0.88, 0.95) }
+    ];
+    var questions = [
+      'Who would actually invest in this?',
+      'What do investors want to see first?',
+      'Am I ready to pitch yet?',
+      'Out of every investor out there, who fits me?',
+      'Why do investors keep saying no?',
+      'So who do I write to this week?'
+    ];
+    for (var k = 0; k < 6; k++) {
+      var n = k + 1, s0 = starts[k];
+      base['c' + n + 'o'] = w[k].toFixed(3);
+      base['c' + n + 'v'] = w[k] > 0.01 ? 'visible' : 'hidden';
+      base['l' + n + 'x'] = ((1 - w[k]) * -22).toFixed(1);
+      base['r' + n + 'x'] = ((1 - w[k]) * 22).toFixed(1);
+      base['d' + n + 'w'] = k === step ? 24 : 6;
+      base['d' + n + 'c'] = k === step ? '#F2A33A' : (dark ? '#5A4A33' : '#D9C7A8');
+      var T = titles[k];
+      base['h' + n + 'w'] = T.w.map(function (word, j) {
+        var o = k === 0 ? 1 : ease(ramp(s0 - 0.015 + 0.006 * j, s0 + 0.015 + 0.006 * j));
+        return { t: word, o: o.toFixed(3), y: ((1 - o) * 18).toFixed(1), hw: j === T.key ? Math.round(100 * T.hl) : 0 };
+      });
+      var q = questions[k];
+      var tq = k === 0 ? 1 : ramp(s0, s0 + 0.04);
+      var cut = Math.round(q.length * tq);
+      base['q' + n + 'a'] = q.slice(0, cut);
+      base['q' + n + 'b'] = q.slice(cut);
+      base['q' + n + 'c'] = tq > 0 && tq < 1 ? 1 : 0;
+      base['a' + n + 'o'] = (k === 0 ? 1 : ramp(s0 + 0.035, s0 + 0.06)).toFixed(3);
+    }
+
+    // Right-hand cards, in step with the egg
+    var tickState = function (on) {
+      return on ? { bg: '#F2A33A', bd: '#F2A33A', mk: '✓', c: ink } : { bg: 'transparent', bd: cardBd2, mk: '', c: soft };
+    };
+    var crackTags = [0.12, 0.15, 0.18].map(function (th) { return p >= th + 0.007; });
+    var added = crackTags.filter(Boolean).length;
+    crackTags.forEach(function (on, j) {
+      var tsv = tickState(on);
+      base['t' + (j + 1) + 'bg'] = tsv.bg; base['t' + (j + 1) + 'bd'] = tsv.bd; base['t' + (j + 1) + 'mk'] = tsv.mk; base['t' + (j + 1) + 'c'] = tsv.c;
+      base['t' + (j + 1) + 's'] = on ? 'Added' : '…';
+    });
+    base.profileNote = added + ' of 3 added';
+    var fill = ramp(0.4, 0.54);
+    var rd = Math.round(20 + 65 * fill);
+    base.rd = rd;
+    base.rdWord = rd < 40 ? 'Raw' : rd < 70 ? 'Setting nicely' : rd < 90 ? 'Jammy · almost investor-ready' : 'Ready';
+    [true, p >= 0.435, p >= 0.465, p >= 0.495, p >= 0.525].forEach(function (on, j) {
+      var tsv = tickState(on), id = 't' + (j + 4);
+      base[id + 'bg'] = tsv.bg; base[id + 'bd'] = tsv.bd; base[id + 'mk'] = tsv.mk; base[id + 'c'] = tsv.c;
+    });
+    var rings = [{ r: 22, n: 10, off: 10 }, { r: 31, n: 12, off: 0 }, { r: 40, n: 14, off: 13 }];
+    var fits = { '0-1': 'm', '1-8': 'm', '2-4': 'm', '2-10': 'near' };
+    var sweepT = ramp(0.62, 0.72), sweepA = -90 + 360 * sweepT;
+    var sc = 0, sm = 0, sn = 0;
+    rings.forEach(function (rg, ri) {
+      for (var i2 = 0; i2 < rg.n; i2++) {
+        var ang = -90 + (360 / rg.n) * i2 + rg.off;
+        var angN = ((ang + 90) % 360 + 360) % 360 - 90;
+        if (sweepT > 0 && angN <= sweepA) {
+          sc++;
+          var kind = fits[ri + '-' + i2];
+          if (kind === 'm') sm++; else if (kind === 'near') sn++;
+        }
+      }
+    });
+    base.sc = sc; base.sm = sm; base.sn = sn; base.sf = sc - sm - sn;
+    base.swp = Math.round(sweepT * 100);
+    for (var e = 1; e <= 5; e++) base['e' + e + 'o'] = ramp(0.725 + 0.018 * (e - 1), 0.745 + 0.018 * (e - 1)).toFixed(3);
+    var sent = p >= 0.93;
+    base.w1bg = sent ? '#F2A33A' : 'transparent';
+    base.w1mk = sent ? '✓' : '';
+    base.sentLine = sent ? 'Request sent to Angel network' : 'Pick your first request';
+    base.leftLine = sent ? '2 requests left this week' : '3 requests left this week';
+
+    // Stars for the night sky behind the whole hero
+    if (!this._stars) {
+      var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      var d1 = '', d2 = '';
+      for (var sI = 0; sI < 110; sI++) {
+        var dd = 'M' + (rnd() * 100).toFixed(2) + ' ' + (rnd() * 100).toFixed(2) + 'h0';
+        if (sI % 5 === 0) d2 += dd; else d1 += dd;
+      }
+      this._stars = [d1, d2];
+    }
+    base.starsD = this._stars[0];
+    base.starsD2 = this._stars[1];
+    base.starsO = (0.85 * night).toFixed(3);
+    base.twinkle = (0.5 + 0.5 * Math.sin(p * 80)).toFixed(3);
+    var dv = this.demoVals();
+    return Object.assign(base, dv, this.authVals(), this.shellVals(dv));
+  }
+}
+</script>
+</body>
+</html>

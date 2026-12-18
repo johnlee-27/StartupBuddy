@@ -1,0 +1,10 @@
+node_modules
+.next
+.pglite
+.env
+.env*.local
+.env.local
+.vercel
+*.log
+design/__pycache__
+.DS_Store

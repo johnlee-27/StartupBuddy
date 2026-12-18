@@ -1,2 +1,84 @@
-# StartupBuddy
-helps early-stage founders find investors who actually fit them, and shows both sides why each match was made. It launches inside college incubators and E-Cells, where founders and investors already meet, and earns money from those institutions and from optional paid tiers, never from a cut of money raised.
+# Venova
+
+**Live:** https://venova-kappa.vercel.app · Formerly StartupBuddy and RADIENCE (Hackatopia 2K26).
+
+Venova matches early-stage founders with investors who fit them, and lets E-Cells and incubators verify the founders they know. One website, three kinds of account (founder, investor, E-Cell or incubator), all reading and writing the same database, so a request a founder sends shows up for the investor and the founder's E-Cell straight away.
+
+## Run it on your computer
+
+You need Node.js 22 or newer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. With no `DATABASE_URL`, the site uses a built-in Postgres (PGlite) that keeps its data in `./.pglite`. Delete that folder to start empty.
+
+To try the production build locally:
+
+```bash
+npm run build
+INSECURE_COOKIES=1 npm start
+```
+
+`INSECURE_COOKIES=1` lets the login cookie work over plain `http://localhost`. Never set it on a real server.
+
+## Settings
+
+| Variable | What it is |
+|---|---|
+| `DATABASE_URL` | Postgres connection string. On Vercel the Neon integration sets it. |
+| `AUTH_SECRET` | A long random string that signs login sessions. Required on Vercel. Make one with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`. Changing it signs everyone out. |
+
+The database tables are created automatically the first time the site connects.
+
+## Deploy on Vercel
+
+1. Import the project into Vercel (framework: Next.js).
+2. Add the Neon Postgres integration from the Vercel Marketplace (free plan) and connect it to the project. It adds `DATABASE_URL`.
+3. Add `AUTH_SECRET` for Production and Preview.
+4. Deploy.
+
+## How founders join their E-Cell or incubator
+
+Every E-Cell or incubator gets a join code (six characters, or one they choose, like `ECELLVIT`). They find it on their **Join requests** page, with buttons to copy the code or a sign-up link that already contains it.
+
+1. A founder enters the code on **Your E-Cell** (or in the last step of setup, or when signing up), with an optional note such as their course and roll number.
+2. The E-Cell sees the request with that note and can **Accept and verify**, **Ask a question** (the founder replies from Your E-Cell), or **Decline**.
+3. Accepting verifies the startup: investors see "Verified by …" on its profile, and it gets +15 readiness.
+
+Codes starting with `DEMO` are kept for the demo accounts. Ten wrong codes in 15 minutes pause code lookups for that founder.
+
+## Demo accounts
+
+The log-in and sign-up screens offer a founder, investor and E-Cell demo. Demo accounts are shared by every visitor, reset at most once an hour, and live in their own sandbox: demo users never see or contact real users, and real users never see demo data.
+
+## How the code is laid out
+
+- `app/` pages and API routes. `app/api/action` handles every change a signed-in user makes; `app/api/state` returns everything one user's dashboard needs.
+- `lib/` server code: database (`db.js`, `schema.js`), sessions and passwords (`auth.js`), matching and readiness rules (`logic.js`), every action with its permission checks (`actions.js`), dashboard data per role (`state.js`), sign-up (`signup.js`) and the demo sandbox (`demo.js`).
+- `components/AppFrame.js` loads a dashboard, refreshes it every 10 seconds and when the tab comes back into view, and sends actions.
+- `components/compiled/` the landing page and the three dashboards. **These files are generated. Do not edit them by hand.**
+
+## Changing the design
+
+The pages are written as design files and compiled to React:
+
+- `design/app_founder.py`, `design/app_investor.py`, `design/app_ecell.py` generate the dashboards into `design/out/`. Shared pieces (sidebar, phone menu, settings cards, styles) are in `design/vx.py`.
+- `design/landing_patch.py` turns the landing design in `design/landing/src/` into the live landing page.
+- `tools/dc2react.mjs` compiles each design file into a component.
+
+After changing any of them, rebuild everything with:
+
+```bash
+npm run compile:designs
+```
+
+(It needs Python 3.)
+
+## Things to know
+
+- Venova sends no emails. Forgotten passwords are reset by writing to venova.org@gmail.com; E-Cell invites for investors and teammates work through links.
+- Founders can send 3 requests a week (the week starts Monday, India time). Investors choose how many new conversations they take a month.
+- The Terms of Use and Privacy Policy are at `/terms` and `/privacy`. Have a lawyer read them before a public launch.

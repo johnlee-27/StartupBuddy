@@ -1,0 +1,6 @@
+.pglite
+.next
+node_modules
+design/__pycache__
+*.log
+.env*
