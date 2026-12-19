@@ -151,7 +151,7 @@ section{scroll-margin-top:84px}
 .vc-submit{min-height:42px;border-radius:999px;border:0;background:#2E2315;color:#FFFDF8;font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer;transition:background-color .2s}
 .vc-submit:hover{background:#4A3B26}
 .vc-note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#F3DC85;font-size:12.5px;line-height:1.4;text-align:center}
-.vc-nav{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,248,.9);border:1px solid rgba(201,164,114,.5);box-shadow:0 16px 32px -18px rgba(46,35,21,.55)}
+.vc-nav{position:absolute;left:50%;bottom:20px;bottom:max(16px, calc(16px + 100lvh - 100svh));transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(255,253,248,.9);border:1px solid rgba(201,164,114,.5);box-shadow:0 16px 32px -18px rgba(46,35,21,.55)}
 .vc-arrow{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#2E2315;text-decoration:none;font-size:15px;font-weight:700;transition:background-color .2s,opacity .2s}
 .vc-arrow:hover{background:rgba(243,220,133,.45)}
 .vc-arrow[aria-disabled="true"]{opacity:.25;pointer-events:none}
@@ -183,6 +183,70 @@ section{scroll-margin-top:84px}
 .vc-nav[data-cur="5"] .vc-dot[data-k="3"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
 .vc-nav[data-cur="5"] .vc-dot[data-k="4"]{background:#F6C453;border-color:#F6C453;color:#2E2315}
 .vc-nav[data-cur="5"] .vc-dot[data-k="5"]{background:#F2A33A;border-color:#B35A00;color:#2E2315;box-shadow:0 0 0 4px rgba(246,196,83,.3)}
+.vc-m{display:none;position:absolute;left:0;top:0;z-index:0;box-sizing:border-box;flex-direction:column;align-items:stretch;justify-content:center;gap:12px;padding:4px 2px;color:#2E2315;font-family:'Plus Jakarta Sans',system-ui,sans-serif;text-align:center;pointer-events:none}
+[data-ph="1"] .vc-ch>*:not(.vc-m){display:none !important}
+[data-ph="1"] .vc-m{display:flex}
+.vc-ch[data-on]>.vc-m{pointer-events:auto}
+.vm-veil{position:absolute;inset:-34px -26px;z-index:-1;border-radius:40px;background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(255,253,248,.9) 0%,rgba(255,253,248,.72) 58%,rgba(255,253,248,0) 100%);pointer-events:none}
+.vm-eb{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#B35A00}
+.vm-h{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:27px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.vm-sub{margin:0;font-size:14px;line-height:1.5;color:#6B5A43;text-wrap:balance}
+.vm-head{display:flex;flex-direction:column;gap:8px}
+.vm-stack{display:flex;flex-direction:column;gap:10px}
+.vm-card{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:18px;background:rgba(255,253,248,.78);border:1px solid rgba(201,164,114,.45)}
+.vm-card:focus-visible{outline:2px solid #F2A33A;outline-offset:2px}
+.vm-t{margin:0 0 4px;font-size:15.5px;font-weight:700;transition:color .2s}
+.vm-card:hover .vm-t,.vm-card:active .vm-t{color:#B35A00}
+.vm-list{margin:0;padding:0 0 0 16px;font-size:13px;line-height:1.45;color:#6B5A43}
+.vm-list li+li{margin-top:2px}
+.vm-seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(239,224,194,.9)}
+.vm-seg2 button{min-height:36px;border:0;border-radius:999px;background:transparent;color:#2E2315;font-family:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.vm-seg2 button[aria-pressed="true"]{background:#FFFDF8;box-shadow:0 4px 10px -6px rgba(107,90,67,.6)}
+.vm-invs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+.vm-invs::-webkit-scrollbar{display:none}
+.vm-inv{flex:1 0 auto;min-width:58px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 8px;border-radius:14px;border:1.5px solid;font-family:inherit;color:#2E2315;cursor:pointer}
+.vm-inv b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px;line-height:1.1}
+.vm-inv span{font-size:11px;font-weight:600;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.vm-ring{display:flex;align-items:center;gap:14px;text-align:left}
+.vm-ringsvg{position:relative;flex-shrink:0;width:136px;height:136px}
+.vm-ringsvg svg{display:block;width:100%;height:100%}
+.vm-ringc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.vm-ringc b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:38px;line-height:1}
+.vm-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.vm-panel{padding:14px 16px;border-radius:22px;background:rgba(255,253,248,.82);border:1px solid rgba(201,164,114,.45);box-shadow:0 20px 40px -32px rgba(107,90,67,.6);text-align:left}
+.vm-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.vm-stepb{width:100%;display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:18px;border:1.5px solid rgba(201,164,114,.45);background:rgba(255,253,248,.72);font-family:inherit;color:#2E2315;text-align:left;cursor:pointer;transition:border-color .2s,background-color .2s}
+.vm-stepb[aria-pressed="true"]{border-color:#F2A33A;background:#FFF3C4}
+.vm-stepb b{display:block;font-size:15px;line-height:1.3}
+.vm-stepb span.vm-stepd{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:#6B5A43;transition:opacity .3s}
+.vm-qs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vm-q{display:flex;align-items:flex-start;gap:8px;min-height:58px;padding:8px 10px;border-radius:14px;border:1.5px solid;font-family:inherit;text-align:left;color:#2E2315;cursor:pointer;transition:background-color .2s,border-color .2s}
+.vm-q .vc-qn{font-size:14px}
+.vm-q .vm-qt{font-weight:600;font-size:12.5px;line-height:1.3}
+.vm-ans{padding:14px 16px;border-radius:18px;background:rgba(255,253,248,.82);border:1px solid rgba(201,164,114,.45);text-align:left}
+.vm-body{margin:0;font-size:14px;line-height:1.6;color:#6B5A43;text-align:left}
+.vm-vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vm-val{padding:10px 6px;border-radius:16px;background:rgba(255,253,248,.72);border:1px solid rgba(201,164,114,.35)}
+.vm-val h3{margin:6px 0 3px;font-size:12.5px;font-weight:700;line-height:1.3}
+.vm-val p{margin:0;font-size:11px;line-height:1.4;color:#6B5A43}
+.vm-ticks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vm-ghost{min-height:46px;border-radius:999px;border:1.5px solid #2E2315;background:transparent;color:#2E2315;font-family:inherit;font-weight:600;font-size:14.5px;cursor:pointer}
+.vm-col{display:flex;flex-direction:column;gap:10px}
+.vm-sheet{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;background:#FFFDF8;color:#2E2315;font-family:'Plus Jakarta Sans',system-ui,sans-serif;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.vm-sheethead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,253,248,.96);border-bottom:1px solid #EFE6B8}
+.vm-x{width:44px;height:44px;border-radius:12px;border:1.5px solid #D9C7A8;background:#FFFDF8;color:#2E2315;font-size:22px;line-height:1;cursor:pointer}
+.vm-sheetbody{width:100%;max-width:480px;margin:0 auto;box-sizing:border-box;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+.vm-sheet .vc-grid2{grid-template-columns:1fr}
+.vm-sheet .vc-inp{min-height:48px;font-size:16px}
+.vm-sheet .vc-fl{font-size:13.5px}
+.vm-sheet .vc-roles{flex-wrap:wrap}
+.vm-sheet .vc-role{min-height:40px;font-size:14px}
+.vm-sheet .vc-tab{min-height:44px;font-size:15px}
+.vm-sheet .vc-submit{min-height:50px;font-size:16px}
+.vm-sheet .vc-agree{font-size:13px}
+.vm-sheet .vc-agree input{width:20px;height:20px}
+@media (prefers-reduced-motion: reduce){.vm-stepb,.vm-q{transition:none}}
+@media (hover: none){.vc-dot::after{display:none}}
 </style>
 </helmet>
 <div id="top" style="font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #2E2315; background: #FFFDF8">
@@ -398,7 +462,7 @@ section{scroll-margin-top:84px}
 </div>
 </div>
 <sc-if value="{{shellOn}}" hint-placeholder-val="{{false}}">
-<div ref="{{layerRef}}" onMouseMove="{{shellMove}}" onMouseLeave="{{shellLeave}}" onClick="{{shellClick}}" style="position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #1C140B; opacity: 0; visibility: hidden">
+<div ref="{{layerRef}}" data-ph="{{phFlag}}" onMouseMove="{{shellMove}}" onMouseLeave="{{shellLeave}}" onClick="{{shellClick}}" style="position: absolute; inset: 0; z-index: 3; overflow: hidden; background: #1C140B; opacity: 0; visibility: hidden">
 <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: {{shStarsO}}"><path d="{{starsD}}" stroke="#FFF3C4" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none"></path><path d="{{starsD2}}" stroke="#FFFDF8" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke" fill="none" opacity="{{twinkle}}"></path></svg>
 <canvas ref="{{cvRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block"></canvas>
 <div ref="{{cloneRef}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 300px; height: 300px; transform-origin: 0 0; pointer-events: none; visibility: hidden">
@@ -406,6 +470,7 @@ section{scroll-margin-top:84px}
 </div>
 <sc-if value="{{chOn}}" hint-placeholder-val="{{false}}">
 <div class="vc-ch" id="who" data-k="0" role="region" aria-label="Who it's for">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">01 · Who it's for</p><h2 class="vm-h">Built for every side of a first cheque</h2><p class="vm-sub">Founders, investors and the institutions that back them each get something different from a match.</p></div><div class="vm-stack"><div class="vm-card" tabindex="0" style="margin-top: 0"><span class="vc-pl" aria-hidden="true" style="width: 30px; height: 30px; flex-shrink: 0"></span><div style="min-width: 0"><h3 class="vm-t">Founders</h3><ul class="vm-list"><li>Investors for your stage and sector</li><li>A readiness score with what to fix</li><li>Honest reasons when it's not a fit</li></ul></div></div><div class="vm-card" tabindex="0" style="margin-top: 0"><span class="vc-pl" aria-hidden="true" style="width: 30px; height: 30px; flex-shrink: 0"></span><div style="min-width: 0"><h3 class="vm-t">Investors</h3><ul class="vm-list"><li>Fewer requests, each with a note</li><li>Founders verified by their E-Cell</li><li>The match reasons on every request</li></ul></div></div><div class="vm-card" tabindex="0" style="margin-top: 0"><span class="vc-pl" aria-hidden="true" style="width: 30px; height: 30px; flex-shrink: 0"></span><div style="min-width: 0"><h3 class="vm-t">E-Cells and incubators</h3><ul class="vm-list"><li>Verify startups, invite your investors</li><li>Requests and meetings in one place</li><li>Demo days without spreadsheets</li></ul></div></div></div></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb0" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb0" startOffset="50%" text-anchor="middle">01 · Who it's for</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Built for every side of a first cheque</h2>
@@ -417,6 +482,7 @@ section{scroll-margin-top:84px}
 <span class="vc-a vc-vline" aria-hidden="true" style="left: 890px; top: 382px; height: 220px"></span>
 </div>
 <div class="vc-ch" id="demo" data-k="1" role="region" aria-label="Try a match">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">02 · Try a match</p><h2 class="vm-h">Tweak your startup. Watch the scores move.</h2></div><div class="vm-seg2" role="group" aria-label="Show"><button type="button" aria-pressed="{{mScoreP}}" onClick="{{mShowScore}}">The scores</button><button type="button" aria-pressed="{{mStartP}}" onClick="{{mShowStart}}">Your startup</button></div><sc-if value="{{mScore}}" hint-placeholder-val="{{true}}"><div class="vm-col"><div class="vm-invs" role="group" aria-label="Sample investors"><sc-for list="{{mInvs}}" as="v" hint-placeholder-count="5"><button type="button" class="vc-press vm-inv" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="border-color: {{v.bd}}; background: {{v.bg}}"><b style="color: {{v.scoreC}}">{{v.score}}</b><span>{{v.short}}</span></button></sc-for></div><div class="vm-ring"><div class="vm-ringsvg"><svg viewBox="578 319 284 284" aria-hidden="false"><sc-for list="{{ring}}" as="z" hint-placeholder-count="5"><path d="{{z.d}}" fill="none" stroke="#2E2315" stroke-width="27" stroke-opacity="{{z.on}}" style="pointer-events: none; transition: stroke-opacity .2s"></path><path d="{{z.d}}" fill="none" stroke="#EFE0C2" stroke-width="22" style="pointer-events: none"></path><path d="{{z.d}}" fill="none" stroke="{{z.color}}" stroke-width="22" pathLength="100" stroke-dasharray="{{z.dash}}" style="pointer-events: none; transition: stroke-dasharray .5s cubic-bezier(.3,1.3,.5,1)"></path><path d="{{z.d}}" fill="none" stroke="transparent" stroke-width="44" onClick="{{z.pick}}" style="cursor: pointer"><title>{{z.short}}</title></path></sc-for></svg><div class="vm-ringc"><b style="color: {{sel.scoreC}}">{{sel.score}}</b><span class="vc-chip" style="margin-top: 6px; background: {{sel.chipBg}}">{{sel.status}}</span></div></div><div style="min-width: 0; flex: 1"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2">{{sel.name}}</p><p style="margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: #6B5A43">{{sel.line}}</p></div></div><div class="vm-legend"><sc-for list="{{ring}}" as="z" hint-placeholder-count="5"><button type="button" class="vc-press vc-leg" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}"><span class="vc-legdot" style="background: {{z.color}}"></span>{{z.short}} <span style="color: #6B5A43; font-weight: 500">{{z.pts}}</span></button></sc-for></div><p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A3B26"><strong>{{focus.title}}</strong> · {{focus.text}}</p><button type="button" class="vc-press vc-send" onClick="{{sendRequest}}" disabled="{{reqDisabled}}" style="margin-top: 0; background: {{reqBg}}">{{reqLabel}}</button></div></sc-if><sc-if value="{{mStart}}" hint-placeholder-val="{{false}}"><div class="vm-panel"><div class="vc-field"><p class="vc-lab">Sector</p><div role="group" aria-label="Sector" class="vc-segs"><span aria-hidden="true" class="vc-knob" style="transform: translateX({{secX}}%)"></span><sc-for list="{{sectorPills2}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press vc-seg" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="color: {{o.fg2}}">{{o.label}}</button></sc-for></div></div><div class="vc-field"><p class="vc-lab">Stage</p><div role="group" aria-label="Stage" class="vc-segs"><span aria-hidden="true" class="vc-knob" style="transform: translateX({{stageX}}%)"></span><sc-for list="{{stagePills2}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press vc-seg" aria-pressed="{{o.pressed}}" title="{{o.title}}" onClick="{{o.pick}}" style="color: {{o.fg2}}">{{o.label}}</button></sc-for></div></div><div class="vc-field"><div style="display: flex; justify-content: space-between; align-items: baseline"><p class="vc-lab">Raising</p><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 17px; color: #B35A00">{{askLabel}}</span></div><div role="group" aria-label="Amount you are raising" style="position: relative; height: 40px"><div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; top: 10px; height: 4px; border-radius: 999px; background: #E8D7B5"><div style="height: 100%; width: {{askFill}}%; border-radius: 999px; background: #F2A33A; transition: width .38s cubic-bezier(.3,1.3,.5,1)"></div></div><span aria-hidden="true" style="position: absolute; top: 2px; left: calc(14px + (100% - 28px) * {{askPos}}); width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #FFF3C4 0%, #F6C453 45%, #E9800E 100%); box-shadow: 0 0 0 5px rgba(246,196,83,0.25); transition: left .38s cubic-bezier(.3,1.3,.5,1)"></span><sc-for list="{{askStops}}" as="o" hint-placeholder-count="4"><button type="button" class="vc-press" aria-pressed="{{o.pressed}}" aria-label="{{o.aria}}" onClick="{{o.pick}}" style="position: absolute; top: 0; left: calc(14px + (100% - 28px) * {{o.pos}}); width: 52px; margin-left: -26px; height: 40px; padding: 0; border: 0; background: transparent; color: {{o.fg2}}; font-family: inherit; font-weight: 600; font-size: 11.5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; cursor: pointer"><span style="width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: {{o.dot2}}"></span><span>{{o.label}}</span></button></sc-for></div></div><div style="display: flex; align-items: center; gap: 12px"><div aria-hidden="true" style="position: relative; width: 34px; height: 34px; border-radius: 50%; background: {{yolk}}; box-shadow: inset -4px -5px 0 rgba(46,35,21,0.12), 0 0 0 4px rgba(246,196,83,0.18); transition: background-color .4s; flex-shrink: 0"></div><div style="flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 700; font-size: 14px">Readiness</span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px">{{readiness}}<span style="font-family: inherit; font-size: 11px; color: #6B5A43">/100</span></span></div></div><div class="vc-checks"><sc-for list="{{checks}}" as="c" hint-placeholder-count="6"><button type="button" class="vc-press vc-chk" aria-pressed="{{c.pressed}}" onClick="{{c.toggle}}" title="{{c.label}}" style="border-color: {{c.bd2}}; background: {{c.bg2}}"><span class="vc-chkdot" style="background: {{c.dot2}}">{{c.mk}}</span><span class="vc-chkl">{{c.label2}}</span><span class="vc-chkp">+{{c.pts}}</span></button></sc-for></div><p role="status" style="margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(201,164,114,.4); font-size: 13px; text-align: center"><strong>{{sel.name}}</strong> scores <strong style="color: {{sel.scoreC}}">{{sel.score}}</strong> · {{sel.status}}</p></div></sc-if></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb1" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb1" startOffset="50%" text-anchor="middle">02 · Try a match</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 270px; top: 180px; width: 900px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px">Tweak your startup. Watch the scores move.</h2>
@@ -430,6 +496,7 @@ section{scroll-margin-top:84px}
 <p class="vc-a" role="status" style="left: 500px; top: 648px; width: 440px; font-size: 13.5px; line-height: 1.5; text-align: center; color: #4A3B26"><strong>{{focus.title}}</strong> · {{focus.text}}</p>
 </div>
 <div class="vc-ch" id="pilot" data-k="2" role="region" aria-label="For institutions">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">03 · For institutions</p><h2 class="vm-h">Bring Venova to your E-Cell</h2><p class="vm-sub">Free for one semester. We set up your startups; you invite the investors who already come to your pitch nights.</p></div><ol class="vm-steps"><sc-for list="{{pSteps}}" as="q" hint-placeholder-count="3"><li><button type="button" class="vc-press vm-stepb" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}"><span class="vc-pl vc-num" style="width: 44px; height: 44px; flex-shrink: 0; font-size: 16px; box-shadow: {{q.glow}}">{{q.n}}</span><span style="min-width: 0"><b style="color: {{q.tc}}">{{q.t}}</b><span class="vm-stepd" style="opacity: {{q.dO}}">{{q.d}}</span></span></button></li></sc-for></ol><div><a href="#join" onClick="{{goInstitution}}" class="vc-cta">Join the pilot <span aria-hidden="true">→</span></a><p style="margin: 10px 0 0; font-size: 13px; color: #6B5A43">No card needed.</p></div></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb2" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb2" startOffset="50%" text-anchor="middle">03 · For institutions</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Bring Venova to your E-Cell</h2>
@@ -439,6 +506,7 @@ section{scroll-margin-top:84px}
 <div class="vc-a" style="left: 510px; top: 588px; width: 420px; text-align: center"><a href="#join" onClick="{{goInstitution}}" class="vc-cta">Join the pilot <span aria-hidden="true">→</span></a><p style="margin: 12px 0 0; font-size: 13px; color: #6B5A43">Free for one semester. No card needed.</p></div>
 </div>
 <div class="vc-ch" id="faq" data-k="3" role="region" aria-label="Questions">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">04 · Questions</p><h2 class="vm-h">Questions, answered</h2><p class="vm-sub">Tap a question. Its answer opens below.</p></div><div class="vm-qs"><sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><button type="button" class="vc-press vm-q" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" style="border-color: {{q.bd}}; background: {{q.bg}}"><span class="vc-qn" style="color: {{q.nc}}">{{q.n}}</span><span class="vm-qt">{{q.q}}</span></button></sc-for></div><div class="vm-ans" role="status"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.25">{{faqA.q}}</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #4A3B26">{{faqA.a}}</p></div></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb3" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb3" startOffset="50%" text-anchor="middle">04 · Questions</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Questions, answered</h2>
@@ -448,6 +516,7 @@ section{scroll-margin-top:84px}
 <div class="vc-a" role="status" style="left: 340px; top: 510px; width: 760px; text-align: center"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em">{{faqA.q}}</p><p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #4A3B26">{{faqA.a}}</p></div>
 </div>
 <div class="vc-ch" id="about" data-k="4" role="region" aria-label="About Venova">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">05 · About Venova</p><h2 class="vm-h">Started at a hackathon. Built for the founders around us.</h2></div><div class="vm-seg2" role="group" aria-label="Show"><button type="button" aria-pressed="{{mStoryP}}" onClick="{{mShowStory}}">Our story</button><button type="button" aria-pressed="{{mNameP}}" onClick="{{mShowName}}">Why “Venova”</button></div><sc-if value="{{mStory}}" hint-placeholder-val="{{true}}"><div class="vm-panel vm-col"><p class="vm-body">Venova began as our entry to <strong style="color: #2E2315">Hackatopia 2K26</strong>, a 24-hour national-level hackathon, where it was shortlisted in the online round. We kept building it for the founders, investors and E-Cells around us, starting in Mumbai.</p><p class="vm-body">Investor lists are easy to find. Knowing which investors fit your startup, and why the others keep saying no, is not. That gap is the whole product.</p></div></sc-if><sc-if value="{{mName}}" hint-placeholder-val="{{false}}"><div class="vm-panel vm-col"><div style="display: flex; align-items: center; gap: 14px"><span class="vc-pl vc-nova" aria-hidden="true" style="width: 44px; height: 44px; flex-shrink: 0"></span><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.05; letter-spacing: -0.02em">Venture <span style="color: #E9800E">+</span> nova</p></div><p class="vm-body">In astronomy, a nova is a star that suddenly flares many times brighter than before. We named Venova after that moment: when a new venture finally gets seen by the right people.</p></div></sc-if><div class="vm-vals"><div class="vm-val"><span class="vc-pl" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0"></span><h3>Every match is explained</h3><p>The score, the reasons, the one fix.</p></div><div class="vm-val"><span class="vc-pl" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0"></span><h3>Fewer, better requests</h3><p>Three a week, each with a note.</p></div><div class="vm-val"><span class="vc-pl" aria-hidden="true" style="width: 14px; height: 14px; flex-shrink: 0"></span><h3>Never a cut of your raise</h3><p>No fees on capital, ever.</p></div></div></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb4" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb4" startOffset="50%" text-anchor="middle">05 · About Venova</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 270px; top: 176px; width: 900px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 40px">Started at a hackathon.<br>Built for the founders around us.</h2>
@@ -460,6 +529,7 @@ section{scroll-margin-top:84px}
 <div class="vc-a vc-hov" tabindex="0" style="left: 920px; top: 574px; width: 280px; text-align: center"><span class="vc-pl" aria-hidden="true" style="width: 16px; height: 16px; margin: 0 auto 10px"></span><h3 class="vc-t4">Never a cut of your raise</h3><p class="vc-small">No fees on capital, no shares, no holding money.</p></div>
 </div>
 <div class="vc-ch" id="join" data-k="5" role="region" aria-label="Get started">
+<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span><div class="vm-head"><p class="vm-eb">06 · Get started</p><h2 class="vm-h">Your first match is one profile away.</h2><p class="vm-sub">Pilot institutions verify their members, so everyone you meet is who they say they are.</p></div><ul class="vm-ticks"><li class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Free for founders and investors</li><li class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Your deck stays private</li><li class="vc-ckitem"><span class="vc-pl vc-tick" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 20 20" fill="none" stroke="#2E2315" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 8 14.5 16 6"></path></svg></span>Never a cut of your raise</li></ul><div class="vm-panel"><sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}"><div class="vm-col" style="text-align: center"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Welcome back, {{sessionFirst}}.</p><p style="margin: 0; font-size: 14px; color: #6B5A43">You are logged in.</p><a href="{{sessionTo}}" class="vc-press vc-submit" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Open your dashboard</a><button type="button" onClick="{{logoutNow}}" style="min-height: 40px; border: 0; background: transparent; color: #6B5A43; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">Log out</button></div></sc-if><sc-if value="{{notSignedIn}}" hint-placeholder-val="{{true}}"><div class="vm-col"><p class="vc-lab" style="margin: 0; text-align: center">I am joining as</p><div role="group" aria-label="I am joining as" class="vc-roles" style="flex-wrap: wrap"><sc-for list="{{rolePills}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" class="vc-role" style="min-height: 40px; border-color: {{o.bd}}; background: {{o.bg}}">{{o.label}}</button></sc-for></div><button type="button" class="vc-press vc-submit" onClick="{{openSignupSheet}}" style="min-height: 48px; font-size: 15px">Create your account</button><button type="button" class="vc-press vm-ghost" onClick="{{openLoginSheet}}">I already have an account</button><p style="margin: 0; text-align: center; font-size: 12.5px; line-height: 1.5; color: #6B5A43">Just looking? Try the <a href="#join" onClick="{{demoFounder}}" style="color: #2E2315; font-weight: 700">founder</a>, <a href="#join" onClick="{{demoInvestor}}" style="color: #2E2315; font-weight: 700">investor</a> or <a href="#join" onClick="{{demoHub}}" style="color: #2E2315; font-weight: 700">E-Cell</a> demo.</p><sc-if value="{{noteOn}}" hint-placeholder-val="{{false}}"><p role="status" class="vc-note" style="margin: 0; background: {{noteBg}}">{{note}}</p></sc-if></div></sc-if></div></div>
 <div class="vc-veil" aria-hidden="true"></div>
 <svg class="vc-deco" aria-hidden="true" width="1440" height="800" viewBox="0 0 1440 800"><defs><path id="vcEb5" d="M293.2 206.4 L314.2 201.3 L335.2 196.5 L356.3 191.9 L377.4 187.6 L398.5 183.5 L419.8 179.7 L441.0 176.2 L462.3 172.9 L483.6 169.9 L505.0 167.1 L526.4 164.7 L547.9 162.4 L569.3 160.4 L590.8 158.7 L612.3 157.3 L633.8 156.1 L655.4 155.2 L676.9 154.5 L698.4 154.1 L720.0 154.0 L741.6 154.1 L763.1 154.5 L784.6 155.2 L806.2 156.1 L827.7 157.3 L849.2 158.7 L870.7 160.4 L892.1 162.4 L913.6 164.7 L935.0 167.1 L956.4 169.9 L977.7 172.9 L999.0 176.2 L1020.2 179.7 L1041.5 183.5 L1062.6 187.6 L1083.7 191.9 L1104.8 196.5 L1125.8 201.3 L1146.8 206.4"></path></defs><text class="vc-eb"><textPath href="#vcEb5" startOffset="50%" text-anchor="middle">06 · Get started</textPath></text></svg>
 <h2 class="vc-a vc-h" style="left: 290px; top: 180px; width: 860px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 44px">Your first match is one profile away.</h2>
@@ -837,6 +907,9 @@ section{scroll-margin-top:84px}
 <span style="max-width: 720px">Venova is a discovery and introduction tool. It is not a stock exchange or an intermediary, never holds money, offers shares or takes a fee on capital raised, and gives no investment advice.</span>
 </div>
 </footer>
+<sc-if value="{{sheetOn}}" hint-placeholder-val="{{false}}">
+<div class="vm-sheet" role="dialog" aria-modal="true" aria-label="{{sheetTitle}}" onKeyDown="{{sheetKey}}"><div class="vm-sheethead"><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 70%); box-shadow: 0 0 0 4px #F3DC85"></span><span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Venova</span></span><button type="button" class="vm-x" aria-label="Close" onClick="{{closeSheet}}">×</button></div><div class="vm-sheetbody"><p class="vm-eb" style="text-align: center">06 · Get started</p><h2 class="vm-h" style="margin: 8px 0 18px; text-align: center">{{sheetTitle}}</h2><sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}"><div class="vc-form" style="text-align: center; padding: 18px 0"><p style="margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 24px">Welcome back, {{sessionFirst}}.</p><p style="margin: 0 0 18px; font-size: 15px; color: #6B5A43">You are logged in.</p><a href="{{sessionTo}}" class="vc-press vc-submit" style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Open your dashboard</a><button type="button" onClick="{{logoutNow}}" style="margin-top: 12px; border: 0; background: transparent; color: #6B5A43; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer">Log out</button></div></sc-if><sc-if value="{{notSignedIn}}" hint-placeholder-val="{{true}}"><div class="vc-tabs"><button type="button" onClick="{{showSignup}}" aria-pressed="{{signupPressed}}" class="vc-tab" style="background: {{signupTabBg}}">Sign up</button><button type="button" onClick="{{showLogin}}" aria-pressed="{{loginPressed}}" class="vc-tab" style="background: {{loginTabBg}}">Log in</button></div><sc-if value="{{isSignup}}" hint-placeholder-val="{{true}}"><form onSubmit="{{submit}}" class="vc-form"><div role="group" aria-label="I am joining as" class="vc-roles"><sc-for list="{{rolePills}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" class="vc-role" style="border-color: {{o.bd}}; background: {{o.bg}}">{{o.label}}</button></sc-for></div><div class="vc-grid2"><label class="vc-fl">Full name<input type="text" autocomplete="name" name="name" required maxlength="80" class="vc-inp"></label><label class="vc-fl">Email<input type="email" autocomplete="email" name="email" required maxlength="200" class="vc-inp"></label><label class="vc-fl">Password<input type="password" autocomplete="new-password" name="password" required minlength="8" class="vc-inp"></label><label class="vc-fl">{{roleField}}<input type="text" placeholder="{{rolePlaceholder}}" name="org" maxlength="100" class="vc-inp"></label></div><label class="vc-agree"><input type="checkbox" name="agree" required><span>I am 18 or older, and I agree to the <a href="/terms" target="_blank">Terms of Use</a> and <a href="/privacy" target="_blank">Privacy Policy</a>, and to Venova using my profile to make matches.</span></label><button type="submit" class="vc-press vc-submit">Create account</button></form></sc-if><sc-if value="{{isLogin}}" hint-placeholder-val="{{false}}"><form onSubmit="{{submit}}" class="vc-form"><div role="group" aria-label="I am logging in as" class="vc-roles"><sc-for list="{{rolePills}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" class="vc-role" style="border-color: {{o.bd}}; background: {{o.bg}}">{{o.label}}</button></sc-for></div><div class="vc-grid2"><label class="vc-fl">Email<input type="email" autocomplete="email" name="email" required maxlength="200" class="vc-inp"></label><label class="vc-fl">Password<input type="password" autocomplete="current-password" name="password" required class="vc-inp"></label></div><a href="#join" onClick="{{forgot}}" style="align-self: center; font-size: 13px; font-weight: 600; color: #2E2315">Forgot password?</a><button type="submit" class="vc-press vc-submit">Log in</button><p style="margin: 2px 0 0; text-align: center; font-size: 12.5px; color: #6B5A43">Just looking? Try the <a href="#join" onClick="{{demoFounder}}" style="color: #2E2315; font-weight: 700">founder</a>, <a href="#join" onClick="{{demoInvestor}}" style="color: #2E2315; font-weight: 700">investor</a> or <a href="#join" onClick="{{demoHub}}" style="color: #2E2315; font-weight: 700">E-Cell</a> demo.</p></form></sc-if><sc-if value="{{noteOn}}" hint-placeholder-val="{{false}}"><p role="status" class="vc-note" style="background: {{noteBg}}">{{note}}</p></sc-if></sc-if></div></div>
+</sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"previewStep":{"editor":"range","min":0,"max":100,"step":1,"default":0,"unit":"%","section":"Animation"},"$preview":{"width":1440,"height":9800}}'>
@@ -874,6 +947,8 @@ class Component extends DCLogic {
     if (st.shellOn && this._uS != null) this.applyCam(this._uS, false);
   }
   componentWillUnmount() {
+    if (this._probe && this._probe.parentNode) this._probe.parentNode.removeChild(this._probe);
+    if ((this.state || {}).sheet) this.unlockScroll();
     window.removeEventListener('scroll', this._onScroll);
     document.removeEventListener('scroll', this._onScroll, { capture: true });
     window.removeEventListener('resize', this._onScroll);
@@ -887,8 +962,30 @@ class Component extends DCLogic {
     var upd = {};
     var vw = window.innerWidth, vh = window.innerHeight;
     var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var on = vw >= 760 && vh >= 520 && vh <= 1600 && !calm;
+    // phones and portrait tablets: the chambers turn upright and use phone layouts
+    var ph = vw < 760 || (vw < 1100 && vw < vh * 0.75);
+    var svh = vh;
+    if (ph) {
+      var heroEl = el.querySelector('.vn-hero');
+      var lvh = heroEl ? heroEl.offsetHeight : 0;
+      if (lvh > 0 && lvh < 980) vh = lvh;
+      if (!this._probe && document.body) {
+        var pb = document.createElement('div');
+        pb.setAttribute('aria-hidden', 'true');
+        pb.style.cssText = 'position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+        document.body.appendChild(pb);
+        this._probe = pb;
+      }
+      svh = Math.min(vh, (this._probe && this._probe.offsetHeight) || vh);
+    }
+    this._vh = vh;
+    var on = !calm && (ph ? (vw >= 300 && svh >= 500) : (vw >= 760 && vh >= 520 && vh <= 1600));
     if (on !== !!st.shellOn) upd.shellOn = on;
+    if (ph !== !!st.ph) upd.ph = ph;
+    if (ph) {
+      var mW = Math.max(296, Math.min(520, vw - 24)), mH = Math.max(500, Math.min(860, svh - 84 - 72));
+      if (mW !== st.mW || mH !== st.mH || svh !== st.svh) { upd.mW = mW; upd.mH = mH; upd.svh = svh; }
+    }
     if (vw !== st.vw || vh !== st.vh) { upd.vw = vw; upd.vh = vh; }
     var stickyH = Math.min(vh, 980);
     var heroLen = 5200 - stickyH;
@@ -922,7 +1019,7 @@ class Component extends DCLogic {
     var el = this._track;
     if (!el) return;
     var T = this.SHELL_TIME;
-    var vh = window.innerHeight;
+    var vh = this._vh || window.innerHeight;
     var heroLen = 5200 - Math.min(vh, 980);
     var u = T.intro + k * (T.dwell + T.turn) + T.dwell * 0.5;
     var top = el.getBoundingClientRect().top + window.scrollY + heroLen + u * vh;
@@ -1100,7 +1197,7 @@ class Component extends DCLogic {
     var cv = this._cv, layer = this._layer;
     if (!cv || !layer || !cam) return;
     var W = layer.clientWidth, H = layer.clientHeight;
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var dpr = Math.min(cam.ph ? 1.5 : 2, window.devicePixelRatio || 1);
     var pw = Math.round(W * dpr), ph = Math.round(H * dpr);
     if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; }
     var ctx = cv.getContext('2d');
@@ -1157,6 +1254,13 @@ class Component extends DCLogic {
     var sd = Math.min(1.2, H / 800, Math.max(W / 1440, W / 1200));
     var V = sd * KD;
     var Ac = [W / 2, H / 2];
+    var PH = !!st.ph && !!st.mW, mW = st.mW || 360, mH = st.mH || 640, svh = st.svh || H, fM = 1;
+    if (PH) {
+      fM = Math.min(1240 / mH, 600 / mW);
+      var sM = Math.min(1, (W - 16) / mW, (svh - 84 - 70) / mH);
+      sd = sM / fM; V = sd * KD;
+      Ac = [W / 2, 84 + mH * sM / 2];
+    }
     var g = geo.g;
     var T = this.SHELL_TIME;
     var ss = function (k) { var s = Math.pow(g, k), a = k * Math.PI / 2; return [s * (T0[0] * Math.cos(a) - T0[1] * Math.sin(a)), s * (T0[0] * Math.sin(a) + T0[1] * Math.cos(a))]; };
@@ -1164,7 +1268,7 @@ class Component extends DCLogic {
     var star = st.star || { x: W / 2, y: H / 2, s: Math.min(H * 0.6, 600) };
     var sig0 = star.s / 300;
     var ki = -Math.log(sig0 / V) / Math.log(g);
-    var base = { sd: sd, KD: KD, T0: T0, RX: RX, W: W, H: H, ki: ki };
+    var base = { sd: sd, KD: KD, T0: T0, RX: RX, W: W, H: H, ki: ki, ph: PH, fM: fM, mW: mW, mH: mH };
     if (u < T.intro) {
       var t = Math.max(0, u) / T.intro;
       var e = sm(t);
@@ -1172,7 +1276,7 @@ class Component extends DCLogic {
       var w = sm((t - 0.08) / 0.8);
       var tg = ss(kap);
       var pull = 1 / (1 + 1.1 * Math.pow(Math.sin(Math.PI * t), 1.3));
-      return Object.assign(base, { A: [star.x + (Ac[0] - star.x) * w, star.y + (Ac[1] - star.y) * w], sig: V * Math.pow(g, -kap) * pull, rho: -90 * kap + RX, tgt: [tg[0] * w, tg[1] * w], phase: 0, t: t, act: -1, kap: kap });
+      return Object.assign(base, { A: [star.x + (Ac[0] - star.x) * w, star.y + (Ac[1] - star.y) * w], sig: V * Math.pow(g, -kap) * pull, rho: -90 * kap + RX + (PH ? 90 * w : 0), tgt: [tg[0] * w, tg[1] * w], phase: 0, t: t, act: -1, kap: kap });
     }
     var v = u - T.intro, seg = T.dwell + T.turn, last = T.n - 1;
     var chEnd = last * seg + T.dwell;
@@ -1180,13 +1284,13 @@ class Component extends DCLogic {
       var i = Math.min(last, Math.floor(v / seg)), w2 = v - i * seg, k2 = i, pl = 1, tt = 0;
       if (i < last && w2 > T.dwell) { tt = (w2 - T.dwell) / T.turn; k2 = i + sm(tt); pl = 1 / (1 + 1.3 * Math.pow(Math.sin(Math.PI * tt), 1.2)); }
       var near = Math.round(k2);
-      return Object.assign(base, { A: Ac, sig: V * Math.pow(g, -k2) * pl, rho: -90 * k2 + RX, tgt: ss(k2), phase: 1, t: tt, act: Math.abs(k2 - near) < 0.02 ? near : -1, kap: k2 });
+      return Object.assign(base, { A: Ac, sig: V * Math.pow(g, -k2) * pl, rho: -90 * k2 + RX + (PH ? 90 : 0), tgt: ss(k2), phase: 1, t: tt, act: Math.abs(k2 - near) < 0.02 ? near : -1, kap: k2 });
     }
     var to = Math.min(1, (v - chEnd) / T.outro), e2 = sm(to);
     var k5 = ss(last), s5 = V * Math.pow(g, -last);
     var sigW = Math.min((W - 120) / geo.bb[3], (H - 76 - 268) / geo.bb[2]);
     var sig = Math.exp(Math.log(s5) + (Math.log(sigW) - Math.log(s5)) * e2);
-    return Object.assign(base, { A: [Ac[0], Ac[1] + 112 * e2], sig: sig, rho: -90 * last + RX * (1 - e2), tgt: [k5[0] + (geo.bc[0] - k5[0]) * e2, k5[1] + (geo.bc[1] - k5[1]) * e2], phase: 2, t: to, act: to > 0.6 ? -2 : (to < 0.02 ? last : -1), kap: last, e2: e2 });
+    return Object.assign(base, { A: [Ac[0], Ac[1] + 112 * e2], sig: sig, rho: -90 * last + RX * (1 - e2) + (PH ? 90 * (1 - e2) : 0), tgt: [k5[0] + (geo.bc[0] - k5[0]) * e2, k5[1] + (geo.bc[1] - k5[1]) * e2], phase: 2, t: to, act: to > 0.6 ? -2 : (to < 0.02 ? last : -1), kap: last, e2: e2 });
   }
   tick(now) {
     this._raf = 0;
@@ -1306,6 +1410,7 @@ class Component extends DCLogic {
       if (!el) continue;
       var s = Math.pow(g, k), a = k * Math.PI / 2, ca = Math.cos(a) * s, sa = Math.sin(a) * s;
       var N = mul(M, mul([ca, sa, -sa, ca, 0, 0], Dm));
+      if (cam.ph) N = mul(N, [0, -cam.fM, cam.fM, 0, 720 - cam.fM * cam.mH / 2, 400 + cam.fM * cam.mW / 2]);
       var m = Math.hypot(N[0], N[1]);
       var o = cam.phase === 2 ? (k === 5 ? c01(1 - cam.e2 * 4) : 0) : (cam.phase === 0 ? (k === 0 ? c01((cam.t - 0.86) / 0.14) : 0) : c01(1 - Math.abs(k - cam.kap) * 3.4));
       var vis = o > 0.01 && m > 0.05 && m < 4;
@@ -1393,13 +1498,30 @@ class Component extends DCLogic {
       };
     });
     out.shStarsO = 1;
+    out.phFlag = st.ph ? '1' : '0';
+    out.mW = st.mW || 360; out.mH = st.mH || 640;
+    var mt = st.mtab || 'score', ma = st.mabout || 'story';
+    out.mScore = mt === 'score'; out.mStart = mt === 'start';
+    out.mScoreP = mt === 'score' ? 'true' : 'false'; out.mStartP = mt === 'start' ? 'true' : 'false';
+    out.mShowScore = function () { self.setState({ mtab: 'score' }); };
+    out.mShowStart = function () { self.setState({ mtab: 'start' }); };
+    out.mStory = ma === 'story'; out.mName = ma === 'name';
+    out.mStoryP = ma === 'story' ? 'true' : 'false'; out.mNameP = ma === 'name' ? 'true' : 'false';
+    out.mShowStory = function () { self.setState({ mabout: 'story' }); };
+    out.mShowName = function () { self.setState({ mabout: 'name' }); };
+    out.sheetOn = !!st.sheet;
+    out.sheetTitle = (st.tab || 'signup') === 'login' ? 'Welcome back' : 'Create your account';
+    out.openSignupSheet = function () { self.openSheet('signup'); };
+    out.openLoginSheet = function () { self.openSheet('login'); };
+    out.closeSheet = function () { self.closeSheet(); };
+    out.sheetKey = function (e) { if (e.key === 'Escape') self.closeSheet(); };
     out.shellMove = function (e) {
       var layer = self._layer;
       if (!layer) return;
       var b = layer.getBoundingClientRect();
       var x = e.clientX - b.left, y = e.clientY - b.top;
       var t = e.target;
-      var overUi = t && t.closest && t.closest('.vc-ch[data-on] .vc-a, .vc-ch[data-on] button, .vc-ch[data-on] a, .vc-nav');
+      var overUi = t && t.closest && t.closest('.vc-ch[data-on] .vc-a, .vc-ch[data-on] .vc-m, .vc-ch[data-on] button, .vc-ch[data-on] a, .vc-nav');
       var k = overUi ? -1 : self.hitChamber(x, y);
       self.setHover(k);
       if (self._tip && k >= 0) {
@@ -1408,7 +1530,18 @@ class Component extends DCLogic {
       }
     };
     out.shellLeave = function () { self.setHover(-1); };
-    out.shellClick = function () { var k = self._hov; if (k >= 0) { self.setHover(-1); self.goChamber(k); } };
+    out.shellClick = function (e) {
+      var k = self._hov;
+      // a tap has no hover first: find the chamber under the finger
+      if (k < 0 && e && e.clientX != null && self._layer) {
+        var t = e.target;
+        if (!(t && t.closest && t.closest('.vc-ch[data-on] .vc-a, .vc-ch[data-on] .vc-m, .vc-ch[data-on] button, .vc-ch[data-on] a, .vc-nav'))) {
+          var b = self._layer.getBoundingClientRect();
+          k = self.hitChamber(e.clientX - b.left, e.clientY - b.top);
+        }
+      }
+      if (k >= 0) { self.setHover(-1); self.goChamber(k); }
+    };
 
     // demo, restyled for nacre
     var askI = st.askI == null ? 1 : st.askI;
@@ -1416,6 +1549,10 @@ class Component extends DCLogic {
     out.stagePills2 = dv.stagePills.map(function (o) { return Object.assign({}, o, { fg2: o.pressed === 'true' ? '#2E2315' : '#6B5A43' }); });
     out.askStops = dv.askStops.map(function (o, k) { return Object.assign({}, o, { fg2: k === askI ? '#B35A00' : '#6B5A43', dot2: k === askI ? 'transparent' : (k < askI ? '#F2A33A' : '#C9A472') }); });
     out.checks = dv.checks.map(function (c) { var y = c.pressed === 'true'; return Object.assign({}, c, { label2: c.label === 'E-Cell verified' ? 'Verified' : c.label, bd2: y ? '#F2A33A' : 'rgba(201,164,114,0.55)', bg2: y ? 'rgba(246,196,83,0.24)' : 'rgba(255,253,248,0.55)', dot2: y ? '#F6C453' : '#E8D7B5' }); });
+    out.mInvs = dv.investors.map(function (v) {
+      var y = v.pressed === 'true';
+      return Object.assign({}, v, { short: String(v.name).split(',')[0], bd: y ? '#F2A33A' : 'rgba(217,199,168,0.75)', bg: y ? '#FFF3C4' : 'rgba(255,253,248,0.85)' });
+    });
     out.investors2 = dv.investors.map(function (v, i) {
       var y = v.pressed === 'true';
       return Object.assign({}, v, { bd: y ? '#F2A33A' : 'rgba(217,199,168,0.75)', bg: y ? '#FFF3C4' : 'rgba(255,253,248,0.8)' });
@@ -1666,9 +1803,9 @@ class Component extends DCLogic {
       loginTabBg: tab === 'login' ? '#FFFDF8' : 'transparent',
       showSignup: function () { self.setState({ tab: 'signup', noteOn: false }); },
       showLogin: function () { self.setState({ tab: 'login', noteOn: false }); },
-      goSignup: function (e) { if (toDash(e)) return; self.setState({ tab: 'signup', noteOn: false }); },
-      goLogin: function (e) { if (toDash(e)) return; self.setState({ tab: 'login', noteOn: false }); },
-      goInstitution: function () { self.setState({ tab: 'signup', role: 'institution', noteOn: false }); },
+      goSignup: function (e) { if (toDash(e)) return; if ((self.state || {}).ph && (self.state || {}).shellOn) { if (e && e.preventDefault) e.preventDefault(); self.openSheet('signup'); return; } self.setState({ tab: 'signup', noteOn: false }); },
+      goLogin: function (e) { if (toDash(e)) return; if ((self.state || {}).ph && (self.state || {}).shellOn) { if (e && e.preventDefault) e.preventDefault(); self.openSheet('login'); return; } self.setState({ tab: 'login', noteOn: false }); },
+      goInstitution: function (e) { if ((self.state || {}).ph && (self.state || {}).shellOn) { if (e && e.preventDefault) e.preventDefault(); self.setState({ role: 'institution' }); self.openSheet('signup'); return; } self.setState({ tab: 'signup', role: 'institution', noteOn: false }); },
       rolePills: ROLES.map(function (r) {
         var on = r.id === role;
         return { label: r.label, pressed: on ? 'true' : 'false', bg: on ? '#F2A33A' : '#FFFDF8', bd: on ? '#B35A00' : '#D9C7A8', pick: function () { self.setState({ role: r.id, noteOn: false }); } };
@@ -1683,11 +1820,34 @@ class Component extends DCLogic {
       demoFounder: demo('founder'), demoInvestor: demo('investor'), demoHub: demo('hub')
     };
   }
+  openSheet(tab) {
+    if (!(this.state || {}).sheet) {
+      var y = window.scrollY || window.pageYOffset || 0;
+      this._sheetY = y;
+      var b = document.body.style;
+      b.position = 'fixed'; b.top = (-y) + 'px'; b.left = '0'; b.right = '0'; b.width = '100%';
+      document.documentElement.style.overflow = 'hidden';
+    }
+    this.setState({ sheet: true, tab: tab || (this.state || {}).tab || 'signup', noteOn: false, menuOpen: false });
+    var self = this;
+    setTimeout(function () { var x = document.querySelector('.vm-sheet .vm-x'); if (x) x.focus(); }, 60);
+  }
+  unlockScroll() {
+    var b = document.body.style;
+    b.position = ''; b.top = ''; b.left = ''; b.right = ''; b.width = '';
+    document.documentElement.style.overflow = '';
+    window.scrollTo(0, this._sheetY || 0);
+  }
+  closeSheet() {
+    if (!(this.state || {}).sheet) return;
+    this.unlockScroll();
+    this.setState({ sheet: false });
+  }
   goHero(k) {
     var el = this._track;
     if (!el) return;
     var starts = [0, 0.1, 0.35, 0.56, 0.72, 0.86];
-    var heroLen = 5200 - Math.min(window.innerHeight, 980);
+    var heroLen = 5200 - Math.min(this._vh || window.innerHeight, 980);
     var top = el.getBoundingClientRect().top + window.scrollY + (starts[k] + (k ? 0.03 : 0)) * heroLen;
     window.scrollTo({ top: Math.round(top), behavior: 'smooth' });
   }
@@ -1737,7 +1897,7 @@ class Component extends DCLogic {
       menuExpanded: st.menuOpen ? 'true' : 'false',
       toggleMenu: function () { self.setState({ menuOpen: !(self.state && self.state.menuOpen) }); },
       closeMenu: function () { self.setState({ menuOpen: false }); },
-      goLoginMenu: function (e) { var ss = self.props.session; if (ss) { if (e && e.preventDefault) e.preventDefault(); window.location.href = ss.to; return; } self.setState({ menuOpen: false, tab: 'login', noteOn: false }); }
+      goLoginMenu: function (e) { var ss = self.props.session; if (ss) { if (e && e.preventDefault) e.preventDefault(); window.location.href = ss.to; return; } if ((self.state || {}).ph && (self.state || {}).shellOn) { if (e && e.preventDefault) e.preventDefault(); self.openSheet('login'); return; } self.setState({ menuOpen: false, tab: 'login', noteOn: false }); }
     };
 
     // Headings: words rise in one by one; the key word's underline fills with its stage

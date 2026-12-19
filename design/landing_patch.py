@@ -178,5 +178,6 @@ s = s[:a] + r'''  authVals() {
 ''' + s[b:]
 rep("      goLoginMenu: function () { self.setState({ menuOpen: false, tab: 'login', noteOn: false }); }",
     "      goLoginMenu: function (e) { var ss = self.props.session; if (ss) { if (e && e.preventDefault) e.preventDefault(); window.location.href = ss.to; return; } self.setState({ menuOpen: false, tab: 'login', noteOn: false }); }", 1)
+exec(open(os.path.join(HERE, 'landing_mobile.py')).read())  # the phone version of the shell journey
 open(os.path.join(OUT, 'Main.dc.html'), 'w').write(s)
 print('landing patched', len(s))

@@ -66,7 +66,7 @@ The log-in and sign-up screens offer a founder, investor and E-Cell demo. Demo a
 The pages are written as design files and compiled to React:
 
 - `design/app_founder.py`, `design/app_investor.py`, `design/app_ecell.py` generate the dashboards into `design/out/`. Shared pieces (sidebar, phone menu, settings cards, styles) are in `design/vx.py`.
-- `design/landing_patch.py` turns the landing design in `design/landing/src/` into the live landing page.
+- `design/landing_patch.py` turns the landing design in `design/landing/src/` into the live landing page. It runs `design/landing_mobile.py`, which builds the phone version of the shell journey: on phones and portrait tablets the camera turns a quarter so each chamber stands upright, every chamber has a phone layout with the same content and controls, and sign-up opens in a full-screen sheet.
 - `tools/dc2react.mjs` compiles each design file into a component.
 
 After changing any of them, rebuild everything with:
