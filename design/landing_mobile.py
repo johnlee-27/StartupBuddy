@@ -318,3 +318,6 @@ rep('''  goHero(k) {''', '''  openSheet(tab) {
     this.setState({ sheet: false });
   }
   goHero(k) {''', count=1)
+
+# words that work for a finger as well as a mouse
+rep('Click any chamber to step back into it, or start growing your own.', 'Tap or click any chamber to step back into it, or start growing your own.', count=1)
