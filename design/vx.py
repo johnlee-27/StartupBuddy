@@ -1,5 +1,5 @@
 """Shared building blocks for the three Venova role apps (light and dark via CSS variables)."""
-from icons import ic, CAL
+from icons import ic, CAL, SHIELD
 
 SERIF = "font-family: Fraunces, Georgia, serif; font-weight: 600"
 SANS = "font-family: 'Plus Jakarta Sans', system-ui, sans-serif"
@@ -58,6 +58,12 @@ textarea.vx-in{min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5
 .vx-demo{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 16px;border-radius:14px;background:var(--chip);color:var(--chip-ink);font-size:13.5px;font-weight:600}
 .vx-empty{padding:18px;border-radius:16px;border:1.5px dashed var(--line);color:var(--sub);font-size:14px;line-height:1.55}
 select.vx-in{appearance:auto}
+.vx-safe{display:flex;align-items:flex-start;gap:10px;padding:11px 14px;border-radius:14px;background:var(--soft);color:var(--ink);font-size:13px;line-height:1.5}
+.vx-safe svg{flex-shrink:0;margin-top:1px}
+.vx-warn{display:block;margin-top:8px;padding:8px 10px;border-radius:10px;background:#8A2E12;color:#FFFDF8;font-size:12.5px;font-weight:600;line-height:1.45}
+.vx-tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.vx-link{padding:0;border:0;background:transparent;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.vx-link:hover{color:var(--ink)}
 @media (max-width: 860px){
 .vx{flex-direction:column;flex-wrap:nowrap!important}
 .vx-aside{position:sticky;top:0;z-index:40;flex:none!important;max-width:none!important;width:100%;padding:10px 14px!important;border-right:0!important;border-bottom:1px solid var(--line)}
@@ -303,8 +309,9 @@ JS_COMMON = r'''
       doDelete: function () { self.run('deleteAccount', { password: fv('delPw') }).then(function (r) { if (r.ok && r.deleted) { try { window.location.href = '/?deleted=1'; } catch (e) {} } }); }
     };
   }
-  messageVals(threads, empty, extra) {
+  messageVals(threads, empty, extra, safety) {
     var self = this, st = this.state || {};
+    var RR = ['Asked me to pay a fee', 'Not who they say they are', 'Rude or harassing', 'Spam'];
     var T = threads || [];
     var cur = T.filter(function (t) { return t.requestId === st.thread; })[0] || T[0] || null;
     var draft = st.draftMsg || '';
@@ -318,14 +325,46 @@ JS_COMMON = r'''
       hasThreads: T.length > 0, noThreads: T.length === 0, noThreadText: empty,
       threads: T.map(function (t) { var last = t.messages[t.messages.length - 1]; var on = cur && t.requestId === cur.requestId;
         return { name: t.name, ini: t.ini, last: last ? last.body : t.sub, pressed: on ? 'true' : 'false', bg: on ? 'var(--soft)' : 'transparent', pick: function () { self.setState({ thread: t.requestId }); } }; }),
-      th: cur ? Object.assign({ name: cur.name, sub: cur.sub, hasMeeting: !!cur.meeting, meeting: cur.meeting ? (cur.meeting.status === 'move_asked' ? 'Moving: ' : 'Call: ') + cur.meeting.when : '' }, extra ? extra(cur) : {}) : {},
+      th: cur ? Object.assign({ name: cur.name, sub: cur.sub, hasMeeting: !!cur.meeting, meeting: cur.meeting ? (cur.meeting.status === 'move_asked' ? 'Moving: ' : 'Call: ') + cur.meeting.when : '',
+        closed: !!cur.closed, open: !cur.closed, canReport: !cur.closed }, extra ? extra(cur) : {}) : {},
+      safetyText: safety || 'Never share bank details or send money through Venova. If something feels wrong, report it.',
+      rep: {
+        on: !!st.repOpen && !!cur && !cur.closed,
+        open: function () { self.setState({ repOpen: true, repReason: null }); },
+        cancel: function () { self.setState({ repOpen: false, repReason: null }); },
+        reasons: RR.map(function (t) { return { t: t, pressed: st.repReason === t ? 'true' : 'false', pick: function () { self.setState({ repReason: t }); } }; }),
+        dis: !st.repReason,
+        send: function () { var s2 = self.state || {}; if (!cur || !s2.repReason) return; self.setState({ repOpen: false }); self.run('report', { requestId: cur.requestId, reason: s2.repReason }); }
+      },
       bubbles: cur ? cur.messages.map(function (m) {
         return { t: m.body, ago: m.ago, jc: m.system ? 'center' : (m.mine ? 'flex-end' : 'flex-start'), bg: m.system ? 'transparent' : (m.mine ? 'var(--chip)' : 'var(--soft)'),
-          who: m.system ? 'Venova' : (m.mine ? 'You' : cur.name), fs: m.system ? '13px' : '14px', col: m.system ? 'var(--sub)' : 'var(--ink)' };
+          who: m.system ? 'Venova' : (m.mine ? 'You' : cur.name), fs: m.system ? '13px' : '14px', col: m.system ? 'var(--sub)' : 'var(--ink)', feeWarn: !!m.feeWarn };
       }) : [],
       draftMsg: draft, onDraftMsg: function (e) { self.setState({ draftMsg: e.target.value }); },
       msgKey: function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } },
       msgDis: !draft.trim(), sendMsg: send
+    };
+  }
+  emailVals(cur, mailReady) {
+    var self = this, st = this.state || {}, ev = st.ev || {};
+    var setEv = function (k, val) { var e2 = Object.assign({}, (self.state || {}).ev || {}); e2[k] = val; self.setState({ ev: e2 }); };
+    var verified = !!cur.verified && !ev.redo;
+    var demo = !!((this.props.data || {}).me || {}).demo;
+    var email = ev.email == null ? (cur.email || '') : ev.email;
+    return {
+      verified: verified, notVerified: !verified, domain: cur.domain || '', mailOff: !mailReady && !demo,
+      askEmail: !ev.sentTo, askCode: !!ev.sentTo, sentTo: ev.sentTo || '',
+      email: email, onEmail: function (e) { setEv('email', e.target.value); },
+      sendDis: !mailReady || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) || !!ev.busy,
+      send: function () {
+        var em = email.trim(); setEv('busy', true);
+        self.run('sendEmailCode', { email: em }).then(function (r) { var e2 = Object.assign({}, (self.state || {}).ev || {}); e2.busy = false; if (r.ok && r.codeSent) { e2.sentTo = em; e2.code = ''; } self.setState({ ev: e2 }); });
+      },
+      code: ev.code || '', onCode: function (e) { setEv('code', String(e.target.value).replace(/\D/g, '').slice(0, 6)); },
+      checkDis: String(ev.code || '').length !== 6,
+      check: function () { self.run('checkEmailCode', { code: ev.code }).then(function (r) { if (r.ok) self.setState({ ev: {} }); }); },
+      back: function () { self.setState({ ev: { email: email } }); },
+      redo: function () { self.setState({ ev: { redo: true, email: '' } }); }
     };
   }
   noticeVals(goMap) {
@@ -391,7 +430,28 @@ def legal_card():
 thread_btn = ('<button type="button" class="vx-row" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-radius: 14px; background: {{t.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer">'
               f'<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: flex; align-items: center; justify-content: center; {SERIF}; font-size: 14px; flex-shrink: 0">{{{{t.ini}}}}</span>'
               '<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700">{{t.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span></span></button>')
-bubble = ('<div style="display: flex; justify-content: {{b.jc}}"><p style="margin: 0; max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; background: {{b.bg}}; font-size: {{b.fs}}; line-height: 1.55; color: {{b.col}}; white-space: pre-wrap; overflow-wrap: anywhere">{{b.t}}<span style="display: block; margin-top: 4px; font-size: 11.5px; color: var(--sub)">{{b.who}} · {{b.ago}}</span></p></div>')
+bubble = ('<div style="display: flex; justify-content: {{b.jc}}"><p style="margin: 0; max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; background: {{b.bg}}; font-size: {{b.fs}}; line-height: 1.55; color: {{b.col}}; white-space: pre-wrap; overflow-wrap: anywhere">{{b.t}}<span style="display: block; margin-top: 4px; font-size: 11.5px; color: var(--sub)">{{b.who}} · {{b.ago}}</span><sc-if value="{{b.feeWarn}}" hint-placeholder-val="{{false}}"><span class="vx-warn" role="note">This mentions money. Investors on Venova never charge founders a fee for anything. If they ask you to pay, report them.</span></sc-if></p></div>')
+
+
+SHIELD_SM = SHIELD.replace('width="18" height="18"', 'width="16" height="16"')
+
+
+def email_card(title, sub, who):
+    """Verify a work or institute email with a one-time code. Holes come from emailVals()."""
+    return card(h2(title, 19) + f'<p style="margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">{sub}</p>'
+        '<sc-if value="{{ev.verified}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">'
+        f'<span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">{SHIELD_SM} Verified · @{{{{ev.domain}}}}</span>'
+        '<button type="button" class="vx-link" onClick="{{ev.redo}}">Use another email</button></div></sc-if>'
+        '<sc-if value="{{ev.notVerified}}" hint-placeholder-val="{{true}}">'
+        '<sc-if value="{{ev.mailOff}}" hint-placeholder-val="{{false}}"><p class="vx-safe" style="margin: 0 0 12px">' + SHIELD_SM + '<span>Email checks switch on soon. Venova cannot send email yet, so this button waits until it can.</span></p></sc-if>'
+        '<sc-if value="{{ev.askEmail}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 10px">'
+        f'<label style="flex: 1 1 220px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{who} email</span><input class="vx-in" type="email" value="{{{{ev.email}}}}" onChange="{{{{ev.onEmail}}}}" placeholder="you@{who.lower()}.com"></label>'
+        '<button type="button" class="vx-b vx-p" onClick="{{ev.send}}" disabled="{{ev.sendDis}}">Send a code</button></div>'
+        '<p class="vx-hint" style="margin-top: 8px">Personal addresses like Gmail cannot prove where you are, so use the one your organisation gave you.</p></sc-if>'
+        '<sc-if value="{{ev.askCode}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 10px; font-size: 13.5px">We sent a 6-digit code to <strong>{{ev.sentTo}}</strong>.</p><div style="display: flex; flex-wrap: wrap; gap: 10px">'
+        '<input class="vx-in vx-code" inputmode="numeric" autocomplete="one-time-code" aria-label="Code from the email" value="{{ev.code}}" onChange="{{ev.onCode}}" maxlength="6" placeholder="000000" style="flex: 1 1 160px; max-width: 220px; min-height: 44px; font-size: 18px !important">'
+        '<button type="button" class="vx-b vx-p" onClick="{{ev.check}}" disabled="{{ev.checkDis}}">Verify</button><button type="button" class="vx-b vx-g" onClick="{{ev.back}}">Change email</button></div></sc-if>'
+        '</sc-if>')
 
 
 def messages_page(extra_header=''):
@@ -402,12 +462,20 @@ def messages_page(extra_header=''):
 {card('<sc-for list="{{threads}}" as="t" hint-placeholder-count="2">' + thread_btn + '</sc-for>', pad='10px', extra='; flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; align-self: flex-start')}
 <section class="vx-card" aria-label="Conversation" style="flex: 3 1 380px; min-width: 0; padding: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 18px 22px; border-bottom: 1px solid var(--line2)"><div style="flex: 1 1 200px; min-width: 0"><h2 style="margin: 0; {SERIF}; font-size: 19px">{{{{th.name}}}}</h2><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{{{th.sub}}}}</p></div>
-<sc-if value="{{{{th.hasMeeting}}}}" hint-placeholder-val="{{{{false}}}}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12.5px; font-weight: 700">{CAL} {{{{th.meeting}}}}</span></sc-if>{extra_header}</div>
-<div style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 260px; max-height: 60vh; overflow-y: auto"><sc-for list="{{{{bubbles}}}}" as="b" hint-placeholder-count="3">{bubble}</sc-for></div>
-<div style="padding: 14px 18px; border-top: 1px solid var(--line2); display: flex; gap: 10px">
+<sc-if value="{{{{th.hasMeeting}}}}" hint-placeholder-val="{{{{false}}}}"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12.5px; font-weight: 700">{CAL} {{{{th.meeting}}}}</span></sc-if>{extra_header}
+<sc-if value="{{{{th.canReport}}}}" hint-placeholder-val="{{{{true}}}}"><button type="button" class="vx-link" onClick="{{{{rep.open}}}}">Report</button></sc-if></div>
+<sc-if value="{{{{rep.on}}}}" hint-placeholder-val="{{{{false}}}}"><div style="padding: 16px 22px; border-bottom: 1px solid var(--line2); background: var(--soft)">
+<p style="margin: 0 0 4px; font-size: 14px; font-weight: 700">What happened with {{{{th.name}}}}?</p>
+<p style="margin: 0 0 10px; font-size: 12.5px; line-height: 1.5; color: var(--sub)">Reporting closes this conversation for both of you, and Venova's grievance officer looks into it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{{{rep.reasons}}}}" as="c" hint-placeholder-count="4"><button type="button" class="vx-chip" aria-pressed="{{{{c.pressed}}}}" onClick="{{{{c.pick}}}}">{{{{c.t}}}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><button type="button" class="vx-b vx-p vx-s" onClick="{{{{rep.send}}}}" disabled="{{{{rep.dis}}}}">Report and close</button><button type="button" class="vx-b vx-g vx-s" onClick="{{{{rep.cancel}}}}">Cancel</button></div></div></sc-if>
+<div style="padding: 14px 22px 0"><p class="vx-safe">{SHIELD_SM}<span>{{{{safetyText}}}}</span></p></div>
+<div style="padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 12px; min-height: 240px; max-height: 60vh; overflow-y: auto"><sc-for list="{{{{bubbles}}}}" as="b" hint-placeholder-count="3">{bubble}</sc-for></div>
+<sc-if value="{{{{th.open}}}}" hint-placeholder-val="{{{{true}}}}"><div style="padding: 14px 18px; border-top: 1px solid var(--line2); display: flex; gap: 10px">
 <label style="flex: 1"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message</span><input class="vx-in" type="text" maxlength="2000" value="{{{{draftMsg}}}}" onChange="{{{{onDraftMsg}}}}" onKeyDown="{{{{msgKey}}}}" placeholder="Write a message"></label>
 <button type="button" class="vx-b vx-p" onClick="{{{{sendMsg}}}}" disabled="{{{{msgDis}}}}">Send</button>
-</div>
+</div></sc-if>
+<sc-if value="{{{{th.closed}}}}" hint-placeholder-val="{{{{false}}}}"><p style="margin: 0; padding: 14px 22px; border-top: 1px solid var(--line2); font-size: 13.5px; color: var(--sub)">This conversation is closed. No new messages can be sent.</p></sc-if>
 </section>
 </div>
 </sc-if>''')

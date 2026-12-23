@@ -10,6 +10,7 @@ EGGD = "M20 2C9.5 2 3 18 3 29a17 17 0 0 0 34 0C37 18 30.5 2 20 2z"
 NAV = '\n'.join([
     nav_button('home', EGG, 'Hatchery'),
     nav_button('verify', SHIELD, 'Join requests', 'waitBadge'),
+    nav_button('intros', SEND, 'Introductions', 'introBadge'),
     nav_button('network', NET, 'Investor network'),
     nav_button('demo', STAGE, 'Demo days'),
     nav_button('insights', CHART, 'Insights'),
@@ -122,6 +123,7 @@ home = page('home', '''
 ''' + updates_card())
 
 # ------------------------------------------------------------------ verification
+DPIIT_ROW = '<sc-if value="{{w.hasDpiit}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 12px; background: var(--soft)"><span style="font-size: 13px; font-weight: 700">DPIIT {{w.dpiit}}</span><a href="{{w.dpiitLink}}" target="_blank" rel="noopener noreferrer" style="font-size: 13px; font-weight: 700">Check on Startup India ↗</a><button type="button" class="vx-b {{w.dpiitCls}} vx-s" onClick="{{w.dpiitAct}}" aria-pressed="{{w.dpiitP}}" style="margin-left: auto">{{w.dpiitBtn}}</button></div></sc-if>'
 vtabs = ('<div role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); align-self: flex-start">'
          '<sc-for list="{{vtabs}}" as="t" hint-placeholder-count="3"><button type="button" class="vx-tab" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>')
 info = lambda k, v: f'<li style="display: flex; gap: 10px; padding: 7px 0; font-size: 13.5px; line-height: 1.5"><span style="flex: 0 0 74px; font-weight: 700; color: var(--sub)">{k}</span><span style="flex: 1; min-width: 0; overflow-wrap: anywhere">{v}</span></li>'
@@ -129,7 +131,7 @@ wait_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex;
              '<div style="display: flex; align-items: center; gap: 14px">' + egg('w', 40) +
              '<div style="flex: 1; min-width: 0"><h3 style="margin: 0; font-size: 16px; font-weight: 700">{{w.name}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{w.sector}} · asked {{w.applied}}</p></div></div>'
              '<sc-if value="{{w.hasJoinNote}}" hint-placeholder-val="{{true}}"><div style="padding: 12px 14px; border-radius: 14px; background: var(--chip); color: var(--chip-ink)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Their note</p><p style="margin: 5px 0 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap">{{w.joinNote}}</p></div></sc-if>'
-             '<ul style="margin: 0; padding: 0; list-style: none">' + info('Founder', '{{w.founderName}}') + info('Email', '{{w.founderEmail}}') + info('Team', '{{w.teamShown}}') + info('Pitch', '{{w.pitchShown}}') + '</ul>'
+             '<ul style="margin: 0; padding: 0; list-style: none">' + info('Founder', '{{w.founderName}}') + info('Email', '{{w.founderEmail}}') + info('Team', '{{w.teamShown}}') + info('Pitch', '{{w.pitchShown}}') + '</ul>' + DPIIT_ROW +
              '<sc-if value="{{w.asked}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--soft); font-size: 13px; line-height: 1.5">You asked: {{w.note}} Waiting for their reply.</p></sc-if>'
              '<sc-if value="{{w.qOpen}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 8px"><input class="vx-in" aria-label="Your question" value="{{w.q}}" onChange="{{w.onQ}}" onKeyDown="{{w.qKey}}" maxlength="200" placeholder="For example: Please send your college ID card">'
              '<div style="display: flex; gap: 8px"><button type="button" class="vx-b vx-p vx-s" onClick="{{w.sendQ}}" disabled="{{w.qDis}}">Send question</button><button type="button" class="vx-b vx-g vx-s" onClick="{{w.closeQ}}">Cancel</button></div></div></sc-if>'
@@ -138,6 +140,8 @@ wait_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex;
              '<button type="button" class="vx-b vx-g vx-s" onClick="{{w.decline}}">Decline</button></div></sc-if></article>')
 done_row = ('<li class="vx-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 10px; border-top: 1px solid var(--line2); border-radius: 12px">' + egg('w', 30) +
             '<div style="flex: 1 1 200px; min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 700">{{w.name}}</p><p style="margin: 2px 0 0; font-size: 13px; color: var(--sub)">{{w.sector}} · {{w.founderName}}</p></div>'
+            '<sc-if value="{{w.hasDpiit}}" hint-placeholder-val="{{false}}"><a href="{{w.dpiitLink}}" target="_blank" rel="noopener noreferrer" style="font-size: 12.5px; font-weight: 700">{{w.dpiit}} ↗</a>'
+            '<button type="button" class="vx-b {{w.dpiitCls}} vx-s" onClick="{{w.dpiitAct}}" aria-pressed="{{w.dpiitP}}">{{w.dpiitBtn}}</button></sc-if>'
             '<button type="button" class="vx-b vx-g vx-s" onClick="{{w.act}}">{{w.actLabel}}</button></li>')
 linkbox = lambda hole, key: ('<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><code style="flex: 1 1 220px; min-width: 0; padding: 12px 14px; border-radius: 12px; background: var(--soft); font-size: 12.5px; overflow-wrap: anywhere">{{' + hole + '}}</code>'
                              '<button type="button" class="vx-b vx-g" onClick="{{copy.' + key + '}}" aria-live="polite">{{copyLabel.' + key + '}}</button></div>')
@@ -166,6 +170,46 @@ verify = page('verify', CODE_CARD + vtabs + '''
 </sc-if>
 <sc-if value="{{vIs.verified}}" hint-placeholder-val="{{false}}">''' + card('<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{verList}}" as="w" hint-placeholder-count="5">' + done_row + '</sc-for></ul><sc-if value="{{noVer}}" hint-placeholder-val="{{false}}">' + EMPTY('Nobody verified yet.') + '</sc-if>', pad='10px 14px') + '''</sc-if>
 <sc-if value="{{vIs.declined}}" hint-placeholder-val="{{false}}">''' + card('<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{decList}}" as="w" hint-placeholder-count="1">' + done_row + '</sc-for></ul><sc-if value="{{noDec}}" hint-placeholder-val="{{false}}">' + EMPTY('Nobody declined.') + '</sc-if>', pad='10px 14px') + '''</sc-if>''')
+
+# ------------------------------------------------------------------ introductions
+chip_btn = '<button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button>'
+ask_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">'
+            '<div style="display: flex; align-items: center; gap: 14px">' + ring('{{a.score}}', size=46) +
+            '<div style="min-width: 0"><h3 style="margin: 0; font-size: 16px; font-weight: 700; overflow-wrap: anywhere">{{a.startup}} → {{a.investor}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{a.line}} · asked {{a.ago}}</p></div></div>'
+            '<div style="padding: 12px 14px; border-radius: 14px; background: var(--chip); color: var(--chip-ink)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Their note</p><p style="margin: 5px 0 0; font-size: 14px; line-height: 1.5; white-space: pre-wrap">{{a.note}}</p></div>'
+            '<sc-if value="{{a.writing}}" hint-placeholder-val="{{true}}"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Your note to {{a.investor}}'
+            '<textarea class="vx-in" value="{{a.draft}}" onChange="{{a.onDraft}}" maxlength="400" placeholder="Why you back this team, in a line or two. The investor reads this before anything else." style="min-height: 80px"></textarea></label>'
+            '<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vx-b vx-p vx-s" onClick="{{a.introduce}}" disabled="{{a.introDis}}">Introduce</button><button type="button" class="vx-b vx-g vx-s" onClick="{{a.startNo}}">Not now</button></div></sc-if>'
+            '<sc-if value="{{a.saying}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 14px; font-weight: 700">Tell them what to work on. They see this, never a silent no.</p>'
+            '<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{a.reasons}}" as="c" hint-placeholder-count="4">' + chip_btn + '</sc-for></div>'
+            '<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vx-b vx-p vx-s" onClick="{{a.sendNo}}" disabled="{{a.noDis}}">Send</button><button type="button" class="vx-b vx-g vx-s" onClick="{{a.cancelNo}}">Back</button></div></sc-if></article>')
+fit_row = ('<li><button type="button" class="vx-row" aria-pressed="{{i.pressed}}" onClick="{{i.pick}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; width: 100%; padding: 12px; border: 0; border-radius: 14px; background: {{i.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer">'
+           + ring('{{i.score}}', size=40) +
+           '<span style="flex: 1 1 180px; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{i.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub)">{{i.line}}</span></span>'
+           '<sc-for list="{{i.tags}}" as="g" hint-placeholder-count="1"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">{{g}}</span></sc-for></button></li>')
+made_row = ('<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-top: 1px solid var(--line2)">'
+            '<div style="flex: 1 1 220px; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere">{{m.startup}} → {{m.investor}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">Introduced {{m.ago}}</p></div>'
+            '<span class="vx-tag" style="background: {{m.bg}}; color: {{m.fg}}">{{m.status}}</span></li>')
+intros = page('intros', '''
+''' + card('<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px"><div style="flex: 1 1 320px; min-width: 0">' + eyebrow('Introductions') +
+           '<h2 style="margin: 8px 0 6px; ' + SERIF + '; font-size: 26px; letter-spacing: -0.02em">Vouch for your founders</h2>'
+           '<p style="margin: 0; font-size: 14px; line-height: 1.6; color: var(--sub)">An intro from you puts a verified startup at the top of an investor’s requests, with your note above the founder’s. Investors who only take intros can be reached no other way. Keep them rare and meant.</p></div>'
+           '<div style="display: flex; gap: 10px">' + kpi('{{introsLeft}}', 'intros left this week') + kpi('{{askCount}}', 'founders asking') + '</div></div>', pad='24px 26px') + '''
+''' + h2('Asked by your founders', 19) + '''
+<div style="''' + 'display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px' + '''"><sc-for list="{{askCards}}" as="a" hint-placeholder-count="2">''' + ask_card + '''</sc-for></div>
+<sc-if value="{{noAsks}}" hint-placeholder-val="{{false}}">''' + EMPTY('No asks right now. Verified founders ask you from an investor’s card in their matches.') + '''</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+''' + card(h2('Introduce on your own', 19) + '<p style="margin: 6px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Pick a verified startup to see the investors it fits best and has not reached yet. Your network comes first.</p>'
+           '<div role="group" aria-label="Startup" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ownStartups}}" as="c" hint-placeholder-count="4">' + chip_btn + '</sc-for></div>'
+           '<sc-if value="{{noOwn}}" hint-placeholder-val="{{false}}"><p class="vx-hint" style="margin-top: 10px">Verify a startup on Join requests first.</p></sc-if>'
+           '<sc-if value="{{own.on}}" hint-placeholder-val="{{false}}"><ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{own.fits}}" as="i" hint-placeholder-count="3">' + fit_row + '</sc-for></ul>'
+           '<sc-if value="{{own.noFits}}" hint-placeholder-val="{{false}}"><p class="vx-hint" style="margin-top: 10px">{{own.name}} has reached every investor it fits, or none fit yet.</p></sc-if>'
+           '<sc-if value="{{own.picked}}" hint-placeholder-val="{{false}}"><label style="display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 700">Your note to {{own.invName}}'
+           '<textarea class="vx-in" value="{{own.draft}}" onChange="{{own.onDraft}}" maxlength="400" placeholder="Why you back {{own.name}}, in a line or two." style="min-height: 80px"></textarea></label>'
+           '<button type="button" class="vx-b vx-p" onClick="{{own.send}}" disabled="{{own.dis}}" style="margin-top: 12px">Introduce {{own.name}}</button></sc-if></sc-if>', extra='; flex: 3 1 420px; min-width: 0') + '''
+''' + card(h2('Your recent intros', 19) + '<ul style="margin: 8px 0 0; padding: 0; list-style: none"><sc-for list="{{madeList}}" as="m" hint-placeholder-count="3">' + made_row + '</sc-for></ul>'
+           '<sc-if value="{{noMade}}" hint-placeholder-val="{{false}}">' + EMPTY('Your intros and how investors answered show up here.') + '</sc-if>', extra='; flex: 2 1 280px; min-width: 0') + '''
+</div>''')
 
 # ------------------------------------------------------------------ investor network
 inv_row = ('<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--line2)">'
@@ -276,6 +320,7 @@ profile = page('profile', '''
            '<p style="margin: 12px 0 0; font-size: 13.5px; line-height: 1.5">{{hub.aboutShown}}</p></div>'
            '<div style="display: flex; align-items: center; gap: 14px; margin-top: 16px"><div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 14.5px; font-weight: 700">{{pubTitle}}</p><p style="margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: var(--sub)">{{pubText}}</p></div>'
            '<button type="button" class="vx-sw" role="switch" aria-checked="{{pubOn}}" aria-label="Public page" onClick="{{togglePub}}"></button></div>') + '''
+''' + email_card('Verify your institute email', 'Founders and investors see a verified badge with your institution’s domain, so they know this E-Cell is real.', 'Institute') + '''
 ''' + card(h2('You', 19) + prof_rows('meRows', 90) + '<button type="button" class="vx-b vx-g vx-s" onClick="{{go.team}}" style="margin-top: 12px">Manage your team</button>', pad='20px 18px 14px') + '''
 </div>
 </div>''')
@@ -297,7 +342,7 @@ team = page('team', '''
 </div>
 </div>''')
 
-MAIN = '\n'.join([home, verify, network, demo, insights, profile, team])
+MAIN = '\n'.join([home, verify, intros, network, demo, insights, profile, team])
 
 SCRIPT = r'''class Component extends DCLogic {
 ''' + JS_COMMON + r'''
@@ -317,8 +362,8 @@ SCRIPT = r'''class Component extends DCLogic {
   }
   renderVals() {
     var self = this, st = this.state || {}, d = this.props.data || {};
-    var v = this.nav([['home', ''], ['verify', 'Join requests'], ['network', 'Investor network'], ['demo', 'Demo days'], ['insights', 'Insights'], ['profile', 'Profile'], ['team', 'Team and settings']]);
-    Object.assign(v, this.accountVals(), this.copyVals(d.links), this.noticeVals({ home: v.go.home, verify: v.go.verify, demo: v.go.demo, network: v.go.network }));
+    var v = this.nav([['home', ''], ['verify', 'Join requests'], ['intros', 'Introductions'], ['network', 'Investor network'], ['demo', 'Demo days'], ['insights', 'Insights'], ['profile', 'Profile'], ['team', 'Team and settings']]);
+    Object.assign(v, this.accountVals(), this.copyVals(d.links), this.noticeVals({ home: v.go.home, verify: v.go.verify, intros: v.go.intros, demo: v.go.demo, network: v.go.network }));
     var me = d.me || {}, H = d.hub || {}, C = d.cohort || [], DEC = d.declined || [], I = d.insights || {};
     v.me = me;
     var hour = Number(new Intl.DateTimeFormat('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()));
@@ -393,6 +438,10 @@ SCRIPT = r'''class Component extends DCLogic {
     v.vtabs = [['waiting', 'Join requests · ' + waiting.length], ['verified', 'Verified · ' + verified.length], ['declined', 'Declined · ' + DEC.length]].map(function (t) {
       return { label: t[1], pressed: vt === t[0] ? 'true' : 'false', pick: function () { self.setState({ vtab: t[0] }); } };
     });
+    var dpiitOf = function (c) {
+      return { hasDpiit: !!c.dpiit, dpiit: c.dpiit, dpiitLink: c.dpiitLink, dpiitP: c.dpiitOk ? 'true' : 'false', dpiitCls: c.dpiitOk ? 'vx-g' : 'vx-p',
+        dpiitBtn: c.dpiitOk ? '✓ DPIIT checked' : 'Mark DPIIT checked', dpiitAct: function () { self.run('dpiitCheck', { startupId: c.id, on: !c.dpiitOk }); } };
+    };
     v.waitList = waiting.map(function (c) {
       var qOpen = st.qFor === c.id, qv = st.qText || '';
       var sendQ = function () { var t = ((self.state || {}).qText || '').trim(); if (!t) return; self.setState({ qFor: null, qText: '' }); self.run('askMore', { startupId: c.id, note: t }); };
@@ -406,7 +455,7 @@ SCRIPT = r'''class Component extends DCLogic {
         sendQ: sendQ, closeQ: function () { self.setState({ qFor: null, qText: '' }); },
         verify: function () { self.run('verify', { startupId: c.id }); },
         ask: function () { self.setState({ qFor: c.id, qText: '' }); },
-        decline: function () { self.run('decline', { startupId: c.id }); } });
+        decline: function () { self.run('decline', { startupId: c.id }); } }, dpiitOf(c));
     });
     var H0 = d.hub || {}, cd = st.codeDraft == null ? '' : st.codeDraft;
     var saveCode = function () { var c2 = ((self.state || {}).codeDraft || '').trim(); if (c2.length < 4) return; self.run('setCode', { code: c2 }).then(function (r) { if (r.ok) self.setState({ codeEdit: false, codeDraft: null }); }); };
@@ -419,7 +468,39 @@ SCRIPT = r'''class Component extends DCLogic {
       regenOpen: !!st.regenOpen, regenClosed: !st.regenOpen, openRegen: function () { self.setState({ regenOpen: true }); }, closeRegen: function () { self.setState({ regenOpen: false }); },
       regen: function () { self.setState({ regenOpen: false }); self.run('regenCode', {}); } };
     v.waitEmpty = waiting.length === 0;
-    v.verList = verified.map(function (c) { return Object.assign(eggOf(c.score), { name: c.name, sector: c.sector, founderName: c.founderName, actLabel: 'Open in hatchery', act: function () { self.setState({ sel: c.id, page: 'home' }); setTimeout(toDetail, 80); } }); });
+    v.verList = verified.map(function (c) { return Object.assign(eggOf(c.score), { name: c.name, sector: c.sector, founderName: c.founderName, actLabel: 'Open in hatchery', act: function () { self.setState({ sel: c.id, page: 'home' }); setTimeout(toDetail, 80); } }, dpiitOf(c)); });
+
+    // introductions
+    var ASK = d.introAsks || [], MADE = d.intros || [], left = d.introsLeft == null ? 0 : d.introsLeft;
+    var drafts = st.endo || {};
+    var setDraft = function (k, val) { var e2 = Object.assign({}, (self.state || {}).endo || {}); e2[k] = val; self.setState({ endo: e2 }); };
+    var NO = ['Fill in your profile first', 'Get more traction first', 'Not the right investor for you', 'We do not know them well enough'];
+    v.introsLeft = left; v.askCount = ASK.length; v.introBadge = ASK.length || '';
+    v.askCards = ASK.map(function (a) {
+      var dr = drafts[a.id] || '', saying = st.noFor === a.id;
+      return { startup: a.startup, investor: a.investor, line: a.line, ago: a.ago, score: a.score, note: a.note || 'No note.',
+        writing: !saying, saying: saying, draft: dr, onDraft: function (e) { setDraft(a.id, e.target.value); },
+        introDis: dr.trim().length < 10 || left <= 0,
+        introduce: function () { self.run('introduce', { startupId: a.startupId, investorId: a.investorId, note: dr }).then(function (r) { if (r.ok) setDraft(a.id, ''); }); },
+        startNo: function () { self.setState({ noFor: a.id, noWhy: null }); }, cancelNo: function () { self.setState({ noFor: null, noWhy: null }); },
+        reasons: NO.map(function (t) { return { t: t, pressed: st.noWhy === t ? 'true' : 'false', pick: function () { self.setState({ noWhy: t }); } }; }),
+        noDis: !st.noWhy, sendNo: function () { var w = (self.state || {}).noWhy; if (!w) return; self.setState({ noFor: null, noWhy: null }); self.run('declineIntro', { askId: a.id, reason: w }); } };
+    });
+    v.noAsks = !ASK.length;
+    var OWN = verified, ownSel = OWN.filter(function (c) { return c.id === st.ownSid; })[0] || null;
+    v.ownStartups = OWN.map(function (c) { return { t: c.name, pressed: ownSel && ownSel.id === c.id ? 'true' : 'false', pick: function () { self.setState({ ownSid: c.id, ownIid: null }); } }; });
+    v.noOwn = !OWN.length;
+    var fits = ownSel ? (ownSel.fits || []) : [], ownInv = fits.filter(function (i) { return i.id === st.ownIid; })[0] || null;
+    var ownDraft = drafts.own || '';
+    v.own = { on: !!ownSel, name: ownSel ? ownSel.name : '', noFits: !!ownSel && !fits.length, picked: !!ownInv, invName: ownInv ? ownInv.name : '',
+      fits: fits.map(function (i) { var on = ownInv && ownInv.id === i.id;
+        return { name: i.name, line: i.line, score: i.score, tags: [i.inNet && 'In your network', i.introsOnly && 'Intros only'].filter(Boolean),
+          pressed: on ? 'true' : 'false', bg: on ? 'var(--soft)' : 'transparent', pick: function () { self.setState({ ownIid: i.id }); } }; }),
+      draft: ownDraft, onDraft: function (e) { setDraft('own', e.target.value); }, dis: ownDraft.trim().length < 10 || left <= 0,
+      send: function () { if (!ownSel || !ownInv) return; self.run('introduce', { startupId: ownSel.id, investorId: ownInv.id, note: ownDraft }).then(function (r) { if (r.ok) { setDraft('own', ''); self.setState({ ownIid: null }); } }); } };
+    var MST = { sent: ['var(--chip)', 'var(--chip-ink)', 'New'], opened: ['var(--chip)', 'var(--chip-ink)', 'Opened'], accepted: ['#F2A33A', '#2E2315', 'Accepted'], passed: ['var(--soft)', 'var(--sub)', 'Passed'], expired: ['var(--soft)', 'var(--sub)', 'No answer'], closed: ['var(--soft)', 'var(--sub)', 'Closed'] };
+    v.madeList = MADE.map(function (m) { var k = MST[m.status] || MST.sent; return { startup: m.startup, investor: m.investor, ago: m.ago, status: k[2], bg: k[0], fg: k[1] }; });
+    v.noMade = !MADE.length;
     v.decList = DEC.map(function (c) { return Object.assign(eggOf(c.score), { name: c.name, sector: c.sector, founderName: c.founderName, actLabel: 'Reopen', act: function () { self.run('reopen', { startupId: c.id }); } }); });
     v.noVer = !verified.length; v.noDec = !DEC.length;
 
@@ -497,6 +578,7 @@ SCRIPT = r'''class Component extends DCLogic {
     v.pubTitle = H.public ? 'Public page is on' : 'Public page is off';
     v.pubText = H.public ? 'Founders can pick you on Venova and ask you to verify them. Investors can follow you.' : 'Only founders and investors with your links can find you.';
     v.togglePub = function () { self.run('updateHub', { field: 'public', value: !H.public }, ''); };
+    v.ev = this.emailVals({ verified: !!H.instVerified, domain: H.instDomain, email: H.instEmail }, !!d.mailReady);
 
     // team
     v.teamList = d.team || [];

@@ -96,7 +96,8 @@ startup = page('startup', '''
 <section class="vx-card" style="flex: 3 1 440px; min-width: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; align-items: center; gap: 18px">''' + PEARL_BIG.replace('{{s.', '{{x.') + '''
 <div style="min-width: 0"><h2 style="margin: 0; ''' + SERIF + '''; font-size: 28px; overflow-wrap: anywhere">{{x.name}}</h2><p style="margin: 4px 0 0; font-size: 15px; color: var(--sub)">{{x.pitch}}</p>
-<p style="margin: 8px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700">''' + SHIELD + ''' {{x.verifyLine}}</p></div></div>
+<p style="margin: 8px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700">''' + SHIELD + ''' {{x.verifyLine}}</p>
+<sc-if value="{{x.dpiitOk}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700">''' + SHIELD + ''' DPIIT recognised · checked by {{x.dpiitBy}}</p></sc-if></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">''' + tile('Raising', '{{x.askShown}}') + tile('Stage', '{{x.stageShown}}') + tile('City', '{{x.cityShown}}') + tile('Readiness', '{{x.readiness}} · {{x.word}}') + '''</div>
 <div>''' + label('Founder') + '''<p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.6">{{x.founderName}}</p></div>
 <div>''' + label('Traction') + '''<p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; white-space: pre-wrap">{{x.tractionShown}}</p></div>
@@ -115,21 +116,33 @@ startup = page('startup', '''
 # ------------------------------------------------------------------ requests
 req_btn = ('<button type="button" class="vx-row" aria-pressed="{{r.pressed}}" onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px; border: 0; border-radius: 16px; background: {{r.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer">'
            + ring('{{r.score}}', size=42) +
-           '<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{r.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub)">{{r.sector}} · {{r.ask}} · {{r.ago}}</span></span>'
+           '<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14.5px; font-weight: 700">{{r.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub)">{{r.sector}} · {{r.ask}} · {{r.ago}}</span>'
+           '<sc-if value="{{r.isIntro}}" hint-placeholder-val="{{false}}"><span class="vx-tag" style="margin-top: 6px; background: var(--chip); color: var(--chip-ink)">Intro · {{r.via}}</span></sc-if></span>'
            '<span style="padding: 4px 10px; border-radius: 999px; background: {{r.sbg}}; color: {{r.sfg}}; font-size: 11.5px; font-weight: 700">{{r.statusWord}}</span></button>')
 chip = '<button type="button" class="vx-chip" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}">{{c.t}}</button>'
 requests = page('requests', '''
 <sc-if value="{{noReqs}}" hint-placeholder-val="{{false}}">''' + EMPTY('No requests yet. Founders who fit your thesis can send you up to three a week each; they appear here with their note.') + '''</sc-if>
 <sc-if value="{{hasReqs}}" hint-placeholder-val="{{true}}">
+<div class="vx-card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; padding: 16px 22px">
+<div style="flex: 1 1 200px; min-width: 0">''' + label('Your reply rate') + '''<p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">{{myReply}}</p></div>
+<div style="flex: 1 1 200px; min-width: 0">''' + label('Direct requests this week') + '''<p style="margin: 4px 0 0; font-size: 15px; font-weight: 700">{{directLine}}</p></div>
+<div style="flex: 2 1 260px; min-width: 0"><p style="margin: 0; font-size: 13px; line-height: 1.5; color: var(--sub)">Answer within {{reqDays}} days. Silent requests close by themselves and lower the rate founders see on your card. Intros from E-Cells come first.</p></div>
+<button type="button" class="vx-b vx-g vx-s" onClick="{{go.thesis}}">How founders reach you</button></div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
 ''' + card('<sc-for list="{{reqList}}" as="r" hint-placeholder-count="3">' + req_btn + '</sc-for>', pad='10px', extra='; flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px') + '''
 <section class="vx-card" aria-label="Request" style="flex: 3 1 400px; min-width: 0; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; align-items: center; gap: 16px">''' + PEARL_BIG.replace('{{s.', '{{q.') + '''
 <div style="min-width: 0"><h2 style="margin: 0; ''' + SERIF + '''; font-size: 24px; overflow-wrap: anywhere">{{q.name}}</h2><p style="margin: 3px 0 0; font-size: 14px; color: var(--sub)">{{q.pitch}}</p></div></div>
+<sc-if value="{{q.isIntro}}" hint-placeholder-val="{{false}}"><div style="padding: 16px 18px; border-radius: 16px; background: var(--chip); color: var(--chip-ink)">
+<p style="margin: 0; display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">''' + SHIELD_SM + ''' Introduced by {{q.via}}</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; white-space: pre-wrap">“{{q.endorsement}}”</p>
+<p style="margin: 6px 0 0; font-size: 12.5px; opacity: 0.8">They verified this startup and vouch for it.</p></div></sc-if>
+<sc-if value="{{q.hasClock}}" hint-placeholder-val="{{true}}"><p style="margin: 0; font-size: 13px; font-weight: 700; color: {{q.clockCol}}">{{q.clock}}</p></sc-if>
 <blockquote style="margin: 0; padding: 16px 18px; border-left: 3px solid var(--acc); border-radius: 0 14px 14px 0; background: var(--soft); font-size: 14.5px; line-height: 1.6; white-space: pre-wrap">{{q.noteShown}}<span style="display: block; margin-top: 6px; font-size: 12.5px; color: var(--sub)">{{q.founder}}</span></blockquote>
 <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{q.reasons}}" as="r" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12px; font-weight: 600">✓ {{r}}</span></sc-for>
 <span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">Readiness {{q.readiness}} · {{q.word}}</span>
-<span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">{{q.verifyShort}}</span></div>
+<span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">{{q.verifyShort}}</span>
+<sc-if value="{{q.dpiitOk}}" hint-placeholder-val="{{false}}"><span style="padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 12px; font-weight: 600">DPIIT recognised · checked by {{q.dpiitBy}}</span></sc-if></div>
 <sc-if value="{{q.isNew}}" hint-placeholder-val="{{true}}">
 <sc-if value="{{notPassing}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="vx-b vx-p" onClick="{{accept}}" disabled="{{acceptDis}}">Accept and open a chat</button>
@@ -155,6 +168,7 @@ requests = page('requests', '''
 <button type="button" class="vx-b vx-g" onClick="{{q.chat}}" style="align-self: flex-start">Open the chat</button>
 </sc-if>
 <sc-if value="{{q.isPassed}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.5">You passed. {{q.name}} was told: “{{q.passReason}}”</p></sc-if>
+<sc-if value="{{q.isClosed}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 14px; line-height: 1.5">This conversation was closed after a report.</p></sc-if>
 </section>
 </div>
 </sc-if>''')
@@ -189,7 +203,16 @@ def chipgroup(title, hole, sub=''):
             f'<div role="group" aria-label="{title}" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px"><sc-for list="{{{{{hole}}}}}" as="c" hint-placeholder-count="5">{chip}</sc-for></div></div>')
 
 
+OPT = ('<button type="button" class="vx-opt" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span style="font-size: 14.5px; font-weight: 700">{{o.t}}</span>'
+       '<span style="font-size: 12.5px; line-height: 1.45; color: var(--sub)">{{o.d}}</span></button>')
+REACH = card(h2('How founders reach you', 19) + '<p style="margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Founders see this on your card before they write. Intros come from an E-Cell or incubator that has verified the startup and vouches for it.</p>'
+             '<div role="group" aria-label="How founders reach you" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px"><sc-for list="{{prefOpts}}" as="o" hint-placeholder-count="2">' + OPT + '</sc-for></div>'
+             '<sc-if value="{{prefOpen}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line2)"><div style="flex: 1 1 220px"><p style="margin: 0; font-size: 14.5px; font-weight: 700">Direct requests a week</p><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">After this many, founders see you as full until Monday. Intros never count.</p></div>'
+             '<div style="display: flex; align-items: center; gap: 12px"><button type="button" class="vx-b vx-g" aria-label="Fewer" onClick="{{wcDown}}" disabled="{{wcMin}}" style="width: 44px; padding: 0">−</button>'
+             '<span aria-live="polite" style="min-width: 28px; text-align: center; ' + SERIF + '; font-size: 26px">{{wc}}</span>'
+             '<button type="button" class="vx-b vx-g" aria-label="More" onClick="{{wcUp}}" disabled="{{wcMax}}" style="width: 44px; padding: 0">+</button></div></div></sc-if>', pad='22px 26px 18px')
 thesis = page('thesis', '''
+''' + REACH + '''
 <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
 ''' + card(h2('What you back', 19) + '<p style="margin: 6px 0 4px; font-size: 13.5px; color: var(--sub)">Changes save straight away. Founders outside your thesis never see you in their matches.</p>'
            + chipgroup('Sectors', 'secChips') + chipgroup('Stages', 'stageChips') + chipgroup('Cheque size', 'chequeChips') + chipgroup('Where', 'geoChips', 'Pick cities, or anywhere in India.')
@@ -278,6 +301,7 @@ profile = page('profile', '''
            '<button type="button" class="vx-b vx-g vx-s" onClick="{{addPort}}" disabled="{{addPortDis}}" style="min-height: 44px">Add</button></div>') + '''
 </div>
 <div style="flex: 2 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+''' + email_card('Verify your work email', 'Founders see a verified badge with your firm’s domain, so they know you are who you say. Venova never shows the address itself.', 'Work') + '''
 ''' + card(label('How founders see you') + '<div style="display: flex; align-items: center; gap: 12px; margin-top: 12px">' + INI(44, 15) +
            '<div style="min-width: 0"><p style="margin: 0; ' + SERIF + '; font-size: 20px; overflow-wrap: anywhere">{{me.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{pf.line}}</p></div></div>'
            '<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px"><sc-for list="{{thesisSecs}}" as="t" hint-placeholder-count="3"><span style="padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--chip-ink); font-size: 12px; font-weight: 600">{{t}}</span></sc-for></div>'
@@ -318,6 +342,18 @@ SCRIPT = r'''class Component extends DCLogic {
     var cap = d.capacity || 4, used = d.used || 0;
     v.cap = cap; v.capShort = used + ' of ' + cap; v.capPct = Math.min(100, Math.round(used / cap * 100));
     v.capMin = cap <= 1; v.capMax = cap >= 12;
+    var PF = d.profile || {}, wc = PF.weeklyCap || 10, prefNow = PF.contactPref || 'open';
+    v.prefOpts = [['open', 'Direct requests and intros', 'Founders who match can write to you, up to your weekly number. Intros come first.'],
+      ['intros', 'E-Cell intros only', 'Founders reach you only when their E-Cell or incubator vouches for them.']].map(function (o) {
+      return { t: o[1], d: o[2], pressed: prefNow === o[0] ? 'true' : 'false', pick: function () { if (prefNow !== o[0]) self.run('setContact', { pref: o[0] }); } };
+    });
+    v.prefOpen = prefNow === 'open'; v.wc = wc; v.wcMin = wc <= 1; v.wcMax = wc >= (PF.capMax || 30);
+    v.wcDown = function () { self.run('setContact', { cap: wc - 1 }, ''); };
+    v.wcUp = function () { self.run('setContact', { cap: wc + 1 }, ''); };
+    v.reqDays = d.requestDays || 14;
+    v.myReply = (d.myReply || {}).text || '';
+    v.directLine = prefNow === 'intros' ? 'Intros only' : (d.directWeek || 0) + ' of ' + wc;
+    v.ev = this.emailVals({ verified: !!PF.workVerified, domain: PF.workDomain, email: PF.workEmail }, !!d.mailReady);
     v.capDown = function () { self.run('setCapacity', { value: cap - 1 }, ''); };
     v.capUp = function () { self.run('setCapacity', { value: cap + 1 }, ''); };
     v.backedCount = (d.portfolio || []).length;
@@ -354,7 +390,7 @@ SCRIPT = r'''class Component extends DCLogic {
     if (x) {
       var REASON = [['sec', 'Sector', x.sectorShown], ['stg', 'Stage', x.stage], ['chq', 'Cheque', x.ask || 'No ask yet']];
       Object.assign(x, { size: 76,
-        verifyLine: x.verified ? 'Verified by ' + x.hubName : 'Not verified by an E-Cell or incubator yet',
+        verifyLine: x.verified ? 'Verified by ' + x.hubName : 'Not verified by an E-Cell or incubator yet', dpiitOk: !!x.dpiitOk, dpiitBy: x.dpiitBy,
         askShown: x.ask || '–', stageShown: x.stage || '–', cityShown: x.city || '–',
         tractionShown: x.traction || 'Not added yet', teamShown: x.team || 'Not added yet',
         reasons: REASON.map(function (r) { return { k: r[1], v: r[2] + (x[r[0]] ? ' fits your thesis' : ' is outside your thesis'), bg: x[r[0]] ? '#F6C453' : 'var(--track)' }; }),
@@ -373,16 +409,22 @@ SCRIPT = r'''class Component extends DCLogic {
     v.noNew = NEW.length === 0;
     v.hasReqs = R.length > 0; v.noReqs = !R.length;
     var sel = R.filter(function (r) { return r.id === st.reqSel; })[0] || NEW[0] || R[0] || null;
-    var SSTY = { sent: ['var(--btn)', 'var(--btn-ink)', 'New'], opened: ['var(--btn)', 'var(--btn-ink)', 'New'], accepted: ['#F2A33A', '#2E2315', 'Accepted'], passed: ['var(--soft)', 'var(--sub)', 'Passed'] };
+    var SSTY = { sent: ['var(--btn)', 'var(--btn-ink)', 'New'], opened: ['var(--btn)', 'var(--btn-ink)', 'New'], accepted: ['#F2A33A', '#2E2315', 'Accepted'], passed: ['var(--soft)', 'var(--sub)', 'Passed'],
+      expired: ['var(--soft)', 'var(--acc-ink)', 'No answer'], closed: ['var(--soft)', 'var(--sub)', 'Closed'] };
     v.reqList = R.map(function (r) { var on = sel && r.id === sel.id;
       return { name: r.name, sector: r.sector || 'Sector not set', ask: r.ask || 'No ask', score: r.score, ago: r.ago, statusWord: SSTY[r.status][2], sbg: SSTY[r.status][0], sfg: SSTY[r.status][1],
+        isIntro: !!r.viaHub, via: r.viaHub,
         pressed: on ? 'true' : 'false', bg: on ? 'var(--soft)' : 'transparent',
         pick: function () { self.setState({ reqSel: r.id, passing: false, reason: null }); if (r.status === 'sent') self.run('openRequest', { id: r.id }, ''); } }; });
     if (sel) {
       v.q = { name: sel.name, pitch: sel.pitch || 'No pitch yet', noteShown: sel.note || 'No note.', founder: sel.founder ? '— ' + sel.founder + ', founder' : '', score: sel.score, size: 58, glow: 40,
         reasons: [sel.sec && 'Sector', sel.stg && 'Stage', sel.chq && 'Cheque'].filter(Boolean), readiness: sel.readiness, word: sel.word,
         verifyShort: sel.verified ? 'Verified by ' + sel.hubName : 'Not verified yet',
-        isNew: sel.status === 'sent' || sel.status === 'opened', isAccepted: sel.status === 'accepted', isPassed: sel.status === 'passed', passReason: sel.passReason,
+        isNew: sel.status === 'sent' || sel.status === 'opened' || sel.status === 'expired', isAccepted: sel.status === 'accepted', isPassed: sel.status === 'passed', passReason: sel.passReason,
+        isClosed: sel.status === 'closed', isIntro: !!sel.viaHub, via: sel.viaHub, endorsement: sel.endorsement, dpiitOk: !!sel.dpiitOk, dpiitBy: sel.dpiitBy,
+        hasClock: sel.status === 'sent' || sel.status === 'opened' || sel.status === 'expired',
+        clock: sel.status === 'expired' ? 'Closed after ' + v.reqDays + ' days without an answer. You can still accept, or pass with a reason.' : 'Answer within ' + sel.daysLeft + (sel.daysLeft === 1 ? ' day' : ' days') + '. After that it closes by itself.',
+        clockCol: sel.status === 'expired' || sel.daysLeft <= 3 ? 'var(--acc-ink)' : 'var(--sub)',
         open: open(sel.startupId), chat: function () { self.setState({ page: 'messages', thread: sel.id }); },
         meetTitle: 'Book a first call with ' + sel.name };
     } else v.q = {};

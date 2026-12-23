@@ -30,6 +30,7 @@ INSECURE_COOKIES=1 npm start
 |---|---|
 | `DATABASE_URL` | Postgres connection string. On Vercel the Neon integration sets it. |
 | `AUTH_SECRET` | A long random string that signs login sessions. Required on Vercel. Make one with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`. Changing it signs everyone out. |
+| `SMTP_USER`, `SMTP_PASS` | Optional. The email address and password Venova sends mail from (for Gmail, an app password). Without them, work-email and institute-email checks stay off and reports are not emailed. `SMTP_HOST` and `SMTP_PORT` default to Gmail (`smtp.gmail.com`, 465). |
 
 The database tables are created automatically the first time the site connects.
 
@@ -49,6 +50,14 @@ Every E-Cell or incubator gets a join code (six characters, or one they choose, 
 3. Accepting verifies the startup: investors see "Verified by …" on its profile, and it gets +15 readiness.
 
 Codes starting with `DEMO` are kept for the demo accounts. Ten wrong codes in 15 minutes pause code lookups for that founder.
+
+## Introductions, trust and answers
+
+- **E-Cell introductions.** A verified founder can ask their E-Cell to introduce them to an investor (up to 3 asks waiting at once). The E-Cell introduces with a note of its own, or says "not now" with a reason. E-Cells can also introduce a verified startup on their own from **Introductions**, where each startup's best-fitting investors are listed. An E-Cell makes up to 10 intros a week. Intros reach the top of the investor's requests and do not use the founder's weekly requests.
+- **How founders reach an investor.** Investors choose "Direct requests and intros" with a weekly number (1–30, default 10), or "E-Cell intros only". Founders see this, and the investor's reply rate, on every card.
+- **Checks.** Founders add their DPIIT number; their E-Cell checks it on Startup India's certificate page and marks it, and investors see a DPIIT badge. Investors verify a work email and E-Cells an institute email with a 6-digit code (personal addresses like Gmail are refused); others see the verified domain.
+- **Scam guards.** Every chat says that investors on Venova never charge founders. Messages that ask for a fee, deposit, UPI ID or bank details carry a warning. **Report** closes the conversation for both sides and emails the grievance officer.
+- **Every request ends.** Investors accept, or pass with a reason, within 14 days. Silent requests close by themselves, both sides are told, and the closure counts against the investor's reply rate. An E-Cell intro can reopen a closed request.
 
 ## Demo accounts
 

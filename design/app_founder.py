@@ -192,6 +192,14 @@ ready = page('ready', f'''
 {card(h2('What the yolk means', 19) + f'<ul style="margin: 10px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 20px">{STAGES}</ul>')}''')
 
 # ------------------------------------------------------------------ matches
+# How reliably they answer, and why to trust them: shown on every investor card.
+TRUST_ROW = ('<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><span style="font-size: 12.5px; font-weight: 700; color: {{m.replyCol}}">{{m.reply}}</span>'
+             '<sc-for list="{{m.tags}}" as="g" hint-placeholder-count="2"><span class="vx-tag" style="background: {{g.bg}}; color: {{g.fg}}">{{g.t}}</span></sc-for></div>')
+ASK_REPLY = ('<sc-if value="{{m.hasAskReply}}" hint-placeholder-val="{{false}}"><p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--soft); font-size: 13px; line-height: 1.5">'
+             '<strong>{{m.hubShort}} said not yet:</strong> {{m.askReply}}</p></sc-if>')
+# A direct request, an intro through the founder's E-Cell, or both, depending on what the investor takes.
+WAYS_IN = ('<sc-if value="{{m.askShow}}" hint-placeholder-val="{{true}}"><button type="button" class="vx-b {{m.askCls}} vx-s" onClick="{{m.ask}}" disabled="{{m.askDis}}">{{m.askLabel}}</button></sc-if>'
+           '<sc-if value="{{m.introShow}}" hint-placeholder-val="{{false}}"><button type="button" class="vx-b {{m.introCls}} vx-s" onClick="{{m.intro}}" disabled="{{m.introDis}}">{{m.introLabel}}</button></sc-if>')
 tabs = ('<div role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); align-self: flex-start">'
         '<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="vx-tab" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>')
 match_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">'
@@ -200,13 +208,15 @@ match_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex
               '<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-if value="{{m.invited}}" hint-placeholder-val="{{false}}"><span style="padding: 4px 10px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 12px; font-weight: 700">Invited you</span></sc-if>'
               '<sc-for list="{{m.reasons}}" as="r" hint-placeholder-count="3"><span style="display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: {{r.bg}}; color: var(--ink); font-size: 12px; font-weight: 600">{{r.t}}</span></sc-for></div>'
               '<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--sub)">{{m.why}}</p>'
-              '<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto"><button type="button" class="vx-b vx-p vx-s" onClick="{{m.ask}}" disabled="{{m.askDis}}">{{m.askLabel}}</button>'
+              + TRUST_ROW + ASK_REPLY +
+              '<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto">' + WAYS_IN +
               '<button type="button" class="vx-b vx-g vx-s" aria-pressed="{{m.savedP}}" onClick="{{m.save}}">{{m.saveLabel}}</button></div></article>')
 near_card = ('<article class="vx-card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">'
              '<div style="display: flex; align-items: center; gap: 14px">' + ring('{{m.score}}', size=52) +
              '<div style="min-width: 0"><h3 style="margin: 0; font-size: 16px; font-weight: 700">{{m.name}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{m.line}}</p></div></div>'
              '<p style="margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 13.5px; line-height: 1.5"><strong>To match:</strong> {{m.fix}}</p>'
-             '<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vx-b vx-g vx-s" onClick="{{go.profile}}">Open profile</button><button type="button" class="vx-b vx-g vx-s" onClick="{{m.ask}}" disabled="{{m.askDis}}">{{m.askLabel}}</button></div></article>')
+             + TRUST_ROW +
+             '<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="vx-b vx-g vx-s" onClick="{{go.profile}}">Open profile</button>' + WAYS_IN.replace('{{m.askCls}}', 'vx-g') + '</div></article>')
 hid_card = ('<article class="vx-card" style="padding: 18px 22px; display: flex; align-items: center; gap: 14px">'
             '<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: var(--soft); flex-shrink: 0"></span>'
             '<div style="min-width: 0"><h3 style="margin: 0; font-size: 15px; font-weight: 700">{{m.name}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: var(--sub)">{{m.why}}</p></div></article>')
@@ -232,29 +242,37 @@ matches = page('matches', f'''<sc-if value="{{{{needSetup}}}}" hint-placeholder-
 pearls = ('<span aria-hidden="true" style="display: flex; gap: 6px"><sc-for list="{{pearls}}" as="p" hint-placeholder-count="3"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: {{p.bg}}; border: {{p.bd}}"></span></sc-for></span>')
 composer = f'''<sc-if value="{{{{composeOn}}}}" hint-placeholder-val="{{{{false}}}}">
 <section class="vx-card" aria-label="New request" style="padding: 22px 26px; border-color: var(--acc)">
-{eyebrow('New request')}
-<h2 style="margin: 6px 0 4px; {SERIF}; font-size: 22px">To {{{{comp.name}}}}</h2>
+{eyebrow('{{comp.eyebrow}}')}
+<h2 style="margin: 6px 0 4px; {SERIF}; font-size: 22px">{{{{comp.title}}}}</h2>
 <p style="margin: 0 0 14px; font-size: 13.5px; color: var(--sub)">Match {{{{comp.score}}}} · {{{{comp.why}}}}</p>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">Your note
-<textarea class="vx-in" value="{{{{note}}}}" onChange="{{{{onNote}}}}" maxlength="600" placeholder="Why this investor, and what the money is for. Two or three lines."></textarea></label>
+<sc-if value="{{{{comp.isIntro}}}}" hint-placeholder-val="{{{{false}}}}"><p class="vx-safe" style="margin: 0 0 14px">{SHIELD_SM}<span>{{{{comp.introText}}}}</span></p></sc-if>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">{{{{comp.noteLabel}}}}
+<textarea class="vx-in" value="{{{{note}}}}" onChange="{{{{onNote}}}}" maxlength="600" placeholder="{{{{comp.ph}}}}"></textarea></label>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px">
-<button type="button" class="vx-b vx-p" onClick="{{{{sendReq}}}}" disabled="{{{{sendDis}}}}">Send request {ARROW}</button>
+<button type="button" class="vx-b vx-p" onClick="{{{{sendReq}}}}" disabled="{{{{sendDis}}}}">{{{{comp.sendLabel}}}} {ARROW}</button>
 <button type="button" class="vx-b vx-g" onClick="{{{{cancelReq}}}}">Cancel</button>
 </div>
 </section>
 </sc-if>'''
 req_row = ('<li class="vx-row vx-rq" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) auto; align-items: center; gap: 10px 16px; padding: 16px 12px; border-top: 1px solid var(--line2); border-radius: 12px">'
-           '<div style="min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 700">{{r.name}}</p><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{r.when}}</p>'
-           '<sc-if value="{{r.hasReason}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px">Their reason: {{r.reason}}</p></sc-if></div>'
+           '<div style="min-width: 0"><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; font-weight: 700">{{r.name}}<sc-if value="{{r.isIntro}}" hint-placeholder-val="{{false}}"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">Intro · {{r.via}}</span></sc-if></p><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{r.when}}</p>'
+           '<sc-if value="{{r.hasReason}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px">Their reason: {{r.reason}}</p></sc-if>'
+           '<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--sub)">{{r.extra}}</p></sc-if></div>'
            '<ol aria-label="Progress" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{r.steps}}" as="s" hint-placeholder-count="3">'
            '<li style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: {{s.col}}"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: {{s.dot}}"></span>{{s.t}}<span aria-hidden="true" style="width: 18px; height: 2px; background: var(--line); display: {{s.line}}"></span></li></sc-for></ol>'
            '<span style="justify-self: start; padding: 4px 11px; border-radius: 999px; background: {{r.bg}}; color: {{r.fg}}; font-size: 12px; font-weight: 700">{{r.status}}</span></li>')
+ask_row = ('<li class="vx-row" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 14px 12px; border-top: 1px solid var(--line2); border-radius: 12px">'
+           '<div style="flex: 1 1 260px; min-width: 0"><p style="margin: 0; font-size: 15px; font-weight: 700">{{a.name}}</p><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{a.when}}</p>'
+           '<sc-if value="{{a.hasReply}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5">Their reason: {{a.reply}}</p></sc-if></div>'
+           '<span class="vx-tag" style="background: {{a.bg}}; color: {{a.fg}}">{{a.status}}</span>'
+           '<sc-if value="{{a.waiting}}" hint-placeholder-val="{{false}}"><button type="button" class="vx-link" onClick="{{a.withdraw}}">Withdraw</button></sc-if></li>')
 requests = page('requests', f'''
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
-{card(f'<div style="display: flex; align-items: center; gap: 14px">{pearls}<p style="margin: 0; font-size: 15px; font-weight: 700">{{{{leftText}}}}</p></div><p style="margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Three a week keeps every request considered. They reset on Monday.</p>', extra='; flex: 1 1 300px')}
-{card(f'<p style="margin: 0; font-size: 15px; font-weight: 700">Notes get read</p><p style="margin: 8px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Say why you picked this investor and what you would use the cheque for.</p><button type="button" class="vx-b vx-g vx-s" onClick="{{{{go.matches}}}}">Pick from matches</button>', extra='; flex: 1 1 300px')}
+{card(f'<div style="display: flex; align-items: center; gap: 14px">{pearls}<p style="margin: 0; font-size: 15px; font-weight: 700">{{{{leftText}}}}</p></div><p style="margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Three a week keeps every request considered. They reset on Monday. Intros from your E-Cell do not count.</p>', extra='; flex: 1 1 300px')}
+{card(f'<p style="margin: 0; font-size: 15px; font-weight: 700">Every request ends in an answer</p><p style="margin: 8px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Investors accept, or pass with a reason, within {{{{reqDays}}}} days. If they stay silent, the request closes and counts against their reply rate, not against you.</p><button type="button" class="vx-b vx-g vx-s" onClick="{{{{go.matches}}}}">Pick from matches</button>', extra='; flex: 1 1 300px')}
 </div>
 {composer}
+<sc-if value="{{{{hasAsks}}}}" hint-placeholder-val="{{{{false}}}}">{card(h2('Intro asks to {{hubShort}}', 19) + f'<p style="margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Your E-Cell introduces you with a note of their own, or tells you what to work on first. Up to {{{{asksOpen}}}} can wait at once.</p><ul style="margin: 8px 0 0; padding: 0; list-style: none"><sc-for list="{{{{askList}}}}" as="a" hint-placeholder-count="2">{ask_row}</sc-for></ul>', pad='20px 14px 10px')}</sc-if>
 {card(h2('Sent requests', 19) + f'<ul style="margin: 10px 0 0; padding: 0; list-style: none"><sc-for list="{{{{sentList}}}}" as="r" hint-placeholder-count="2">{req_row}</sc-for></ul><sc-if value="{{{{noSent}}}}" hint-placeholder-val="{{{{false}}}}">' + EMPTY('Nothing sent yet.') + '</sc-if>', pad='20px 14px 10px')}''')
 
 messages = messages_page()
@@ -398,7 +416,11 @@ deck_card = card(h2('Pitch deck and company', 20) + '<p style="margin: 5px 0 14p
     fld('Deck link', '<div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" type="url" aria-label="Deck link" value="{{pf.deck}}" onChange="{{pf.onDeck}}" onKeyDown="{{pf.deckKey}}" placeholder="https://drive.google.com/…" style="flex: 1 1 240px">'
         '<button type="button" class="vx-b vx-p vx-s" onClick="{{pf.saveDeck}}" disabled="{{pf.deckDis}}" style="min-height: 44px">{{pf.deckBtn}}</button></div>', 'Google Drive, Dropbox or DocSend. Set it so anyone with the link can view.') +
     srow('Private until you send a request', '{{deckText}}', sw('deckPrivate', 'Keep deck private', 'toggleDeck')) +
-    srow('Registered company', 'Turn on once your company is incorporated.', sw('regOn', 'Registered company', 'toggleReg')),
+    srow('Registered company', 'Turn on once your company is incorporated.', sw('regOn', 'Registered company', 'toggleReg')) +
+    '<div style="padding: 16px 0 14px; border-top: 1px solid var(--line2)">' +
+    fld('DPIIT recognition number', '<div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" aria-label="DPIIT recognition number" value="{{pf.dpiit}}" onChange="{{pf.onDpiit}}" onKeyDown="{{pf.dpiitKey}}" maxlength="14" placeholder="DIPP123456" style="flex: 1 1 200px">'
+        '<button type="button" class="vx-b vx-p vx-s" onClick="{{pf.saveDpiit}}" disabled="{{pf.dpiitDis}}" style="min-height: 44px">{{pf.dpiitBtn}}</button></div>', '{{pf.dpiitHint}}') +
+    '<sc-if value="{{su.dpiitOk}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">' + SHIELD_SM + ' DPIIT recognised · checked by {{su.hubName}} on {{su.dpiitOn}}</span></p></sc-if></div>',
     pad='22px 24px 8px')
 hub_mini = card(f'<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">{h2("Your E-Cell", 19)}<button type="button" onClick="{{{{go.ecell}}}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Open</button></div>'
                 '<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55">{{hb.short}}</p>'
@@ -463,14 +485,29 @@ SCRIPT = r'''class Component extends DCLogic {
     // investors
     var REQ_BY = {}; REQ.forEach(function (r) { REQ_BY[r.investorId] = r; });
     var left = d.weekLeft == null ? 0 : d.weekLeft, per = d.perWeek || 3;
-    var WORD = { sent: 'Sent', opened: 'Opened', accepted: 'Accepted', passed: 'Passed' };
+    var WORD = { sent: 'Sent', opened: 'Opened', accepted: 'Accepted', passed: 'Passed', expired: 'No answer', closed: 'Closed' };
     var RL = [['sec', 'Sector'], ['stg', 'Stage'], ['chq', 'Cheque']];
+    var canIntro = !!d.canIntro, hubShort = S.hubName || 'your E-Cell';
+    var compose = function (id, mode) { self.setState({ compose: id, composeMode: mode, note: '', page: 'requests' }); try { window.scrollTo(0, 0); } catch (e) {} };
     var card = function (m) {
-      var req = m.requested;
+      var req = m.requested, live = req && req !== 'expired', only = m.contactPref === 'intros', ask = m.askStatus;
+      var tags = [];
+      if (only) tags.push({ t: 'Intros only', bg: 'var(--btn)', fg: 'var(--btn-ink)' });
+      if (m.inHub) tags.push({ t: 'In ' + hubShort + '’s network', bg: 'var(--chip)', fg: 'var(--chip-ink)' });
+      if (m.workDomain) tags.push({ t: '✓ @' + m.workDomain, bg: 'var(--soft)', fg: 'var(--ink)' });
+      if (!only && !live && !m.invited && m.slotsLeft <= 3) tags.push({ t: m.slotsLeft ? m.slotsLeft + ' direct slots left this week' : 'Full this week', bg: 'var(--soft)', fg: 'var(--sub)' });
+      var directLabel = live ? 'Requested · ' + WORD[req] : req === 'expired' ? 'Closed · no answer' : left <= 0 ? 'No requests left this week' : (!m.invited && m.slotsLeft <= 0) ? 'Full this week' : 'Send request';
+      var introLabel = ask === 'waiting' ? 'Intro asked · waiting' : !canIntro ? (only ? 'Intros only · join an E-Cell' : 'Ask for an intro') : (only ? 'Ask ' + hubShort + ' for an intro' : 'Ask for an intro');
       return { id: m.id, name: m.name, line: m.line, score: m.score, why: m.why, fix: m.fix, invited: m.invited,
         reasons: RL.map(function (x) { return { t: (m[x[0]] ? '✓ ' : '~ ') + x[1], bg: m[x[0]] ? 'var(--chip)' : 'var(--soft)' }; }),
-        askLabel: req ? 'Requested · ' + WORD[req] : (left > 0 ? 'Send request' : 'No requests left this week'), askDis: !!req || left <= 0,
-        ask: function () { self.setState({ compose: m.id, note: '', page: 'requests' }); try { window.scrollTo(0, 0); } catch (e) {} },
+        reply: m.reply, replyCol: m.replyKnown && m.replyRate < 60 ? 'var(--acc-ink)' : 'var(--sub)', tags: tags,
+        hasAskReply: ask === 'declined' && !!m.askReply, askReply: m.askReply, hubShort: hubShort,
+        askShow: !only || live || m.invited, askCls: 'vx-p', askLabel: directLabel,
+        askDis: !!req || left <= 0 || (!m.invited && m.slotsLeft <= 0),
+        ask: function () { compose(m.id, 'direct'); },
+        introShow: !live && (only || canIntro) && !m.invited, introCls: only ? 'vx-p' : 'vx-g', introLabel: introLabel,
+        introDis: ask === 'waiting',
+        intro: function () { if (!canIntro) { v.go.ecell(); return; } compose(m.id, 'intro'); },
         saveLabel: m.saved ? 'Saved' : 'Save', savedP: m.saved ? 'true' : 'false',
         save: function () { self.run('toggleSave', { investorId: m.id }, ''); } };
     };
@@ -491,15 +528,30 @@ SCRIPT = r'''class Component extends DCLogic {
     });
 
     // requests
-    var STYLE = { sent: ['var(--soft)', 'var(--ink)'], opened: ['var(--chip)', 'var(--chip-ink)'], accepted: ['#F2A33A', '#2E2315'], passed: ['var(--soft)', 'var(--sub)'] };
+    var STYLE = { sent: ['var(--soft)', 'var(--ink)'], opened: ['var(--chip)', 'var(--chip-ink)'], accepted: ['#F2A33A', '#2E2315'], passed: ['var(--soft)', 'var(--sub)'], expired: ['var(--soft)', 'var(--sub)'], closed: ['var(--soft)', 'var(--sub)'] };
     var ORDER = ['sent', 'opened', 'accepted'];
+    var END = { passed: 'Passed', expired: 'Closed', closed: 'Closed' };
+    var reqDays = d.requestDays || 14;
     var reqView = function (r) {
-      var k = r.status === 'passed' ? 1 : ORDER.indexOf(r.status);
-      var last = r.status === 'passed' ? 'Passed' : 'Accepted';
-      return { name: r.name, when: 'Sent ' + r.ago + (r.decidedAgo ? ' · ' + (r.status === 'passed' ? 'passed ' : 'accepted ') + r.decidedAgo : ''), status: WORD[r.status],
+      var ended = !!END[r.status], k = r.status === 'expired' ? 0 : ended ? 1 : ORDER.indexOf(r.status), last = END[r.status] || 'Accepted';
+      var live = r.status === 'sent' || r.status === 'opened';
+      var when = (r.viaHub ? 'Introduced ' : 'Sent ') + r.ago + (live ? ' · answer due in ' + r.daysLeft + (r.daysLeft === 1 ? ' day' : ' days') : '')
+        + (r.decidedAgo && !live ? ' · ' + ({ passed: 'passed ', accepted: 'accepted ', expired: 'closed ', closed: 'closed ' })[r.status] + r.decidedAgo : '');
+      var extra = r.status === 'expired' ? 'No answer in ' + reqDays + ' days. This counts against their reply rate. Your E-Cell can still introduce you.'
+        : r.status === 'closed' ? 'Closed after a report.' : r.endorsement ? r.viaHub + ' wrote: “' + r.endorsement + '”' : '';
+      return { name: r.name, when: when, status: WORD[r.status], isIntro: !!r.viaHub, via: r.viaHub,
         bg: STYLE[r.status][0], fg: STYLE[r.status][1], hasReason: r.status === 'passed' && !!r.passReason, reason: r.passReason,
-        steps: ['Sent', 'Opened', last].map(function (s, i) { return { t: s, dot: i <= k ? (r.status === 'passed' && i === 2 ? 'var(--sub)' : 'var(--acc)') : 'var(--track)', col: i <= k ? 'var(--ink)' : 'var(--sub)', line: i < 2 ? 'block' : 'none' }; }) };
+        hasNote: !!extra, extra: extra,
+        steps: ['Sent', 'Opened', last].map(function (s, i) { return { t: s, dot: i <= k ? (ended && i === 2 ? 'var(--sub)' : 'var(--acc)') : 'var(--track)', col: i <= k ? 'var(--ink)' : 'var(--sub)', line: i < 2 ? 'block' : 'none' }; }) };
     };
+    var ASKS = d.introAsks || [];
+    var ASTY = { waiting: ['var(--chip)', 'var(--chip-ink)', 'Waiting with ' + hubShort], done: ['#F2A33A', '#2E2315', 'Introduced'], declined: ['var(--soft)', 'var(--sub)', 'Not yet'] };
+    v.askList = ASKS.map(function (a) {
+      return { name: a.name, when: 'Asked ' + a.ago + (a.decidedAgo ? ' · answered ' + a.decidedAgo : ''), status: ASTY[a.status][2], bg: ASTY[a.status][0], fg: ASTY[a.status][1],
+        hasReply: a.status === 'declined' && !!a.reply, reply: a.reply, waiting: a.status === 'waiting',
+        withdraw: function () { self.run('withdrawIntro', { investorId: a.investorId }); } };
+    });
+    v.hasAsks = ASKS.length > 0; v.hubShort = hubShort; v.asksOpen = d.introAsksOpen || 3; v.reqDays = reqDays;
     v.sentList = REQ.map(reqView); v.sent3 = v.sentList.slice(0, 3); v.noSent = !REQ.length;
     v.sentCount = REQ.length;
     v.talking = REQ.filter(function (r) { return r.status === 'accepted'; }).length;
@@ -507,19 +559,27 @@ SCRIPT = r'''class Component extends DCLogic {
     v.pearls = [0, 1, 2].map(function (i) { var used = i < per - left; return { bg: used ? 'var(--acc)' : 'transparent', bd: used ? '0' : '1.5px solid var(--sub)' }; });
     var comp = INV.filter(function (m) { return m.id === st.compose; })[0];
     v.composeOn = !!comp;
-    v.comp = comp ? { name: comp.name, score: comp.score, why: comp.why } : {};
+    var isIntro = st.composeMode === 'intro';
+    v.comp = comp ? { name: comp.name, score: comp.score, why: comp.why, isIntro: isIntro,
+      eyebrow: isIntro ? 'Ask for an intro' : 'New request',
+      title: isIntro ? 'Ask ' + hubShort + ' to introduce you to ' + comp.name : 'To ' + comp.name,
+      introText: hubShort + ' reads this first. If they back you, they introduce you with a note of their own, so ' + comp.name + ' sees it ahead of direct requests. Intros do not use your weekly requests.',
+      noteLabel: isIntro ? 'Your note to ' + hubShort : 'Your note',
+      ph: isIntro ? 'Why this investor fits you, and what you would raise for. Your E-Cell passes it on with their intro.' : 'Why this investor, and what the money is for. Two or three lines.',
+      sendLabel: isIntro ? 'Ask for the intro' : 'Send request' } : {};
     v.note = st.note || '';
     v.onNote = function (e) { self.setState({ note: e.target.value }); };
-    v.sendDis = left <= 0 || !!st.sending;
+    v.sendDis = (!isIntro && left <= 0) || !!st.sending || (isIntro && (st.note || '').trim().length < 10);
     v.sendReq = function () {
       var s = self.state || {}; if (!s.compose) return;
       self.setState({ sending: true });
-      self.run('sendRequest', { investorId: s.compose, note: s.note || '' }).then(function (r) { self.setState(r.ok ? { sending: false, compose: null, note: '' } : { sending: false }); });
+      self.run(s.composeMode === 'intro' ? 'askIntro' : 'sendRequest', { investorId: s.compose, note: s.note || '' }).then(function (r) { self.setState(r.ok ? { sending: false, compose: null, composeMode: null, note: '' } : { sending: false }); });
     };
     v.cancelReq = function () { self.setState({ compose: null, note: '' }); };
 
     // messages
-    Object.assign(v, this.messageVals(TH, 'A chat opens here when an investor accepts your request.'));
+    Object.assign(v, this.messageVals(TH, 'A chat opens here when an investor accepts your request.', null,
+      'Investors on Venova never charge founders, not for diligence, a listing or a term sheet. If anyone asks you to pay, report them.'));
     var unread = (d.notices || []).filter(function (n) { return n.unread && n.page === 'messages'; }).length;
     v.msgBadge = unread || '';
     var lt = TH[0], lm = lt && lt.messages[lt.messages.length - 1];
@@ -733,9 +793,16 @@ SCRIPT = r'''class Component extends DCLogic {
       deck: deck, onDeck: function (e) { self.setState({ deck: e.target.value }); },
       deckDis: deck.trim() === (S.deckUrl || ''), deckBtn: S.deckUrl && !deck.trim() ? 'Remove' : 'Save',
       saveDeck: function () { var x = ((self.state || {}).deck != null ? self.state.deck : deck).trim(); self.run('saveStartup', { values: { deck_url: x } }, x ? 'Deck link saved.' : 'Deck link removed.').then(function (r) { if (r.ok) self.setState({ deck: null }); }); },
-      deckKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); v.pf.saveDeck(); } }
+      deckKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); v.pf.saveDeck(); } },
+      dpiit: st.dpiit != null ? st.dpiit : (S.dpiit || ''), onDpiit: function (e) { self.setState({ dpiit: e.target.value }); },
+      dpiitDis: (st.dpiit == null ? (S.dpiit || '') : st.dpiit).trim().toUpperCase() === (S.dpiit || ''),
+      dpiitBtn: S.dpiit && st.dpiit != null && !st.dpiit.trim() ? 'Remove' : 'Save',
+      dpiitHint: !S.dpiit ? 'From your Startup India recognition certificate. Your E-Cell checks it on Startup India’s site, then investors see a DPIIT badge.'
+        : S.dpiitOk ? 'Changing it removes the check until your E-Cell looks again.' : (S.hubName && S.verifyStatus === 'verified' ? S.hubName + ' checks it on Startup India’s site next.' : 'Join your E-Cell so they can check it.'),
+      saveDpiit: function () { var x = ((self.state || {}).dpiit || '').trim(); self.run('saveStartup', { values: { dpiit: x } }, x ? 'DPIIT number saved.' : 'DPIIT number removed.').then(function (r) { if (r.ok) self.setState({ dpiit: null }); }); },
+      dpiitKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); v.pf.saveDpiit(); } }
     };
-    v.su = { name: S.name || '', role: S.founderRole || 'Founder', hubName: S.hubName || '', hubSub: S.hubSub || '', hubEmail: S.hubEmail || '', joinNote: S.joinNote || '', verifyNote: S.verifyNote || '' };
+    v.su = { dpiitOk: !!S.dpiitOk, dpiitOn: S.dpiitOn || '', name: S.name || '', role: S.founderRole || 'Founder', hubName: S.hubName || '', hubSub: S.hubSub || '', hubEmail: S.hubEmail || '', joinNote: S.joinNote || '', verifyNote: S.verifyNote || '' };
     var shown = function (x, empty) { return { v: x || empty || 'Not added yet', col: x ? 'var(--ink)' : 'var(--sub)' }; };
     v.basicsView = [['Name', S.name], ['One line', S.pitch], ['Stage', S.stage], ['City', S.city], ['Raising', S.raise ? lakh(Number(S.raise)) + (band && Number(S.raise) === raiseN ? '' : '') : '']]
       .map(function (r) { return Object.assign({ k: r[0] }, shown(r[1])); });
