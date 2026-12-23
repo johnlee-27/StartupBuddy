@@ -65,7 +65,7 @@ export default function AppFrame({ role }) {
   }, []);
 
   const logout = useCallback(async () => {
-    try { await fetch('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+    try { await fetch('/api/auth/logout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch (e) {}
     window.location.replace('/');
   }, []);
 

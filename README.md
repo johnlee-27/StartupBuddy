@@ -59,6 +59,15 @@ Codes starting with `DEMO` are kept for the demo accounts. Ten wrong codes in 15
 - **Scam guards.** Every chat says that investors on Venova never charge founders. Messages that ask for a fee, deposit, UPI ID or bank details carry a warning. **Report** closes the conversation for both sides and emails the grievance officer.
 - **Every request ends.** Investors accept, or pass with a reason, within 14 days. Silent requests close by themselves, both sides are told, and the closure counts against the investor's reply rate. An E-Cell intro can reopen a closed request.
 
+## Security
+
+- Passwords are stored only as bcrypt hashes. Sessions are signed, HTTP-only, secure cookies that expire after 30 days; changing a password logs out every other device.
+- Every change goes through `/api/action`, which checks the logged-in user owns what they touch. Database queries are parameterised, and editable fields come from fixed lists.
+- Requests that change data must be JSON from this site's own pages, so other sites cannot submit them for a logged-in user.
+- Limits: 10 failed log-ins per email and 30 per network in 15 minutes; 20 sign-ups per network an hour; 120 actions per user a minute; 8 email codes per user a day.
+- Browser rules (Content-Security-Policy, HSTS, no framing) stop other sites' scripts from running here or embedding the site.
+- Secrets (`DATABASE_URL`, `AUTH_SECRET`, `SMTP_*`) live only in Vercel's environment settings, never in the code. The repository can be public.
+
 ## Demo accounts
 
 The log-in and sign-up screens offer a founder, investor and E-Cell demo. Demo accounts are shared by every visitor, reset at most once an hour, and live in their own sandbox: demo users never see or contact real users, and real users never see demo data.
