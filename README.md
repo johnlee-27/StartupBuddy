@@ -51,6 +51,21 @@ Every E-Cell or incubator gets a join code (six characters, or one they choose, 
 
 Codes starting with `DEMO` are kept for the demo accounts. Ten wrong codes in 15 minutes pause code lookups for that founder.
 
+## How matching works
+
+Every founder–investor pair gets a score out of 100:
+
+| Part | Points | What counts |
+|---|---|---|
+| Sector and focus | 30 | Main sector 18 (another sector 12); focus areas overlap 12 |
+| Stage and traction | 20 | Stage 12 (next-door stage 5); traction at or past the investor's least 8 |
+| Cheque | 20 | The ask sits in the investor's cheque range (close by: 8) |
+| Model and customers | 10 | Who pays and how the startup makes money |
+| Help and place | 10 | Help the founder wants that the investor offers; city |
+| Trust | 10 | Readiness, E-Cell verified, DPIIT checked |
+
+65 and above is a match (80+ a strong fit), 50–64 a near-miss with the reason. Investors can mark parts of their thesis as **dealbreakers**, which hide startups outside them. Venova also **learns from passes**: an investor who keeps passing "too early" or "outside my sectors" sees fewer of those. Founders add their detail with taps only. Investors can **fill their thesis from their website** (or pasted text): Venova reads the public pages with AI through Vercel AI Gateway, falls back to keyword reading, never fetches private or internal addresses, and the investor checks everything before it counts.
+
 ## Introductions, trust and answers
 
 - **E-Cell introductions.** A verified founder can ask their E-Cell to introduce them to an investor (up to 3 asks waiting at once). The E-Cell introduces with a note of its own, or says "not now" with a reason. E-Cells can also introduce a verified startup on their own from **Introductions**, where each startup's best-fitting investors are listed. An E-Cell makes up to 10 intros a week. Intros reach the top of the investor's requests and do not use the founder's weekly requests.

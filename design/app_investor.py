@@ -211,7 +211,22 @@ REACH = card(h2('How founders reach you', 19) + '<p style="margin: 6px 0 14px; f
              '<div style="display: flex; align-items: center; gap: 12px"><button type="button" class="vx-b vx-g" aria-label="Fewer" onClick="{{wcDown}}" disabled="{{wcMin}}" style="width: 44px; padding: 0">−</button>'
              '<span aria-live="polite" style="min-width: 28px; text-align: center; ' + SERIF + '; font-size: 26px">{{wc}}</span>'
              '<button type="button" class="vx-b vx-g" aria-label="More" onClick="{{wcUp}}" disabled="{{wcMax}}" style="width: 44px; padding: 0">+</button></div></div></sc-if>', pad='22px 26px 18px')
+SITE = card(h2('Fill this in from your website', 19) + '<p style="margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Paste your fund or angel page. Venova reads its public pages, like About and Portfolio, and fills in your sectors, stages, cheque size and focus. You check everything below.</p>'
+            '<sc-if value="{{site.done}}" hint-placeholder-val="{{false}}"><p style="margin: 0 0 12px"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">' + SHIELD_SM + ' {{site.doneText}}</span></p></sc-if>'
+            '<sc-if value="{{site.urlMode}}" hint-placeholder-val="{{true}}"><div style="display: flex; flex-wrap: wrap; gap: 10px">'
+            '<label style="flex: 1 1 240px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Website</span><input class="vx-in" type="url" inputmode="url" value="{{site.url}}" onChange="{{site.onUrl}}" onKeyDown="{{site.urlKey}}" placeholder="yourfund.vc"></label>'
+            '<button type="button" class="vx-b vx-p" onClick="{{site.read}}" disabled="{{site.dis}}">{{site.btn}}</button></div>'
+            '<button type="button" class="vx-link" onClick="{{site.toText}}" style="margin-top: 10px">No website? Paste your thesis text instead</button></sc-if>'
+            '<sc-if value="{{site.textMode}}" hint-placeholder-val="{{false}}"><textarea class="vx-in" value="{{site.text}}" onChange="{{site.onText}}" maxlength="8000" style="min-height: 110px" placeholder="What you invest in, at which stage, how much you usually put in, and how you help founders."></textarea>'
+            '<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px"><button type="button" class="vx-b vx-p" onClick="{{site.readText}}" disabled="{{site.textDis}}">{{site.btn}}</button><button type="button" class="vx-b vx-g" onClick="{{site.toUrl}}">Use a website instead</button></div></sc-if>', pad='22px 26px 20px')
+SHARP = card(h2('Sharpen your thesis', 19) + '<p style="margin: 6px 0 0; font-size: 13.5px; color: var(--sub)">Optional, all taps. Each one you add puts closer-fitting founders at the top.</p>'
+             + chipgroup('Focus within your sectors', 'focusChips', '{{focusSub}}') + chipgroup('Who their customers are', 'custChips') + chipgroup('Business models you like', 'modelChips')
+             + chipgroup('Least traction you need', 'tracChips', 'Startups below this rank lower.') + chipgroup('Help you give besides money', 'helpChips', 'Founders who want it see you first.'), pad='22px 26px 10px', extra='; flex: 3 1 480px; min-width: 0')
+DEAL = card(h2('Dealbreakers', 19) + '<p style="margin: 6px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">Turn one on and startups outside that part of your thesis stop showing up for you, and you stop showing up for them.</p>'
+            '<div role="group" aria-label="Dealbreakers" style="display: flex; flex-direction: column; gap: 8px"><sc-for list="{{strictChips}}" as="c" hint-placeholder-count="5">'
+            '<button type="button" class="vx-opt" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}"><span style="font-size: 14px; font-weight: 700">{{c.t}}</span><span style="font-size: 12.5px; color: var(--sub)">{{c.d}}</span></button></sc-for></div>', pad='22px 26px 22px', extra='; flex: 2 1 280px; min-width: 0')
 thesis = page('thesis', '''
+''' + SITE + '''
 ''' + REACH + '''
 <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
 ''' + card(h2('What you back', 19) + '<p style="margin: 6px 0 4px; font-size: 13.5px; color: var(--sub)">Changes save straight away. Founders outside your thesis never see you in their matches.</p>'
@@ -227,7 +242,8 @@ thesis = page('thesis', '''
 <ul style="margin: 4px 0 0; padding: 0; list-style: none"><sc-for list="{{ranked5}}" as="s" hint-placeholder-count="5"><li style="display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line2); font-size: 13.5px"><span style="font-weight: 700">{{s.name}}</span><span style="color: var(--sub)">{{s.sector}} · {{s.ask}}</span></li></sc-for></ul>
 <button type="button" class="vx-b vx-g vx-s" onClick="{{go.home}}" style="align-self: flex-start; margin-top: 6px">See them ranked</button>
 </section>
-</div>''')
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">''' + SHARP + DEAL + '''</div>''')
 
 # ------------------------------------------------------------------ meetings
 day_btn = ('<button type="button" class="vx-row" aria-pressed="{{d.pressed}}" onClick="{{d.pick}}" style="flex: 1 1 80px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 6px; border: 1.5px solid {{d.bd}}; border-radius: 18px; background: {{d.bg}}; color: var(--ink); font: inherit; cursor: pointer">'
@@ -368,7 +384,7 @@ SCRIPT = r'''class Component extends DCLogic {
       return Object.assign({}, s, { sectorShown: (s.sector || 'Sector not set') + ((s.sectorsExtra || []).length ? ' + ' + s.sectorsExtra.join(', ') : ''), size: 64, glow: Math.max(10, Math.round(10 + (s.score - 60) * 0.9)), open: open(s.id),
         save: function () { self.run('pipeSet', { startupId: s.id, stage: 'Saved' }); }, saveDis: !!s.pipe, saveLabel: s.pipe ? 'In pipeline · ' + s.pipe : 'Save to pipeline' });
     };
-    var matches = S.filter(function (s) { return s.score >= 60; });
+    var matches = S.filter(function (s) { return s.score >= 65 && !s.blocked; });
     v.matchTotal = matches.length;
     v.matchWord = matches.length === 1 ? 'startup on Venova fits this thesis.' : 'startups on Venova fit this thesis.';
     var t3 = matches.slice(0, 3).map(mk), SZ = [[128, 18, 58, 26], [164, 0, 90, 32], [112, 92, 46, 22]];
@@ -388,12 +404,14 @@ SCRIPT = r'''class Component extends DCLogic {
     // one startup
     var x = vs ? mk(vs) : null;
     if (x) {
-      var REASON = [['sec', 'Sector', x.sectorShown], ['stg', 'Stage', x.stage], ['chq', 'Cheque', x.ask || 'No ask yet']];
+      var FX = {}; (x.factors || []).forEach(function (f) { FX[f.t] = f.ok; });
+      var REASON = [['Sector', x.sectorShown, FX.Sector], ['Focus', (x.focus || []).join(', '), FX.Focus], ['Stage', x.stage, FX.Stage], ['Traction', x.tractionStage, FX.Traction],
+        ['Cheque', x.ask || 'No ask yet', FX.Cheque], ['Model', [x.model].concat(x.customers || []).filter(Boolean).join(' · '), FX.Model]].filter(function (r) { return r[2] !== undefined; });
       Object.assign(x, { size: 76,
         verifyLine: x.verified ? 'Verified by ' + x.hubName : 'Not verified by an E-Cell or incubator yet', dpiitOk: !!x.dpiitOk, dpiitBy: x.dpiitBy,
         askShown: x.ask || '–', stageShown: x.stage || '–', cityShown: x.city || '–',
         tractionShown: x.traction || 'Not added yet', teamShown: x.team || 'Not added yet',
-        reasons: REASON.map(function (r) { return { k: r[1], v: r[2] + (x[r[0]] ? ' fits your thesis' : ' is outside your thesis'), bg: x[r[0]] ? '#F6C453' : 'var(--track)' }; }),
+        reasons: REASON.map(function (r) { return { k: r[0], v: (r[1] || '–') + (r[2] ? ' fits your thesis' : ' is outside your thesis'), bg: r[2] ? '#F6C453' : 'var(--track)' }; }),
         hasDeckLink: !!x.deckUrl,
         deckText: x.deckUrl ? 'The founder shared their deck with you.' : x.hasDeck ? 'The deck opens once they send you a request.' : 'No deck added yet.',
         invite: function () { self.run('invite', { startupId: x.id }); },
@@ -473,6 +491,28 @@ SCRIPT = r'''class Component extends DCLogic {
     var toggle = function (grp, key) { return function () { var t2 = JSON.parse(JSON.stringify(T)); var arr = t2[grp] || []; var i = arr.indexOf(key); if (i >= 0) arr.splice(i, 1); else arr.push(key); t2[grp] = arr; self.run('setThesis', { thesis: t2 }, ''); }; };
     var chips = function (grp, list) { return (list || []).map(function (k) { var key = typeof k === 'object' ? k.k : k, t = typeof k === 'object' ? k.label : k; return { t: t, pressed: (T[grp] || []).indexOf(key) >= 0 ? 'true' : 'false', pick: toggle(grp, key) }; }); };
     v.secChips = chips('sec', O.sectors); v.stageChips = chips('stg', O.stages); v.chequeChips = chips('chq', O.cheques); v.geoChips = chips('geo', O.geo);
+    var save = function (patch) { self.run('setThesis', { thesis: Object.assign(JSON.parse(JSON.stringify(T)), patch) }, ''); };
+    var availTags = []; (T.sec || []).forEach(function (sec) { ((O.focus || {})[sec] || []).forEach(function (t) { if (availTags.indexOf(t) < 0) availTags.push(t); }); });
+    v.focusChips = chips('tags', availTags); v.focusSub = availTags.length ? 'Leave empty if you back the whole sector.' : 'Pick your sectors above first.';
+    v.custChips = chips('cust', O.customers); v.modelChips = chips('model', O.models); v.helpChips = chips('help', O.help);
+    v.tracChips = ['Any'].concat(O.traction || []).map(function (t) { var cur = T.trac || 'Any'; return { t: t, pressed: cur === t ? 'true' : 'false', pick: function () { save({ trac: t === 'Any' ? '' : t }); } }; });
+    var STR = [['sec', 'Only my sectors', 'Hide startups in other sectors.'], ['stg', 'Only my stages', 'Hide startups at other stages.'], ['chq', 'Only my cheque size', 'Hide asks outside your cheque range.'],
+      ['geo', 'Only my cities', 'Hide startups based elsewhere.'], ['trac', 'Only at my least traction or further', T.trac ? 'Hide startups before ' + T.trac + '.' : 'Set a least traction first.']];
+    v.strictChips = STR.map(function (r) { var on = !!(T.strict || {})[r[0]];
+      return { t: (on ? '✓ ' : '') + r[1], d: r[2], pressed: on ? 'true' : 'false', pick: function () { var st2 = Object.assign({}, T.strict || {}); if (on) delete st2[r[0]]; else st2[r[0]] = true; save({ strict: st2 }); } }; });
+    var PF0 = d.profile || {}, SI = st.site || {};
+    var setSite = function (patch) { self.setState({ site: Object.assign({}, (self.state || {}).site || {}, patch) }); };
+    var siteUrl = SI.url == null ? (PF0.website || '') : SI.url;
+    var readSite = function (payload) { setSite({ busy: true }); self.run('importThesis', payload).then(function (r) { setSite({ busy: false }); if (r.ok) setSite({ text: '' }); }); };
+    v.site = { done: !!PF0.siteRead && !!PF0.website, doneText: 'Read from ' + (PF0.website || 'your text') + '. Check it below.',
+      urlMode: !SI.textMode, textMode: !!SI.textMode, url: siteUrl, onUrl: function (e) { setSite({ url: e.target.value }); },
+      urlKey: function (e) { if (e.key === 'Enter') { e.preventDefault(); v.site.read(); } },
+      dis: !!SI.busy || siteUrl.trim().length < 4, btn: SI.busy ? 'Reading…' : (PF0.siteRead ? 'Read again' : 'Read my website'),
+      read: function () { var u2 = (((self.state || {}).site || {}).url == null ? siteUrl : self.state.site.url).trim(); if (u2) readSite({ url: u2 }); },
+      toText: function () { setSite({ textMode: true }); }, toUrl: function () { setSite({ textMode: false }); },
+      text: SI.text || '', onText: function (e) { setSite({ text: e.target.value }); },
+      textDis: !!SI.busy || (SI.text || '').trim().length < 80,
+      readText: function () { readSite({ text: ((self.state || {}).site || {}).text || '' }); } };
     v.thesisSecs = T.sec || [];
 
     // meetings: a strip of seven days from today, India time

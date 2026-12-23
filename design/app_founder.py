@@ -91,6 +91,17 @@ F_RAISE = fld('How much you are raising',
               '<span style="font-size: 15px; font-weight: 700; color: var(--sub)">lakh</span></div>' + chiprow('ed.raiseChips'),
               '{{ed.raiseHint}}')
 
+# matching detail, all taps: focus, who pays, model, traction, help wanted
+F_FOCUS = ('<sc-if value="{{ed.hasMain}}" hint-placeholder-val="{{true}}">' +
+           fld('Your focus <span style="font-weight: 600; color: var(--sub)">· up to 3</span>', chiprow('ed.focusChips', ' disabled="{{o.dis}}"'), '{{ed.focusHint}}') + '</sc-if>')
+F_BIZ = (fld('Who pays you <span style="font-weight: 600; color: var(--sub)">· up to 2</span>', chiprow('ed.custChips', ' disabled="{{o.dis}}"')) +
+         fld('How you make money', chiprow('ed.modelChips'), 'Investors who back your kind of business rank higher.'))
+F_TRAC = fld('Traction today',
+             '<div role="group" aria-label="Traction" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px"><sc-for list="{{ed.tracCards}}" as="o" hint-placeholder-count="5">'
+             '<button type="button" class="vx-opt" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span style="font-size: 14.5px; font-weight: 700">{{o.k}}</span><span style="font-size: 12px; line-height: 1.4; color: var(--sub)">{{o.hint}}</span></button></sc-for></div>',
+             'Some investors only back startups past a certain point. Pick what is true today.')
+F_HELP = fld('Help you want besides money <span style="font-weight: 600; color: var(--sub)">· up to 3</span>', chiprow('ed.helpChips', ' disabled="{{o.dis}}"'), 'Investors who offer it rank higher for you.')
+
 # live preview: how investors see you
 PREVIEW = (f'<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; {PEARL}"></span>'
            f'<div style="min-width: 0"><p style="margin: 0; {SERIF}; font-size: 21px; overflow-wrap: anywhere">{{{{pv.name}}}}</p>'
@@ -229,6 +240,9 @@ matches = page('matches', f'''<sc-if value="{{{{needSetup}}}}" hint-placeholder-
 <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; color: var(--sub)">Matches come from your sector, stage, ask and city. Still missing: {{{{missingBasics}}}}.</p>
 <button type="button" class="vx-b vx-p" onClick="{{{{go.setup}}}}">Set up your startup {ARROW}</button></div>
 </section></sc-if>
+<sc-if value="{{{{sharpen.on}}}}" hint-placeholder-val="{{{{false}}}}"><section class="vx-card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<div style="flex: 1 1 320px; min-width: 0">{eyebrow('Sharpen your matches')}<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.55">{{{{sharpen.text}}}}</p></div>
+<button type="button" class="vx-b vx-p" onClick="{{{{sharpen.go}}}}">Add them, no typing {ARROW}</button></section></sc-if>
 <sc-if value="{{{{setupDone}}}}" hint-placeholder-val="{{{{true}}}}">{tabs}
 <sc-if value="{{{{tabIs.all}}}}" hint-placeholder-val="{{{{true}}}}"><div style="{grid}"><sc-for list="{{{{matchList}}}}" as="m" hint-placeholder-count="6">{match_card}</sc-for></div>
 <sc-if value="{{{{noMatches}}}}" hint-placeholder-val="{{{{false}}}}">{EMPTY('{{noMatchText}}')}</sc-if></sc-if>
@@ -292,9 +306,9 @@ setup = page('setup', f'''
 </div>
 <div><h2 style="margin: 0; {SERIF}; font-size: 30px; letter-spacing: -0.02em">{{{{su5.title}}}}</h2><p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--sub)">{{{{su5.sub}}}}</p></div>
 <sc-if value="{{{{su5.is0}}}}" hint-placeholder-val="{{{{true}}}}"><div style="display: flex; flex-direction: column; gap: 18px">{F_NAME}{F_PITCH}{F_CITY}</div></sc-if>
-<sc-if value="{{{{su5.is1}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display: flex; flex-direction: column; gap: 22px">{F_SECTOR}{F_EXTRA}</div></sc-if>
-<sc-if value="{{{{su5.is2}}}}" hint-placeholder-val="{{{{false}}}}">{F_STAGE}</sc-if>
-<sc-if value="{{{{su5.is3}}}}" hint-placeholder-val="{{{{false}}}}">{F_RAISE}</sc-if>
+<sc-if value="{{{{su5.is1}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display: flex; flex-direction: column; gap: 22px">{F_SECTOR}{F_FOCUS}{F_EXTRA}{F_BIZ}</div></sc-if>
+<sc-if value="{{{{su5.is2}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display: flex; flex-direction: column; gap: 22px">{F_STAGE}{F_TRAC}</div></sc-if>
+<sc-if value="{{{{su5.is3}}}}" hint-placeholder-val="{{{{false}}}}"><div style="display: flex; flex-direction: column; gap: 22px">{F_RAISE}{F_HELP}</div></sc-if>
 <sc-if value="{{{{su5.is4}}}}" hint-placeholder-val="{{{{false}}}}"><div>
 <sc-if value="{{{{jn.inHub}}}}" hint-placeholder-val="{{{{false}}}}"><p style="margin: 0; padding: 16px 18px; border-radius: 16px; background: var(--soft); font-size: 14.5px; line-height: 1.55">{{{{jn.inHubText}}}}</p></sc-if>
 <sc-if value="{{{{jn.notInHub}}}}" hint-placeholder-val="{{{{true}}}}">{JOIN}</sc-if></div></sc-if>
@@ -401,7 +415,7 @@ basics_card = card(
     edit_head('Your startup', 'Sector, stage, city and your ask decide who you match.', 'pf.editBasics', 'pf.basicsView') +
     '<sc-if value="{{pf.basicsView}}" hint-placeholder-val="{{true}}"><div style="margin-top: 12px">' + dl_row + '</div>'
     '<div style="display: grid; grid-template-columns: minmax(110px, 160px) minmax(0, 1fr); gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line2)"><span style="font-size: 13px; font-weight: 700; color: var(--sub)">Sectors</span>' + sec_chips + '</div></sc-if>'
-    '<sc-if value="{{pf.basicsEdit}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 20px; margin-top: 18px">' + F_NAME + F_PITCH + F_SECTOR + F_EXTRA + F_STAGE + F_CITY + F_RAISE + save_row('pf.saveBasics', 'pf.cancel', 'pf.basicsDis') + '</div></sc-if>',
+    '<sc-if value="{{pf.basicsEdit}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-direction: column; gap: 20px; margin-top: 18px">' + F_NAME + F_PITCH + F_SECTOR + F_FOCUS + F_EXTRA + F_BIZ + F_STAGE + F_TRAC + F_CITY + F_RAISE + F_HELP + save_row('pf.saveBasics', 'pf.cancel', 'pf.basicsDis') + '</div></sc-if>',
     pad='22px 24px 12px')
 story_card = card(
     edit_head('Team and traction', 'The two things investors read first, after your one line.', 'pf.editStory', 'pf.storyView') +
@@ -494,12 +508,13 @@ SCRIPT = r'''class Component extends DCLogic {
       var tags = [];
       if (only) tags.push({ t: 'Intros only', bg: 'var(--btn)', fg: 'var(--btn-ink)' });
       if (m.inHub) tags.push({ t: 'In ' + hubShort + '’s network', bg: 'var(--chip)', fg: 'var(--chip-ink)' });
-      if (m.workDomain) tags.push({ t: '✓ @' + m.workDomain, bg: 'var(--soft)', fg: 'var(--ink)' });
+      if (m.fundVerified) tags.push({ t: '✓ Verified fund · ' + (m.fundName || m.workDomain), bg: 'var(--chip)', fg: 'var(--chip-ink)' });
+      else if (m.workDomain) tags.push({ t: '✓ @' + m.workDomain, bg: 'var(--soft)', fg: 'var(--ink)' });
       if (!only && !live && !m.invited && m.slotsLeft <= 3) tags.push({ t: m.slotsLeft ? m.slotsLeft + ' direct slots left this week' : 'Full this week', bg: 'var(--soft)', fg: 'var(--sub)' });
       var directLabel = live ? 'Requested · ' + WORD[req] : req === 'expired' ? 'Closed · no answer' : left <= 0 ? 'No requests left this week' : (!m.invited && m.slotsLeft <= 0) ? 'Full this week' : 'Send request';
       var introLabel = ask === 'waiting' ? 'Intro asked · waiting' : !canIntro ? (only ? 'Intros only · join an E-Cell' : 'Ask for an intro') : (only ? 'Ask ' + hubShort + ' for an intro' : 'Ask for an intro');
       return { id: m.id, name: m.name, line: m.line, score: m.score, why: m.why, fix: m.fix, invited: m.invited,
-        reasons: RL.map(function (x) { return { t: (m[x[0]] ? '✓ ' : '~ ') + x[1], bg: m[x[0]] ? 'var(--chip)' : 'var(--soft)' }; }),
+        reasons: (m.factors || []).map(function (f) { return { t: (f.ok ? '✓ ' : '~ ') + f.t, bg: f.ok ? 'var(--chip)' : 'var(--soft)' }; }),
         reply: m.reply, replyCol: m.replyKnown && m.replyRate < 60 ? 'var(--acc-ink)' : 'var(--sub)', tags: tags,
         hasAskReply: ask === 'declined' && !!m.askReply, askReply: m.askReply, hubShort: hubShort,
         askShow: !only || live || m.invited, askCls: 'vx-p', askLabel: directLabel,
@@ -690,7 +705,9 @@ SCRIPT = r'''class Component extends DCLogic {
     // ---------------------------------------------------------------- the startup editor (setup steps and profile)
     var SEC = (d.options && d.options.sectors) || [], STG = (d.options && d.options.stages) || [], CITIES = (d.options && d.options.cities) || [];
     var CHQ = (d.options && d.options.cheques) || [], MAXX = (d.options && d.options.maxExtra) || 2;
-    var fromS = function () { return { name: S.name || '', pitch: S.pitch || '', city: S.city || '', sector: S.sector || '', extra: (S.sectorsExtra || []).slice(), stage: S.stage || '', raise: S.raise == null ? '' : String(S.raise) }; };
+    var fromS = function () { return { name: S.name || '', pitch: S.pitch || '', city: S.city || '', sector: S.sector || '', extra: (S.sectorsExtra || []).slice(), stage: S.stage || '', raise: S.raise == null ? '' : String(S.raise),
+      focus: (S.focus || []).slice(), cust: (S.customers || []).slice(), model: S.model || '', trac: S.tractionStage || '', help: (S.help || []).slice() }; };
+    var OP = d.options || {}, FOC = OP.focus || {}, MAXF = OP.maxFocus || 3;
     var D = st.sd || fromS();
     var setD = function (patch) { self.setState({ sd: Object.assign({}, (self.state || {}).sd || fromS(), patch) }); };
     var raiseN = Number(D.raise) || 0;
@@ -713,13 +730,31 @@ SCRIPT = r'''class Component extends DCLogic {
           pick: function () { var cur = (self.state || {}).sd || fromS(); var ex = (cur.extra || []).slice(); var i = ex.indexOf(x.k); if (i >= 0) ex.splice(i, 1); else if (ex.length < MAXX) ex.push(x.k); setD({ extra: ex }); } };
       }),
       extraHint: (D.extra || []).length ? 'Investors who back ' + D.extra.join(' or ') + ' also see you, as a close fit.' : 'Add one or two if you really work across sectors, like a climate startup for farmers.',
+      focusChips: (function () {
+        var avail = [];
+        [D.sector].concat(D.extra || []).forEach(function (sec) { (FOC[sec] || []).forEach(function (t) { if (avail.indexOf(t) < 0) avail.push(t); }); });
+        var cur = (D.focus || []).filter(function (t) { return avail.indexOf(t) >= 0; });
+        return avail.map(function (t) { var on = cur.indexOf(t) >= 0;
+          return { t: t, pressed: on ? 'true' : 'false', dis: !on && cur.length >= MAXF,
+            pick: function () { var x = ((self.state || {}).sd || fromS()).focus || []; x = x.filter(function (y) { return avail.indexOf(y) >= 0; }); var i = x.indexOf(t); if (i >= 0) x.splice(i, 1); else if (x.length < MAXF) x.push(t); setD({ focus: x }); } }; });
+      })(),
+      focusHint: (D.focus || []).length ? 'Investors who name ' + D.focus.join(' or ') + ' see you as a sharper fit.' : 'The narrower areas you work in. Investors who focus on them rank you higher.',
+      custChips: (OP.customers || []).map(function (t) { var on = (D.cust || []).indexOf(t) >= 0;
+        return { t: t, pressed: on ? 'true' : 'false', dis: !on && (D.cust || []).length >= 2,
+          pick: function () { var x = (((self.state || {}).sd || fromS()).cust || []).slice(); var i = x.indexOf(t); if (i >= 0) x.splice(i, 1); else if (x.length < 2) x.push(t); setD({ cust: x }); } }; }),
+      modelChips: (OP.models || []).map(function (t) { return { t: t, pressed: D.model === t ? 'true' : 'false', pick: function () { setD({ model: (((self.state || {}).sd || fromS()).model === t) ? '' : t }); } }; }),
+      tracCards: (OP.traction || []).map(function (x) { return { k: x.k, hint: x.hint, pressed: D.trac === x.k ? 'true' : 'false', pick: function () { setD({ trac: x.k }); } }; }),
+      helpChips: (OP.help || []).map(function (t) { var on = (D.help || []).indexOf(t) >= 0;
+        return { t: t, pressed: on ? 'true' : 'false', dis: !on && (D.help || []).length >= 3,
+          pick: function () { var x = (((self.state || {}).sd || fromS()).help || []).slice(); var i = x.indexOf(t); if (i >= 0) x.splice(i, 1); else if (x.length < 3) x.push(t); setD({ help: x }); } }; }),
       stageCards: STG.map(function (x) { return { k: x.k, hint: x.hint, pressed: D.stage === x.k ? 'true' : 'false', pick: function () { setD({ stage: x.k }); } }; }),
       raise: D.raise, onRaise: function (e) { setD({ raise: e.target.value.replace(/[^\d]/g, '').slice(0, 6) }); },
       raiseChips: [10, 25, 50, 75, 100, 200].map(function (n) { return { t: lakh(n), pressed: raiseN === n ? 'true' : 'false', pick: function () { setD({ raise: String(n) }); } }; }),
       raiseHint: raiseN > 0 ? (bands.length ? 'Investors who write ' + bands.map(function (b) { return b.label; }).join(' or ') + ' cheques will see you.' : 'That is outside the usual cheque ranges on Venova.') + ' ₹1 crore is 100 lakh.' : 'In lakh. ₹1 crore is 100 lakh. Leave it empty if you are not sure yet.'
     };
     var basicsOf = function (x) { return !!(x.pitch && x.pitch.trim() && x.sector && x.stage && x.city && x.city.trim()); };
-    var allVals = function (x) { return { name: x.name, pitch: x.pitch, city: x.city, sector: x.sector || undefined, sectors_extra: x.extra || [], stage: x.stage || undefined, raise_lakh: x.raise }; };
+    var allVals = function (x) { return { name: x.name, pitch: x.pitch, city: x.city, sector: x.sector || undefined, sectors_extra: x.extra || [], stage: x.stage || undefined, raise_lakh: x.raise,
+      focus: x.focus || [], customers: x.cust || [], model: x.model || '', traction_stage: x.trac || '', help: x.help || [] }; };
     var clean = function (o) { var r = {}; Object.keys(o).forEach(function (k) { if (o[k] !== undefined) r[k] = o[k]; }); return r; };
 
     // live preview
@@ -742,7 +777,9 @@ SCRIPT = r'''class Component extends DCLogic {
     var step = st.step == null ? firstOpen : st.step;
     var saveStep = function (i, then) {
       var x = (self.state || {}).sd || fromS();
-      var vals = i === 0 ? { name: x.name, pitch: x.pitch, city: x.city } : i === 1 ? { sector: x.sector, sectors_extra: x.extra || [] } : i === 2 ? { stage: x.stage } : i === 3 ? { raise_lakh: x.raise } : null;
+      var vals = i === 0 ? { name: x.name, pitch: x.pitch, city: x.city }
+        : i === 1 ? { sector: x.sector, sectors_extra: x.extra || [], focus: x.focus || [], customers: x.cust || [], model: x.model || '' }
+        : i === 2 ? { stage: x.stage, traction_stage: x.trac || '' } : i === 3 ? { raise_lakh: x.raise, help: x.help || [] } : null;
       if (!vals) { then(); return; }
       self.setState({ saving: true });
       self.run('saveStartup', { values: vals }, '').then(function (r) { self.setState({ saving: false }); if (r.ok) then(); });
@@ -765,6 +802,10 @@ SCRIPT = r'''class Component extends DCLogic {
     };
     if (step === 4 && !inHub) { v.su5.canSkip = false; v.su5.nextLabel = 'Finish without joining'; }
     v.go.setup = function () { self.setState({ page: 'setup', step: firstOpen, sd: null, menu: false }); try { window.scrollTo(0, 0); } catch (e) {} };
+    var missD = [!(S.focus || []).length && 'your focus', !S.model && 'how you make money', !S.tractionStage && 'your traction', !(S.help || []).length && 'the help you want'].filter(Boolean);
+    v.sharpen = { on: !!(S.sector && S.stage) && missD.length >= 2,
+      text: 'Add ' + missD.join(', ').replace(/, ([^,]*)$/, ' and $1') + '. It takes a few taps, and investors who fit you closely move to the top.',
+      go: function () { self.setState({ page: 'setup', step: 1, sd: null, menu: false }); try { window.scrollTo(0, 0); } catch (e) {} } };
 
     // ---------------------------------------------------------------- profile
     var up = function (field) { return function (val) { self.run('updateStartup', { field: field, value: val }); }; };
@@ -804,7 +845,8 @@ SCRIPT = r'''class Component extends DCLogic {
     };
     v.su = { dpiitOk: !!S.dpiitOk, dpiitOn: S.dpiitOn || '', name: S.name || '', role: S.founderRole || 'Founder', hubName: S.hubName || '', hubSub: S.hubSub || '', hubEmail: S.hubEmail || '', joinNote: S.joinNote || '', verifyNote: S.verifyNote || '' };
     var shown = function (x, empty) { return { v: x || empty || 'Not added yet', col: x ? 'var(--ink)' : 'var(--sub)' }; };
-    v.basicsView = [['Name', S.name], ['One line', S.pitch], ['Stage', S.stage], ['City', S.city], ['Raising', S.raise ? lakh(Number(S.raise)) + (band && Number(S.raise) === raiseN ? '' : '') : '']]
+    v.basicsView = [['Name', S.name], ['One line', S.pitch], ['Focus', (S.focus || []).join(', ')], ['Who pays', (S.customers || []).join(', ')], ['Model', S.model],
+      ['Stage', S.stage], ['Traction', S.tractionStage], ['City', S.city], ['Help wanted', (S.help || []).join(', ')], ['Raising', S.raise ? lakh(Number(S.raise)) + (band && Number(S.raise) === raiseN ? '' : '') : '']]
       .map(function (r) { return Object.assign({ k: r[0] }, shown(r[1])); });
     v.storyView = [['Team', S.team, '+15'], ['Traction', S.traction, '+20']].map(function (r) { return Object.assign({ k: r[0], pts: r[1] ? '' : r[2] }, shown(r[1], 'Not added yet.')); });
     v.meRows = this.rows([
