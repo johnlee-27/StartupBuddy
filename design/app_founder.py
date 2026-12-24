@@ -27,9 +27,9 @@ def shell_svg():
     return ''.join(out)
 
 
-MINI = ('<svg aria-hidden="true" viewBox="0 0 460 380" style="position: absolute; right: -26px; bottom: -30px; width: 132px; opacity: 0.15; pointer-events: none">'
+MINI = ('<svg aria-hidden="true" viewBox="0 0 460 380" style="position: absolute; right: -26px; bottom: -30px; width: 132px; opacity: 0.22; pointer-events: none">'
         + ''.join(f'<path d="{d}" fill="none" stroke="#B58A55" stroke-width="9"></path>' for d in G['rooms']) + '</svg>')
-BIG_MINI = MINI.replace('right: -26px; bottom: -30px; width: 132px; opacity: 0.15', 'right: -40px; bottom: -70px; width: 330px; opacity: 0.12')
+BIG_MINI = MINI.replace('right: -26px; bottom: -30px; width: 132px; opacity: 0.22', 'right: -40px; bottom: -70px; width: 330px; opacity: 0.2')
 
 NAV = '\n'.join([
     nav_button('home', SHELL, 'Your shell'),
@@ -47,8 +47,8 @@ AVATAR = lambda size, fs: (f'<span aria-hidden="true" style="width: {size}px; he
 IDCARD = ('<button type="button" class="vx-id" onClick="{{go.profile}}" aria-current="{{cur.profile}}" aria-label="Your profile: {{me.name}}, founder of {{su.name}}" style="background: var(--sigF)">'
           '<span style="display: flex; align-items: center; gap: 12px">' + AVATAR(44, 15) +
           '<span style="min-width: 0"><span style="display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere">{{me.name}}</span>'
-          '<span style="display: block; margin-top: 1px; font-size: 12.5px; color: var(--sub); overflow-wrap: anywhere">Founder of {{su.name}}</span></span></span>'
-          + ledger([('Readiness', '{{score}} of 100'), ('Chamber', '{{nowN}} of 06')]) +
+          '<span style="display: block; margin-top: 1px; font-size: 12.5px; color: var(--sub); overflow-wrap: anywhere">Founder · {{su.name}}</span></span></span>'
+          '<span style="display: flex; gap: 8px">' + stat('Readiness', '{{score}} / 100') + stat('Chamber', '{{nowN}} of 6') + '</span>'
           '<span style="display: flex; align-items: flex-start; gap: 6px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--sub)">' + SHIELD.replace('width="18" height="18"', 'width="15" height="15"') +
           '<span>{{verifyLine}}</span></span>' + MINI + '</button>')
 
@@ -93,14 +93,14 @@ F_RAISE = fld('How much you are raising',
 
 # matching detail, all taps: focus, who pays, model, traction, help wanted
 F_FOCUS = ('<sc-if value="{{ed.hasMain}}" hint-placeholder-val="{{true}}">' +
-           fld('Your focus <span style="font-weight: 500; color: var(--sub)">(up to 3)</span>', chiprow('ed.focusChips', ' disabled="{{o.dis}}"'), '{{ed.focusHint}}') + '</sc-if>')
-F_BIZ = (fld('Who pays you <span style="font-weight: 500; color: var(--sub)">(up to 2)</span>', chiprow('ed.custChips', ' disabled="{{o.dis}}"')) +
+           fld('Your focus <span style="font-weight: 600; color: var(--sub)">· up to 3</span>', chiprow('ed.focusChips', ' disabled="{{o.dis}}"'), '{{ed.focusHint}}') + '</sc-if>')
+F_BIZ = (fld('Who pays you <span style="font-weight: 600; color: var(--sub)">· up to 2</span>', chiprow('ed.custChips', ' disabled="{{o.dis}}"')) +
          fld('How you make money', chiprow('ed.modelChips'), 'Investors who back your kind of business rank higher.'))
 F_TRAC = fld('Traction today',
              '<div role="group" aria-label="Traction" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px"><sc-for list="{{ed.tracCards}}" as="o" hint-placeholder-count="5">'
              '<button type="button" class="vx-opt" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}"><span style="font-size: 14.5px; font-weight: 700">{{o.k}}</span><span style="font-size: 12px; line-height: 1.4; color: var(--sub)">{{o.hint}}</span></button></sc-for></div>',
              'Some investors only back startups past a certain point. Pick what is true today.')
-F_HELP = fld('Help you want besides money <span style="font-weight: 500; color: var(--sub)">(up to 3)</span>', chiprow('ed.helpChips', ' disabled="{{o.dis}}"'), 'Investors who offer it rank higher for you.')
+F_HELP = fld('Help you want besides money <span style="font-weight: 600; color: var(--sub)">· up to 3</span>', chiprow('ed.helpChips', ' disabled="{{o.dis}}"'), 'Investors who offer it rank higher for you.')
 
 # live preview: how investors see you
 PREVIEW = (f'<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; {PEARL}"></span>'
@@ -110,7 +110,7 @@ PREVIEW = (f'<div style="display: flex; align-items: center; gap: 12px"><span ar
            '<span style="padding: 4px 11px; border-radius: 999px; background: {{c.bg}}; border: 1px solid {{c.bd}}; color: var(--ink); font-size: 12px; font-weight: 700">{{c.t}}</span></sc-for></div>'
            '<p style="margin: 12px 0 0; font-size: 13.5px; line-height: 1.5">{{pv.meta}}</p>'
            f'<p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700">{SHIELD} {{{{verifyLine}}}}</p>'
-           '<div style="margin-top: 12px"><div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px"><span>Readiness</span><span>{{score}}, {{wordShort}}</span></div>' + bar('{{score}}', 'var(--acc)', 7) + '</div>')
+           '<div style="margin-top: 12px"><div style="display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; margin-bottom: 6px"><span>Readiness</span><span>{{score}} · {{wordShort}}</span></div>' + bar('{{score}}', 'var(--acc)', 7) + '</div>')
 
 # joining an E-Cell or incubator with its code
 JOIN = ('<sc-if value="{{jn.noFound}}" hint-placeholder-val="{{true}}">'
@@ -122,9 +122,9 @@ JOIN = ('<sc-if value="{{jn.noFound}}" hint-placeholder-val="{{true}}">'
         '<div style="display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: var(--soft); border: 1.5px solid var(--acc)">'
         f'<span aria-hidden="true" style="width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--panel); color: var(--acc-ink)">{EGG_BIG}</span>'
         f'<div style="flex: 1; min-width: 0"><p style="margin: 0; {SERIF}; font-size: 19px">{{{{jn.found.name}}}}</p><p style="margin: 2px 0 0; font-size: 13px; color: var(--sub)">{{{{jn.found.sub}}}}</p>'
-        '<p style="margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--acc-ink)">Their code is {{jn.found.code}}</p></div>'
+        '<p style="margin: 4px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--acc-ink)">CODE {{jn.found.code}}</p></div>'
         '<button type="button" class="vx-b vx-g vx-s" onClick="{{jn.reset}}">Change</button></div>'
-        '<div style="margin-top: 14px">' + fld('A note for them <span style="font-weight: 500; color: var(--sub)">(optional)</span>',
+        '<div style="margin-top: 14px">' + fld('A note for them <span style="font-weight: 600; color: var(--sub)">· optional</span>',
             '<textarea class="vx-in" aria-label="Note for the E-Cell" value="{{jn.note}}" onChange="{{jn.onNote}}" maxlength="300" style="min-height: 84px" placeholder="Your course and year, roll number, or how they know you. It helps them say yes."></textarea>') + '</div>'
         f'<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px"><button type="button" class="vx-b vx-p" onClick="{{{{jn.send}}}}" disabled="{{{{jn.sendDis}}}}">Send join request {ARROW}</button></div>'
         '</sc-if>')
@@ -138,9 +138,12 @@ yolk_small = ('<div aria-hidden="true" style="position: relative; width: 64px; h
 home = page('home', f'''
 <section class="vx-hero" aria-label="Your shell" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 48px; min-height: 560px; margin: -10px -12px 0; padding: 10px 12px 18px; border-radius: 32px; background: var(--hero)">
 <div style="flex: 1 1 340px; min-width: 0; max-width: 520px">
-{say('{{greeting}}, {{me.first}}.', '{{today}} {{heroLine}}')}
+{eyebrow('{{today}}')}
+<h1 style="margin: 10px 0 12px; {SERIF}; font-size: 48px; line-height: 1.04; letter-spacing: -0.03em">{{{{greeting}}}}, {{{{me.first}}}}.</h1>
+<p style="margin: 0 0 24px; font-size: 16.5px; line-height: 1.6; color: var(--sub)">{{{{heroLine}}}}</p>
 <div style="padding: 20px 22px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 8px"><h2 style="margin: 0; {SERIF}; font-size: 25px; letter-spacing: -0.01em">{{{{chd.n}}}}. {{{{chd.t}}}}</h2><span style="padding: 4px 11px; border-radius: 999px; background: {{{{chd.pillBg}}}}; color: {{{{chd.pillFg}}}}; font-size: 12px; font-weight: 700">{{{{chd.status}}}}</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="padding: 4px 11px; border-radius: 999px; background: {{{{chd.pillBg}}}}; color: {{{{chd.pillFg}}}}; font-size: 12px; font-weight: 700">{{{{chd.status}}}}</span><span style="font-size: 12.5px; font-weight: 600; color: var(--sub)">Chamber {{{{chd.n}}}} of 06</span></div>
+<h2 style="margin: 10px 0 6px; {SERIF}; font-size: 25px; letter-spacing: -0.01em">{{{{chd.t}}}}</h2>
 <p style="margin: 0 0 8px; font-size: 14.5px; line-height: 1.55; color: var(--sub)">{{{{chd.d}}}}</p>
 <ul style="margin: 0 0 14px; padding: 0; list-style: none"><sc-for list="{{{{chd.tasks}}}}" as="t" hint-placeholder-count="3">{task_li}</sc-for></ul>
 <div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" class="vx-b vx-p vx-s" onClick="{{{{chd.go}}}}">{{{{chd.cta}}}} {ARROW}</button>
@@ -149,13 +152,14 @@ home = page('home', f'''
 </div>
 <div style="flex: 1 1 340px; min-width: 0">
 {shell_svg()}
-<p style="margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; font-size: 13px; color: var(--sub)"><span style="flex: 1 1 100%; text-align: center">Tap any chamber to see what it holds.</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: var(--pearl2); border: 1px solid #B58A55"></span>Done</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #F6C453"></span>You are here</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed var(--sub)"></span>Ahead</span></p>
+<p style="margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; font-size: 12.5px; color: var(--sub)"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: var(--pearl2); border: 1px solid #B58A55"></span>Done</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; border-radius: 50%; background: #F6C453"></span>You are here</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 11px; height: 11px; box-sizing: border-box; border-radius: 50%; border: 1.5px dashed var(--sub)"></span>Ahead</span></p>
 </div>
 </section>
-{opener('This week,', 'your matches, requests and messages')}
+<button type="button" onClick="{{{{toWork}}}}" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer">
+{eyebrow('This week')}<span aria-hidden="true" style="flex: 1; height: 1px; background: var(--line)"></span><span class="vx-hide-sm" style="font-size: 13px; color: var(--sub)">Your requests, matches and messages ↓</span></button>
 <div id="vx-work" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; scroll-margin-top: 20px">
-{card(f"""{head('Readiness')}<div style="display: flex; align-items: center; gap: 20px; padding: 14px 7px 4px; border-top: 1px solid var(--line2)">{yolk_small}<p style="margin: 0; font-size: 15px; line-height: 1.5"><strong>{{{{score}}}} out of 100.</strong> {{{{word}}}}.</p></div>
-<p style="margin: 12px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--sub)">{{{{nextTip}}}}</p>
+{card(f"""<div style="display: flex; align-items: center; gap: 16px">{yolk_small}<div>{label('Readiness')}<p style="margin: 2px 0 0; {SERIF}; font-size: 32px; line-height: 1">{{{{score}}}}<span style="{SANS}; font-weight: 500; font-size: 14px; color: var(--sub)"> / 100</span></p><p style="margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--acc-ink)">{{{{word}}}}</p></div></div>
+<p style="margin: 14px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--sub)">{{{{nextTip}}}}</p>
 <button type="button" class="vx-b vx-g vx-s" onClick="{{{{go.ready}}}}">Open the checklist</button>""")}
 {card(head('Top matches', 'All', 'go.matches') + """<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{top3}}" as="m" hint-placeholder-count="3"><li style="display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2)">""" + ring('{{m.score}}', size=42) + """<div style="min-width: 0"><p style="margin: 0; font-size: 14px; font-weight: 700">{{m.name}}</p><p style="margin: 2px 0 0; font-size: 12.5px; color: var(--sub)">{{m.line}}</p></div></li></sc-for></ul>
 <sc-if value="{{noTop}}" hint-placeholder-val="{{false}}">""" + EMPTY('{{noTopText}}') + """</sc-if>""")}
@@ -232,12 +236,12 @@ shell_mini = MINI.replace('position: absolute; right: -26px; bottom: -30px; widt
 matches = page('matches', f'''<sc-if value="{{{{needSetup}}}}" hint-placeholder-val="{{{{false}}}}">
 <section class="vx-card" style="padding: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 36px">
 <div style="flex: 0 0 auto; width: 150px">{shell_mini}</div>
-<div style="flex: 1 1 320px; min-width: 0"><h2 style="margin: 0 0 8px; {SERIF}; font-size: 28px; letter-spacing: -0.02em">First, tell Venova what you build</h2>
+<div style="flex: 1 1 320px; min-width: 0">{eyebrow('Before your matches')}<h2 style="margin: 8px 0 8px; {SERIF}; font-size: 28px; letter-spacing: -0.02em">Tell Venova what you build</h2>
 <p style="margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; color: var(--sub)">Matches come from your sector, stage, ask and city. Still missing: {{{{missingBasics}}}}.</p>
 <button type="button" class="vx-b vx-p" onClick="{{{{go.setup}}}}">Set up your startup {ARROW}</button></div>
 </section></sc-if>
 <sc-if value="{{{{sharpen.on}}}}" hint-placeholder-val="{{{{false}}}}"><section class="vx-card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
-<div style="flex: 1 1 320px; min-width: 0">{h2('Sharpen your matches', 19)}<p style="margin: 6px 0 0; font-size: 14.5px; line-height: 1.55">{{{{sharpen.text}}}}</p></div>
+<div style="flex: 1 1 320px; min-width: 0">{eyebrow('Sharpen your matches')}<p style="margin: 8px 0 0; font-size: 14.5px; line-height: 1.55">{{{{sharpen.text}}}}</p></div>
 <button type="button" class="vx-b vx-p" onClick="{{{{sharpen.go}}}}">Add them, no typing {ARROW}</button></section></sc-if>
 <sc-if value="{{{{setupDone}}}}" hint-placeholder-val="{{{{true}}}}">{tabs}
 <sc-if value="{{{{tabIs.all}}}}" hint-placeholder-val="{{{{true}}}}"><div style="{grid}"><sc-for list="{{{{matchList}}}}" as="m" hint-placeholder-count="6">{match_card}</sc-for></div>
@@ -252,8 +256,9 @@ matches = page('matches', f'''<sc-if value="{{{{needSetup}}}}" hint-placeholder-
 pearls = ('<span aria-hidden="true" style="display: flex; gap: 6px"><sc-for list="{{pearls}}" as="p" hint-placeholder-count="3"><span style="width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: {{p.bg}}; border: {{p.bd}}"></span></sc-for></span>')
 composer = f'''<sc-if value="{{{{composeOn}}}}" hint-placeholder-val="{{{{false}}}}">
 <section class="vx-card" aria-label="New request" style="padding: 22px 26px; border-color: var(--acc)">
-<h2 style="margin: 0 0 4px; {SERIF}; font-size: 22px">{{{{comp.title}}}}</h2>
-<p style="margin: 0 0 14px; font-size: 13.5px; color: var(--sub)">You match at {{{{comp.score}}}}. {{{{comp.why}}}}</p>
+{eyebrow('{{comp.eyebrow}}')}
+<h2 style="margin: 6px 0 4px; {SERIF}; font-size: 22px">{{{{comp.title}}}}</h2>
+<p style="margin: 0 0 14px; font-size: 13.5px; color: var(--sub)">Match {{{{comp.score}}}} · {{{{comp.why}}}}</p>
 <sc-if value="{{{{comp.isIntro}}}}" hint-placeholder-val="{{{{false}}}}"><p class="vx-safe" style="margin: 0 0 14px">{SHIELD_SM}<span>{{{{comp.introText}}}}</span></p></sc-if>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">{{{{comp.noteLabel}}}}
 <textarea class="vx-in" value="{{{{note}}}}" onChange="{{{{onNote}}}}" maxlength="600" placeholder="{{{{comp.ph}}}}"></textarea></label>
@@ -264,7 +269,7 @@ composer = f'''<sc-if value="{{{{composeOn}}}}" hint-placeholder-val="{{{{false}
 </section>
 </sc-if>'''
 req_row = ('<li class="vx-row vx-rq" style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr) auto; align-items: center; gap: 10px 16px; padding: 16px 12px; border-top: 1px solid var(--line2); border-radius: 12px">'
-           '<div style="min-width: 0"><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; font-weight: 700">{{r.name}}<sc-if value="{{r.isIntro}}" hint-placeholder-val="{{false}}"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">Intro by {{r.via}}</span></sc-if></p><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{r.when}}</p>'
+           '<div style="min-width: 0"><p style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 15px; font-weight: 700">{{r.name}}<sc-if value="{{r.isIntro}}" hint-placeholder-val="{{false}}"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">Intro · {{r.via}}</span></sc-if></p><p style="margin: 3px 0 0; font-size: 12.5px; color: var(--sub)">{{r.when}}</p>'
            '<sc-if value="{{r.hasReason}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px">Their reason: {{r.reason}}</p></sc-if>'
            '<sc-if value="{{r.hasNote}}" hint-placeholder-val="{{false}}"><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--sub)">{{r.extra}}</p></sc-if></div>'
            '<ol aria-label="Progress" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-for list="{{r.steps}}" as="s" hint-placeholder-count="3">'
@@ -295,7 +300,7 @@ setup = page('setup', f'''
 <section class="vx-card" aria-label="Set up your startup" style="flex: 3 1 460px; min-width: 0; padding: 26px 28px 24px; display: flex; flex-direction: column; gap: 20px">
 <sc-if value="{{{{su5.notDone}}}}" hint-placeholder-val="{{{{true}}}}">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 14px; color: var(--sub)"><strong style="color: var(--ink)">Step {{{{su5.n}}}} of 5.</strong> It takes about two minutes in all.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px">{eyebrow('Step {{su5.n}} of 5')}<span style="font-size: 12.5px; font-weight: 600; color: var(--sub)">About two minutes in all</span></div>
 {bar('{{su5.pct}}', 'var(--acc)', 6)}
 {step_nav}
 </div>
@@ -318,14 +323,15 @@ setup = page('setup', f'''
 <sc-if value="{{{{su5.done}}}}" hint-placeholder-val="{{{{false}}}}">
 <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 10px 0">
 <span aria-hidden="true" style="width: 74px; height: 74px; border-radius: 50%; {PEARL}; box-shadow: 0 0 0 10px rgba(246,196,83,0.2), 0 0 40px rgba(242,163,58,0.35)"></span>
-<h2 style="margin: 0; {SERIF}; font-size: 32px; letter-spacing: -0.02em">All set. {{{{su.name}}}} is out of its shell.</h2>
+{eyebrow('All set')}
+<h2 style="margin: 0; {SERIF}; font-size: 32px; letter-spacing: -0.02em">{{{{su.name}}}} is out of its shell.</h2>
 <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--sub)">{{{{su5.doneLine}}}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px"><button type="button" class="vx-b vx-p" onClick="{{{{go.matches}}}}">See your matches {ARROW}</button><button type="button" class="vx-b vx-g" onClick="{{{{go.ready}}}}">Raise your readiness</button></div>
 </div>
 </sc-if>
 </section>
 <aside style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 20px">
-{card(h2('What investors will see', 19) + '<div style="margin-top: 14px">' + PREVIEW + '</div>')}
+{card(label('Investors will see') + '<div style="margin-top: 14px">' + PREVIEW + '</div>')}
 <p class="vx-hint" style="padding: 0 6px">Everything here can be changed later on your profile.</p>
 </aside>
 </div>''')
@@ -346,16 +352,16 @@ ecell = page('ecell', f'''
 <div style="flex: 3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
 <sc-if value="{{{{hb.declined}}}}" hint-placeholder-val="{{{{false}}}}"><p role="status" style="margin: 0; padding: 14px 18px; border-radius: 16px; background: var(--soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.55">{{{{hb.declinedText}}}}</p></sc-if>
 <sc-if value="{{{{hb.none}}}}" hint-placeholder-val="{{{{true}}}}">
-{card(f'<h2 style="margin: 0 0 6px; {SERIF}; font-size: 28px; letter-spacing: -0.02em">Join your E-Cell or incubator with a code</h2><p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: var(--sub)">Every E-Cell and incubator on Venova has its own code. Enter yours, and they decide whether to accept you.</p>' + JOIN, pad='26px 28px')}
+{card(eyebrow('Join with a code') + f'<h2 style="margin: 8px 0 6px; {SERIF}; font-size: 28px; letter-spacing: -0.02em">Join your E-Cell or incubator</h2><p style="margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: var(--sub)">Every E-Cell and incubator on Venova has its own code. Enter yours, and they decide whether to accept you.</p>' + JOIN, pad='26px 28px')}
 </sc-if>
 <sc-if value="{{{{hb.has}}}}" hint-placeholder-val="{{{{false}}}}">
 <section class="vx-card" aria-label="Your E-Cell or incubator" style="padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
 {hub_ident}
 {hub_steps}
 <sc-if value="{{{{hb.waiting}}}}" hint-placeholder-val="{{{{true}}}}"><p style="margin: 0; font-size: 14.5px; line-height: 1.6">{{{{hb.waitText}}}}</p></sc-if>
-<sc-if value="{{{{hb.hasNote}}}}" hint-placeholder-val="{{{{true}}}}"><div style="padding: 14px 16px; border-radius: 16px; background: var(--soft)">{runin('You wrote:', '{{su.joinNote}}')}</div></sc-if>
+<sc-if value="{{{{hb.hasNote}}}}" hint-placeholder-val="{{{{true}}}}"><div style="padding: 14px 16px; border-radius: 16px; background: var(--soft)"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub)">Your note</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.55; white-space: pre-wrap">{{{{su.joinNote}}}}</p></div></sc-if>
 <sc-if value="{{{{hb.asked}}}}" hint-placeholder-val="{{{{false}}}}">
-<div style="padding: 16px 18px; border-radius: 16px; background: var(--chip); color: var(--chip-ink)">{runin('They asked:', '{{su.verifyNote}}', '; font-size: 15px')}</div>
+<div style="padding: 16px 18px; border-radius: 16px; background: var(--chip); color: var(--chip-ink)"><p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">They asked</p><p style="margin: 6px 0 0; font-size: 15px; line-height: 1.55; font-weight: 600">{{{{su.verifyNote}}}}</p></div>
 {fld('Your reply', '<textarea class="vx-in" aria-label="Your reply" value="{{hb.reply}}" onChange="{{hb.onReply}}" maxlength="300" placeholder="Answer their question. You can also email them at {{su.hubEmail}}."></textarea>')}
 <div><button type="button" class="vx-b vx-p" onClick="{{{{hb.sendReply}}}}" disabled="{{{{hb.replyDis}}}}">Send reply {ARROW}</button></div>
 </sc-if>
@@ -377,15 +383,20 @@ ecell = page('ecell', f'''
 </div>''')
 
 # ------------------------------------------------------------------ profile
+def bstat(lab, val):
+    return (f'<div style="min-width: 0; padding: 12px 14px; border-radius: 16px; background: var(--tile)"><p style="margin: 0; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">{lab}</p>'
+            f'<p style="margin: 4px 0 0; {SERIF}; font-size: 20px">{val}</p></div>')
+
 
 banner = f'''<section aria-label="Your profile" style="position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; gap: 22px 30px; padding: 28px 30px; border-radius: 28px; border: 1px solid var(--line); background: var(--sigF)">
 {AVATAR(88, 30)}
 <div style="flex: 1 1 240px; min-width: 0; position: relative">
-<h2 style="margin: 0 0 4px; {SERIF}; font-size: 32px; letter-spacing: -0.02em; overflow-wrap: anywhere">{{{{me.name}}}}</h2>
+{eyebrow('Founder')}
+<h2 style="margin: 6px 0 4px; {SERIF}; font-size: 32px; letter-spacing: -0.02em; overflow-wrap: anywhere">{{{{me.name}}}}</h2>
 <p style="margin: 0; font-size: 15px; color: var(--sub)">{{{{su.role}}}}, {{{{su.name}}}}</p>
 <p style="margin: 10px 0 0; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700">{SHIELD} {{{{verifyLine}}}}</p>
 </div>
-<div style="flex: 0 1 300px; position: relative">{ledger([('Readiness', '{{score}}, {{wordShortLc}}'), ('Matches', '{{matchCount}}'), ('Requests sent', '{{sentCount}}'), ('Investors talking to you', '{{talking}}')], 'font-size: 15px; gap: 10px')}</div>
+<div style="flex: 1 1 320px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; position: relative">{bstat('Readiness', '{{score}} · {{wordShort}}')}{bstat('Matches', '{{matchCount}}')}{bstat('Requests sent', '{{sentCount}}')}{bstat('Talking to', '{{talking}}')}</div>
 {BIG_MINI}
 </section>'''
 sw = lambda hole, lab, onclick: f'<button type="button" class="vx-sw" role="switch" aria-checked="{{{{{hole}}}}}" aria-label="{lab}" onClick="{{{{{onclick}}}}}"></button>'
@@ -423,7 +434,7 @@ deck_card = card(h2('Pitch deck and company', 20) + '<p style="margin: 5px 0 14p
     '<div style="padding: 16px 0 14px; border-top: 1px solid var(--line2)">' +
     fld('DPIIT recognition number', '<div style="display: flex; flex-wrap: wrap; gap: 8px"><input class="vx-in" aria-label="DPIIT recognition number" value="{{pf.dpiit}}" onChange="{{pf.onDpiit}}" onKeyDown="{{pf.dpiitKey}}" maxlength="14" placeholder="DIPP123456" style="flex: 1 1 200px">'
         '<button type="button" class="vx-b vx-p vx-s" onClick="{{pf.saveDpiit}}" disabled="{{pf.dpiitDis}}" style="min-height: 44px">{{pf.dpiitBtn}}</button></div>', '{{pf.dpiitHint}}') +
-    '<sc-if value="{{su.dpiitOk}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">' + SHIELD_SM + ' DPIIT recognised, checked by {{su.hubName}} on {{su.dpiitOn}}</span></p></sc-if></div>',
+    '<sc-if value="{{su.dpiitOk}}" hint-placeholder-val="{{false}}"><p style="margin: 10px 0 0"><span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">' + SHIELD_SM + ' DPIIT recognised · checked by {{su.hubName}} on {{su.dpiitOn}}</span></p></sc-if></div>',
     pad='22px 24px 8px')
 hub_mini = card(f'<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">{h2("Your E-Cell", 19)}<button type="button" onClick="{{{{go.ecell}}}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">Open</button></div>'
                 '<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.55">{{hb.short}}</p>'
@@ -437,7 +448,7 @@ profile = page('profile', banner + f'''
 {card(h2('About you', 20) + '<p style="margin: 5px 0 8px; font-size: 13.5px; color: var(--sub)">Investors see this next to your startup.</p>' + prof_rows('meRows'), pad='22px 18px 10px')}
 </div>
 <div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-{card(h2('How investors see you', 19) + '<div style="margin-top: 14px">' + PREVIEW + '</div>')}
+{card(label('How investors see you') + '<div style="margin-top: 14px">' + PREVIEW + '</div>')}
 {hub_mini}
 </div>
 </div>''')
@@ -462,12 +473,12 @@ SCRIPT = r'''class Component extends DCLogic {
     v.me = me;
     var hour = Number(new Intl.DateTimeFormat('en-IN', { hour: 'numeric', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()));
     v.greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-    v.today = (function () { var f = function (o) { o.timeZone = 'Asia/Kolkata'; return new Intl.DateTimeFormat('en-IN', o).format(new Date()); }, n = Number(f({ day: 'numeric' })); var th = n > 3 && n < 21 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return 'It’s\u00a0' + f({ weekday: 'long' }) + ' the\u00a0' + n + th + ' of ' + f({ month: 'long' }) + '.'; })();
+    v.today = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' }).format(new Date());
 
     // readiness
     var score = R.score || 0;
-    var stage = score >= 85 ? ['Set, investor-ready', '#E9800E', 'Set'] : score >= 65 ? ['Jammy, almost investor-ready', '#F2A33A', 'Jammy'] : score >= 40 ? ['Setting, a few gaps left', '#F6C453', 'Setting'] : ['Raw, just getting started', '#F8E7A8', 'Raw'];
-    v.score = score; v.word = stage[0]; v.wordShort = stage[2]; v.wordShortLc = stage[2].toLowerCase();
+    var stage = score >= 85 ? ['Set · investor-ready', '#E9800E', 'Set'] : score >= 65 ? ['Jammy · almost investor-ready', '#F2A33A', 'Jammy'] : score >= 40 ? ['Setting · a few gaps left', '#F6C453', 'Setting'] : ['Raw · just getting started', '#F8E7A8', 'Raw'];
+    v.score = score; v.word = stage[0]; v.wordShort = stage[2];
     v.yolkBg = 'radial-gradient(circle at 38% 34%, #FFF3C4 0%, ' + stage[1] + ' 62%, ' + stage[1] + ' 100%)';
     var items = R.items || [];
     var missing = items.filter(function (c) { return !c.on; });
@@ -497,11 +508,11 @@ SCRIPT = r'''class Component extends DCLogic {
       var tags = [];
       if (only) tags.push({ t: 'Intros only', bg: 'var(--btn)', fg: 'var(--btn-ink)' });
       if (m.inHub) tags.push({ t: 'In ' + hubShort + '’s network', bg: 'var(--chip)', fg: 'var(--chip-ink)' });
-      if (m.fundVerified) tags.push({ t: '✓ Verified fund, ' + (m.fundName || m.workDomain), bg: 'var(--chip)', fg: 'var(--chip-ink)' });
+      if (m.fundVerified) tags.push({ t: '✓ Verified fund · ' + (m.fundName || m.workDomain), bg: 'var(--chip)', fg: 'var(--chip-ink)' });
       else if (m.workDomain) tags.push({ t: '✓ @' + m.workDomain, bg: 'var(--soft)', fg: 'var(--ink)' });
       if (!only && !live && !m.invited && m.slotsLeft <= 3) tags.push({ t: m.slotsLeft ? m.slotsLeft + ' direct slots left this week' : 'Full this week', bg: 'var(--soft)', fg: 'var(--sub)' });
-      var directLabel = live ? 'Requested, ' + WORD[req] : req === 'expired' ? 'Closed, no answer' : left <= 0 ? 'No requests left this week' : (!m.invited && m.slotsLeft <= 0) ? 'Full this week' : 'Send request';
-      var introLabel = ask === 'waiting' ? 'Intro asked, waiting' : !canIntro ? (only ? 'Intros only, join an E-Cell' : 'Ask for an intro') : (only ? 'Ask ' + hubShort + ' for an intro' : 'Ask for an intro');
+      var directLabel = live ? 'Requested · ' + WORD[req] : req === 'expired' ? 'Closed · no answer' : left <= 0 ? 'No requests left this week' : (!m.invited && m.slotsLeft <= 0) ? 'Full this week' : 'Send request';
+      var introLabel = ask === 'waiting' ? 'Intro asked · waiting' : !canIntro ? (only ? 'Intros only · join an E-Cell' : 'Ask for an intro') : (only ? 'Ask ' + hubShort + ' for an intro' : 'Ask for an intro');
       return { id: m.id, name: m.name, line: m.line, score: m.score, why: m.why, fix: m.fix, invited: m.invited,
         reasons: (m.factors || []).map(function (f) { return { t: (f.ok ? '✓ ' : '~ ') + f.t, bg: f.ok ? 'var(--chip)' : 'var(--soft)' }; }),
         reply: m.reply, replyCol: m.replyKnown && m.replyRate < 60 ? 'var(--acc-ink)' : 'var(--sub)', tags: tags,
@@ -527,7 +538,7 @@ SCRIPT = r'''class Component extends DCLogic {
     v.top3 = MATCH.slice(0, 3).map(card); v.noTop = !MATCH.length; v.noTopText = v.noMatchText;
     var tab = st.tab || 'all';
     v.tabIs = { all: tab === 'all', near: tab === 'near', hidden: tab === 'hidden' };
-    v.tabs = [['all', 'Matches (' + MATCH.length + ')'], ['near', 'Near-misses (' + NEAR.length + ')'], ['hidden', 'Hidden (' + HID.length + ')']].map(function (t) {
+    v.tabs = [['all', 'Matches · ' + MATCH.length], ['near', 'Near-misses · ' + NEAR.length], ['hidden', 'Hidden · ' + HID.length]].map(function (t) {
       return { label: t[1], pressed: tab === t[0] ? 'true' : 'false', pick: function () { self.setState({ tab: t[0] }); } };
     });
 
@@ -539,8 +550,8 @@ SCRIPT = r'''class Component extends DCLogic {
     var reqView = function (r) {
       var ended = !!END[r.status], k = r.status === 'expired' ? 0 : ended ? 1 : ORDER.indexOf(r.status), last = END[r.status] || 'Accepted';
       var live = r.status === 'sent' || r.status === 'opened';
-      var when = (r.viaHub ? 'Introduced ' : 'Sent ') + r.ago + (live ? ', answer due in ' + r.daysLeft + (r.daysLeft === 1 ? ' day' : ' days') : '')
-        + (r.decidedAgo && !live ? ', ' + ({ passed: 'passed ', accepted: 'accepted ', expired: 'closed ', closed: 'closed ' })[r.status] + r.decidedAgo : '');
+      var when = (r.viaHub ? 'Introduced ' : 'Sent ') + r.ago + (live ? ' · answer due in ' + r.daysLeft + (r.daysLeft === 1 ? ' day' : ' days') : '')
+        + (r.decidedAgo && !live ? ' · ' + ({ passed: 'passed ', accepted: 'accepted ', expired: 'closed ', closed: 'closed ' })[r.status] + r.decidedAgo : '');
       var extra = r.status === 'expired' ? 'No answer in ' + reqDays + ' days. This counts against their reply rate. Your E-Cell can still introduce you.'
         : r.status === 'closed' ? 'Closed after a report.' : r.endorsement ? r.viaHub + ' wrote: “' + r.endorsement + '”' : '';
       return { name: r.name, when: when, status: WORD[r.status], isIntro: !!r.viaHub, via: r.viaHub,
@@ -551,7 +562,7 @@ SCRIPT = r'''class Component extends DCLogic {
     var ASKS = d.introAsks || [];
     var ASTY = { waiting: ['var(--chip)', 'var(--chip-ink)', 'Waiting with ' + hubShort], done: ['#F2A33A', '#2E2315', 'Introduced'], declined: ['var(--soft)', 'var(--sub)', 'Not yet'] };
     v.askList = ASKS.map(function (a) {
-      return { name: a.name, when: 'Asked ' + a.ago + (a.decidedAgo ? ', answered ' + a.decidedAgo : ''), status: ASTY[a.status][2], bg: ASTY[a.status][0], fg: ASTY[a.status][1],
+      return { name: a.name, when: 'Asked ' + a.ago + (a.decidedAgo ? ' · answered ' + a.decidedAgo : ''), status: ASTY[a.status][2], bg: ASTY[a.status][0], fg: ASTY[a.status][1],
         hasReply: a.status === 'declined' && !!a.reply, reply: a.reply, waiting: a.status === 'waiting',
         withdraw: function () { self.run('withdrawIntro', { investorId: a.investorId }); } };
     });
@@ -565,7 +576,8 @@ SCRIPT = r'''class Component extends DCLogic {
     v.composeOn = !!comp;
     var isIntro = st.composeMode === 'intro';
     v.comp = comp ? { name: comp.name, score: comp.score, why: comp.why, isIntro: isIntro,
-      title: isIntro ? 'Ask ' + hubShort + ' to introduce you to ' + comp.name : 'New request to ' + comp.name,
+      eyebrow: isIntro ? 'Ask for an intro' : 'New request',
+      title: isIntro ? 'Ask ' + hubShort + ' to introduce you to ' + comp.name : 'To ' + comp.name,
       introText: hubShort + ' reads this first. If they back you, they introduce you with a note of their own, so ' + comp.name + ' sees it ahead of direct requests. Intros do not use your weekly requests.',
       noteLabel: isIntro ? 'Your note to ' + hubShort : 'Your note',
       ph: isIntro ? 'Why this investor fits you, and what you would raise for. Your E-Cell passes it on with their intro.' : 'Why this investor, and what the money is for. Two or three lines.',
@@ -600,11 +612,11 @@ SCRIPT = r'''class Component extends DCLogic {
         d: verified ? S.hubName + ' vouched for ' + S.name + '. Investors see their name on your profile.' : S.verifyStatus === 'asked' ? S.hubName + ' asked: ' + S.verifyNote : S.verifyStatus === 'waiting' ? 'Your request is with ' + S.hubName + '. They check that you belong to their institution.' : 'Enter your E-Cell or incubator\'s code and ask them to accept you. It adds 15 to your readiness.',
         tasks: [['Sent a join request', !!S.hubId && S.verifyStatus !== 'declined' && S.verifyStatus !== 'none'], ['Accepted and verified', verified]], cta: verified || S.verifyStatus === 'waiting' ? 'See your status' : S.verifyStatus === 'asked' ? 'Reply to them' : 'Join with a code', go: 'ecell' },
       { t: 'Find your matches', done: MATCH.length > 0, d: MATCH.length ? MATCH.length + (MATCH.length === 1 ? ' investor fits ' : ' investors fit ') + S.name + '. ' + (NEAR.length ? NEAR.length + ' more almost fit.' : '') : v.noMatchText,
-        tasks: [[MATCH.length + (MATCH.length === 1 ? ' match' : ' matches'), MATCH.length > 0], [NEAR.length + (NEAR.length === 1 ? ' near-miss' : ' near-misses') + ' to fix', NEAR.length === 0 && MATCH.length > 0]], cta: 'Open matches', go: 'matches' },
+        tasks: [['Matches · ' + MATCH.length, MATCH.length > 0], ['Near-misses · ' + NEAR.length, NEAR.length === 0 && MATCH.length > 0]], cta: 'Open matches', go: 'matches' },
       { t: 'Send your first requests', done: REQ.length > 0, d: 'Pick up to three investors a week and add a short note, so each one knows why you chose them.',
-        tasks: [[REQ.length + (REQ.length === 1 ? ' request sent' : ' requests sent'), REQ.length > 0], [left + ' left this week', left < per]], cta: 'Choose investors', go: 'matches' },
+        tasks: [['Requests sent · ' + REQ.length, REQ.length > 0], ['Left this week · ' + left, left < per]], cta: 'Choose investors', go: 'matches' },
       { t: 'Meet investors', done: MEET.length > 0, d: accepted.length ? accepted.length + (accepted.length === 1 ? ' investor said yes.' : ' investors said yes.') + ' Talk in Messages and book a call.' : 'When an investor accepts, a chat opens and you book a first call.',
-        tasks: [[accepted.length + (accepted.length === 1 ? ' investor' : ' investors') + ' said yes', accepted.length > 0], [MEET.length + (MEET.length === 1 ? ' call booked' : ' calls booked'), MEET.length > 0]], cta: 'Open messages', go: 'messages' },
+        tasks: [['Investors who said yes · ' + accepted.length, accepted.length > 0], ['Calls booked · ' + MEET.length, MEET.length > 0]], cta: 'Open messages', go: 'messages' },
       { t: 'First cheque', done: !!d.invested, d: d.invested ? 'An investor marked ' + S.name + ' as invested. Congratulations!' : 'Diligence, a term sheet, then money in the bank. Venova makes the introduction and never takes a cut.',
         tasks: [['An investor in diligence', false], ['Money in', !!d.invested]], cta: 'Raise your readiness', go: 'ready' }];
     var nowI = 0; while (nowI < C.length && C[nowI].done) nowI++;
@@ -626,7 +638,7 @@ SCRIPT = r'''class Component extends DCLogic {
     v.chd = { n: '0' + (sel + 1), t: cs.t, status: cs.status, d: cs.d, cta: cs.cta, go: function () { v.go[cs.go](); }, notNow: sel !== nowI, pillBg: PILL[cs.status][0], pillFg: PILL[cs.status][1],
       tasks: cs.tasks.map(function (t) { return { t: t[0], ok: !!t[1], bg: t[1] ? '#F6C453' : 'transparent', bd: t[1] ? '0' : '1.5px solid var(--sub)' }; }) };
     v.backToNow = function () { self.setState({ chamber: null }); };
-    v.heroLine = S.name + (nowI === 5 && C[5].done ? ' has reached the last chamber.' : ' is in chamber ' + ['one', 'two', 'three', 'four', 'five', 'six'][nowI] + ' of six.') + '';
+    v.heroLine = S.name + (nowI === 5 && C[5].done ? ' has reached the last chamber.' : ' is in chamber ' + ['one', 'two', 'three', 'four', 'five', 'six'][nowI] + ' of six.') + ' Tap any chamber of your shell to see what it holds.';
 
     // ---------------------------------------------------------------- your E-Cell or incubator
     var VS = S.verifyStatus;
@@ -751,7 +763,7 @@ SCRIPT = r'''class Component extends DCLogic {
     v.pv = { name: PV.name || 'Your startup', pitch: PV.pitch || 'Your one line shows here.', pitchCol: PV.pitch ? 'var(--sub)' : 'var(--sub)',
       chips: (PV.sector ? [{ t: PV.sector, bg: 'var(--chip)', bd: 'var(--acc)' }] : [{ t: 'Sector', bg: 'transparent', bd: 'var(--line)' }])
         .concat((PV.extra || []).map(function (x) { return { t: x, bg: 'transparent', bd: 'var(--line)' }; })),
-      meta: [PV.stage || 'Stage', PV.city || 'City', pvRaise ? 'Raising ' + lakh(pvRaise) : 'Ask not set'].join(', ') };
+      meta: [PV.stage || 'Stage', PV.city || 'City', pvRaise ? 'Raising ' + lakh(pvRaise) : 'Ask not set'].join(' · ') };
 
     // setup steps
     var STEPS = [

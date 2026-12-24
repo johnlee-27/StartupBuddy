@@ -28,7 +28,7 @@ export function LegalPage({ title, intro, sections, other }) {
       </header>
       <div style={{ maxWidth: 1040, margin: '0 auto', padding: '44px 20px 80px', display: 'flex', flexWrap: 'wrap', gap: '28px 56px', alignItems: 'flex-start' }}>
         <aside style={{ flex: '1 1 220px', maxWidth: 280, position: 'sticky', top: 24 }}>
-          <p style={{ margin: '0 0 10px', fontSize: 14, fontWeight: 700 }}>On this page</p>
+          <p style={{ margin: '0 0 10px', fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.sub }}>On this page</p>
           <ol style={{ margin: 0, padding: '0 0 0 18px', fontSize: 14, lineHeight: 1.9, color: C.sub }}>
             {sections.map((s) => <li key={s.id}><a href={'#' + s.id} style={{ color: C.ink, textDecoration: 'none' }}>{s.title}</a></li>)}
           </ol>
