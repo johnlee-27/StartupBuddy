@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   serverExternalPackages: ['@electric-sql/pglite'],
   poweredByHeader: false,
   async headers() {

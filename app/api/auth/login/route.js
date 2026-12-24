@@ -1,12 +1,14 @@
 import { one } from '@/lib/db';
 import { createSession, checkPassword, fakePasswordCheck, sameOrigin, json, tooManyAttempts, noteFailedAttempt, clientIp, hitCount, addHit } from '@/lib/auth';
+import { readJson } from '@/lib/auth';
 import { cleanEmail } from '@/lib/logic';
 
 const LABEL = { founder: 'a founder', investor: 'an investor', hub: 'an E-Cell or incubator' };
 
 export async function POST(req) {
   if (!sameOrigin(req)) return json({ error: 'Not allowed.' }, 403);
-  const body = await req.json().catch(() => ({}));
+  const body = await readJson(req, 16 * 1024);
+  if (!body) return json({ error: 'That request is too large.' }, 413);
   const email = cleanEmail(body.email);
   const role = body.role === 'institution' ? 'hub' : body.role;
   if (!email || !body.password) return json({ error: 'Add your email and password.' }, 400);

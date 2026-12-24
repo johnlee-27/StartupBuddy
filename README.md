@@ -76,10 +76,14 @@ Every founder–investor pair gets a score out of 100:
 
 ## Security
 
-- Passwords are stored only as bcrypt hashes. Sessions are signed, HTTP-only, secure cookies that expire after 30 days; changing a password logs out every other device.
+- Passwords are stored only as bcrypt hashes. Each log-in is a row in the `sessions` table and a signed, HTTP-only, secure cookie that expires after 30 days. Logging out ends the session on the server, so a copied cookie stops working; changing a password logs out every other device.
 - Every change goes through `/api/action`, which checks the logged-in user owns what they touch. Database queries are parameterised, and editable fields come from fixed lists.
 - Requests that change data must be JSON from this site's own pages, so other sites cannot submit them for a logged-in user.
-- Limits: 10 failed log-ins per email and 30 per network in 15 minutes; 20 sign-ups per network an hour; 120 actions per user a minute; 8 email codes per user a day.
+- Limits: 10 failed log-ins per email and 30 per network in 15 minutes; 20 sign-ups per network an hour; 120 actions per user a minute (per visitor on demo accounts); 60 dashboard reads per user a minute; 8 email codes per user a day. Request bodies over 64 KB (16 KB for log-in and sign-up) are refused.
+- Limited actions (weekly requests, investor caps, intro asks, E-Cell intros) take a short lock in the `locks` table, so requests sent at the same moment cannot all pass one check.
+- E-Cell team links carry a secret token, not the E-Cell's id, and only work for emails the admin invited.
+- The website reader only fetches public addresses, checks the address again at the moment it connects (so DNS tricks cannot point it inside the network), reads at most 400 KB of a page in one pass, and gives up on a site after 20 seconds.
+- `tools/attack.mjs` is the attack suite: run it against a local copy (`node tools/attack.mjs http://localhost:3000`), never against the live site. In December 2026 it ran 44 attacks and none got through.
 - Browser rules (Content-Security-Policy, HSTS, no framing) stop other sites' scripts from running here or embedding the site.
 - Secrets (`DATABASE_URL`, `AUTH_SECRET`, `SMTP_*`) live only in Vercel's environment settings, never in the code. The repository can be public.
 
