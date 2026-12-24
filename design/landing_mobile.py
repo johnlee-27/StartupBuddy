@@ -12,7 +12,6 @@ CSS = r'''
 [data-ph="1"] .vc-m{display:flex}
 .vc-ch[data-on]>.vc-m{pointer-events:auto}
 .vm-veil{position:absolute;inset:-34px -26px;z-index:-1;border-radius:40px;background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(255,253,248,.9) 0%,rgba(255,253,248,.72) 58%,rgba(255,253,248,0) 100%);pointer-events:none}
-.vm-eb{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#B35A00}
 .vm-h{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:27px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
 .vm-sub{margin:0;font-size:14px;line-height:1.5;color:#6B5A43;text-wrap:balance}
 .vm-head{display:flex;flex-direction:column;gap:8px}
@@ -45,7 +44,6 @@ CSS = r'''
 .vm-stepb span.vm-stepd{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:#6B5A43;transition:opacity .3s}
 .vm-qs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .vm-q{display:flex;align-items:flex-start;gap:8px;min-height:58px;padding:8px 10px;border-radius:14px;border:1.5px solid;font-family:inherit;text-align:left;color:#2E2315;cursor:pointer;transition:background-color .2s,border-color .2s}
-.vm-q .vc-qn{font-size:14px}
 .vm-q .vm-qt{font-weight:600;font-size:12.5px;line-height:1.3}
 .vm-ans{padding:14px 16px;border-radius:18px;background:rgba(255,253,248,.82);border:1px solid rgba(201,164,114,.45);text-align:left}
 .vm-body{margin:0;font-size:14px;line-height:1.6;color:#6B5A43;text-align:left}
@@ -71,6 +69,8 @@ CSS = r'''
 .vm-sheet .vc-agree input{width:20px;height:20px}
 @media (prefers-reduced-motion: reduce){.vm-stepb,.vm-q{transition:none}}
 @media (hover: none){.vc-dot::after{display:none}}
+@media (max-width: 560px){.vc-nav{gap:4px}.vc-arrow{width:28px}.vc-dot{width:27px;height:27px}}
+@media (max-width: 389px){.vc-nav{gap:3px;padding:4px}.vc-arrow{width:22px}.vc-dot{width:24px;height:24px;font-size:10.5px}}
 '''
 rep('</style>\n</helmet>', CSS.strip() + '\n</style>\n</helmet>', count=1)
 
@@ -83,8 +83,8 @@ def m(inner):
     return '<div class="vc-m" style="width: {{mW}}px; height: {{mH}}px"><span class="vm-veil" aria-hidden="true"></span>' + inner + '</div>'
 
 
-def head(eb, h, sub=''):
-    return ('<div class="vm-head"><p class="vm-eb">' + eb + '</p><h2 class="vm-h">' + h + '</h2>' +
+def head(h, sub=''):
+    return ('<div class="vm-head"><h2 class="vm-h">' + h + '</h2>' +
             ('<p class="vm-sub">' + sub + '</p>' if sub else '') + '</div>')
 
 
@@ -98,7 +98,7 @@ def who_card(title, items):
             f'<h3 class="vm-t">{title}</h3><ul class="vm-list">{lis}</ul></div></div>')
 
 
-M_WHO = m(head("01 · Who it's for", 'Built for every side of a first cheque', 'Founders, investors and the institutions that back them each get something different from a match.') +
+M_WHO = m(head('Built for every side of a first cheque', 'Founders, investors and the institutions that back them each get something different from a match.') +
           '<div class="vm-stack">' +
           who_card('Founders', ['Investors for your stage and sector', 'A readiness score with what to fix', "Honest reasons when it's not a fit"]) +
           who_card('Investors', ['Fewer requests, each with a note', 'Founders verified by their E-Cell', 'The match reasons on every request']) +
@@ -117,31 +117,31 @@ RING = ('<svg viewBox="578 319 284 284" aria-hidden="false"><sc-for list="{{ring
         '<path d="{{z.d}}" fill="none" stroke="#EFE0C2" stroke-width="22" style="pointer-events: none"></path>'
         '<path d="{{z.d}}" fill="none" stroke="{{z.color}}" stroke-width="22" pathLength="100" stroke-dasharray="{{z.dash}}" style="pointer-events: none; transition: stroke-dasharray .5s cubic-bezier(.3,1.3,.5,1)"></path>'
         '<path d="{{z.d}}" fill="none" stroke="transparent" stroke-width="44" onClick="{{z.pick}}" style="cursor: pointer"><title>{{z.short}}</title></path></sc-for></svg>')
-M_DEMO = m(head('02 · Try a match', 'Tweak your startup. Watch the scores move.') +
+M_DEMO = m(head('Tweak your startup. Watch the scores move.') +
            '<div class="vm-seg2" role="group" aria-label="Show"><button type="button" aria-pressed="{{mScoreP}}" onClick="{{mShowScore}}">The scores</button><button type="button" aria-pressed="{{mStartP}}" onClick="{{mShowStart}}">Your startup</button></div>'
            '<sc-if value="{{mScore}}" hint-placeholder-val="{{true}}"><div class="vm-col">'
            '<div class="vm-invs" role="group" aria-label="Sample investors"><sc-for list="{{mInvs}}" as="v" hint-placeholder-count="5"><button type="button" class="vc-press vm-inv" aria-pressed="{{v.pressed}}" onClick="{{v.pick}}" style="border-color: {{v.bd}}; background: {{v.bg}}"><b style="color: {{v.scoreC}}">{{v.score}}</b><span>{{v.short}}</span></button></sc-for></div>'
            '<div class="vm-ring"><div class="vm-ringsvg">' + RING + '<div class="vm-ringc"><b style="color: {{sel.scoreC}}">{{sel.score}}</b><span class="vc-chip" style="margin-top: 6px; background: {{sel.chipBg}}">{{sel.status}}</span></div></div>'
            '<div style="min-width: 0; flex: 1"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.2">{{sel.name}}</p><p style="margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: #6B5A43">{{sel.line}}</p></div></div>'
            '<div class="vm-legend"><sc-for list="{{ring}}" as="z" hint-placeholder-count="5"><button type="button" class="vc-press vc-leg" aria-pressed="{{z.pressed}}" onClick="{{z.pick}}"><span class="vc-legdot" style="background: {{z.color}}"></span>{{z.short}} <span style="color: #6B5A43; font-weight: 500">{{z.pts}}</span></button></sc-for></div>'
-           '<p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A3B26"><strong>{{focus.title}}</strong> · {{focus.text}}</p>'
+           '<p role="status" style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A3B26"><strong>{{focus.title}}.</strong> {{focus.text}}</p>'
            '<button type="button" class="vc-press vc-send" onClick="{{sendRequest}}" disabled="{{reqDisabled}}" style="margin-top: 0; background: {{reqBg}}">{{reqLabel}}</button>'
            '</div></sc-if>'
            '<sc-if value="{{mStart}}" hint-placeholder-val="{{false}}"><div class="vm-panel">' + startup_inner +
-           '<p role="status" style="margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(201,164,114,.4); font-size: 13px; text-align: center"><strong>{{sel.name}}</strong> scores <strong style="color: {{sel.scoreC}}">{{sel.score}}</strong> · {{sel.status}}</p></div></sc-if>')
+           '<p role="status" style="margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(201,164,114,.4); font-size: 13px; text-align: center"><strong>{{sel.name}}</strong> scores <strong style="color: {{sel.scoreC}}">{{sel.score}}</strong>, {{sel.status}}</p></div></sc-if>')
 
-M_PILOT = m(head('03 · For institutions', 'Bring Venova to your E-Cell', 'Free for one semester. We set up your startups; you invite the investors who already come to your pitch nights.') +
+M_PILOT = m(head('Bring Venova to your E-Cell', 'Free for one semester. We set up your startups; you invite the investors who already come to your pitch nights.') +
             '<ol class="vm-steps"><sc-for list="{{pSteps}}" as="q" hint-placeholder-count="3"><li><button type="button" class="vc-press vm-stepb" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}">'
             '<span class="vc-pl vc-num" style="width: 44px; height: 44px; flex-shrink: 0; font-size: 16px; box-shadow: {{q.glow}}">{{q.n}}</span>'
             '<span style="min-width: 0"><b style="color: {{q.tc}}">{{q.t}}</b><span class="vm-stepd" style="opacity: {{q.dO}}">{{q.d}}</span></span></button></li></sc-for></ol>'
-            '<div><a href="#join" onClick="{{goInstitution}}" class="vc-cta">Join the pilot <span aria-hidden="true">→</span></a><p style="margin: 10px 0 0; font-size: 13px; color: #6B5A43">No card needed.</p></div>')
+            '<div><a href="#join" onClick="{{goInstitution}}" class="vc-cta">Join the pilot</a><p style="margin: 10px 0 0; font-size: 13px; color: #6B5A43">No card needed.</p></div>')
 
-M_FAQ = m(head('04 · Questions', 'Questions, answered', 'Tap a question. Its answer opens below.') +
-          '<div class="vm-qs"><sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><button type="button" class="vc-press vm-q" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" style="border-color: {{q.bd}}; background: {{q.bg}}"><span class="vc-qn" style="color: {{q.nc}}">{{q.n}}</span><span class="vm-qt">{{q.q}}</span></button></sc-for></div>'
+M_FAQ = m(head('Questions, answered', 'Tap a question. Its answer opens below.') +
+          '<div class="vm-qs"><sc-for list="{{faqs}}" as="q" hint-placeholder-count="6"><button type="button" class="vc-press vm-q" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" style="border-color: {{q.bd}}; background: {{q.bg}}"><span class="vm-qt">{{q.q}}</span></button></sc-for></div>'
           '<div class="vm-ans" role="status"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 18px; line-height: 1.25">{{faqA.q}}</p><p style="margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: #4A3B26">{{faqA.a}}</p></div>')
 
 VAL = lambda t, d: f'<div class="vm-val">{PEARL(14)}<h3>{t}</h3><p>{d}</p></div>'
-M_ABOUT = m(head('05 · About Venova', 'Started at a hackathon. Built for the founders around us.') +
+M_ABOUT = m(head('Started at a hackathon. Built for the founders around us.') +
             '<div class="vm-seg2" role="group" aria-label="Show"><button type="button" aria-pressed="{{mStoryP}}" onClick="{{mShowStory}}">Our story</button><button type="button" aria-pressed="{{mNameP}}" onClick="{{mShowName}}">Why “Venova”</button></div>'
             '<sc-if value="{{mStory}}" hint-placeholder-val="{{true}}"><div class="vm-panel vm-col"><p class="vm-body">Venova began as our entry to <strong style="color: #2E2315">Hackatopia 2K26</strong>, a 24-hour national-level hackathon, where it was shortlisted in the online round. We kept building it for the founders, investors and E-Cells around us, starting in Mumbai.</p>'
             '<p class="vm-body">Investor lists are easy to find. Knowing which investors fit your startup, and why the others keep saying no, is not. That gap is the whole product.</p></div></sc-if>'
@@ -150,7 +150,7 @@ M_ABOUT = m(head('05 · About Venova', 'Started at a hackathon. Built for the fo
             '<p class="vm-body">In astronomy, a nova is a star that suddenly flares many times brighter than before. We named Venova after that moment: when a new venture finally gets seen by the right people.</p></div></sc-if>'
             '<div class="vm-vals">' + VAL('Every match is explained', 'The score, the reasons, the one fix.') + VAL('Fewer, better requests', 'Three a week, each with a note.') + VAL('Never a cut of your raise', 'No fees on capital, ever.') + '</div>')
 
-M_JOIN = m(head('06 · Get started', 'Your first match is one profile away.', 'Pilot institutions verify their members, so everyone you meet is who they say they are.') +
+M_JOIN = m(head('Your first match is one profile away.', 'Pilot institutions verify their members, so everyone you meet is who they say they are.') +
            '<ul class="vm-ticks">' + ''.join(f'<li class="vc-ckitem">{TICK}{t}</li>' for t in ('Free for founders and investors', 'Your deck stays private', 'Never a cut of your raise')) + '</ul>'
            '<div class="vm-panel">'
            '<sc-if value="{{signedIn}}" hint-placeholder-val="{{false}}"><div class="vm-col" style="text-align: center"><p style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Welcome back, {{sessionFirst}}.</p><p style="margin: 0; font-size: 14px; color: #6B5A43">You are logged in.</p>'
@@ -179,7 +179,7 @@ SHEET = ('<sc-if value="{{sheetOn}}" hint-placeholder-val="{{false}}">\n'
          '<div class="vm-sheethead"><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 36% 34%, #F6C453 0%, #E9800E 70%); box-shadow: 0 0 0 4px #F3DC85"></span>'
          '<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">Venova</span></span>'
          '<button type="button" class="vm-x" aria-label="Close" onClick="{{closeSheet}}">×</button></div>'
-         '<div class="vm-sheetbody"><p class="vm-eb" style="text-align: center">06 · Get started</p>'
+         '<div class="vm-sheetbody">'
          '<h2 class="vm-h" style="margin: 8px 0 18px; text-align: center">{{sheetTitle}}</h2>' + join_inner + '</div></div>\n</sc-if>\n')
 rep('</footer>\n', '</footer>\n' + SHEET, count=1)
 

@@ -87,7 +87,7 @@ export default function AuthCard({ mode: initialMode }) {
             <label style={label}>Email<input name="email" type="email" autoComplete="email" required maxLength={200} style={input} /></label>
             <label style={label}>Password<input name="password" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} required minLength={mode === 'signup' ? 8 : undefined} style={input} /></label>
             {mode === 'signup' && !params.team && <label style={label}>{cur.field}<input name="org" type="text" required={cur.need} maxLength={100} placeholder={cur.ph} style={input} /></label>}
-            {mode === 'signup' && role === 'founder' && !params.hub && <label style={label}><span>E-Cell or incubator code <span style={{ fontWeight: 500, color: C.sub }}>· optional</span></span><input name="code" type="text" maxLength={12} defaultValue={params.code} key={params.code || 'nocode'} autoComplete="off" spellCheck={false} placeholder="From your E-Cell, if you have it" style={{ ...input, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700 }} /></label>}
+            {mode === 'signup' && role === 'founder' && !params.hub && <label style={label}><span>E-Cell or incubator code <span style={{ fontWeight: 500, color: C.sub }}>(optional)</span></span><input name="code" type="text" maxLength={12} defaultValue={params.code} key={params.code || 'nocode'} autoComplete="off" spellCheck={false} placeholder="From your E-Cell, if you have it" style={{ ...input, textTransform: 'uppercase', letterSpacing: '0.18em', fontWeight: 700 }} /></label>}
             {mode === 'signup' && (
               <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14, lineHeight: 1.5, color: C.sub }}>
                 <input name="agree" type="checkbox" required style={{ width: 20, height: 20, margin: 0, accentColor: C.accInk, flexShrink: 0 }} />
@@ -108,7 +108,7 @@ export default function AuthCard({ mode: initialMode }) {
             </>
           )}
         </div>
-        <p style={{ margin: '20px 0 0', fontSize: 13, color: C.sub, textAlign: 'center' }}><a href="/terms" style={{ color: C.sub }}>Terms of Use</a> · <a href="/privacy" style={{ color: C.sub }}>Privacy Policy</a> · <a href="mailto:venova.org@gmail.com" style={{ color: C.sub }}>venova.org@gmail.com</a></p>
+        <p style={{ margin: '20px 0 0', fontSize: 13, color: C.sub, textAlign: 'center' }}><a href="/terms" style={{ color: C.sub }}>Terms of Use</a>&emsp;<a href="/privacy" style={{ color: C.sub }}>Privacy Policy</a>&emsp;<a href="mailto:venova.org@gmail.com" style={{ color: C.sub }}>venova.org@gmail.com</a></p>
       </div>
     </main>
   );

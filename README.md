@@ -100,6 +100,8 @@ The log-in and sign-up screens offer a founder, investor and E-Cell demo. Demo a
 
 ## Changing the design
 
+House style for small text: no caps label above a headline and no label stacked over a number. `design/vx.py` has the pieces to use instead: `say()` (a greeting written as one short note, date included), `ledger()` (name, dotted leader, figure), `runin()` (the label opens its sentence) and `opener()` (a section heading that finishes its own thought). Use commas, not middle dots, between details, and no arrows on buttons.
+
 The pages are written as design files and compiled to React:
 
 - `design/app_founder.py`, `design/app_investor.py`, `design/app_ecell.py` generate the dashboards into `design/out/`. Shared pieces (sidebar, phone menu, settings cards, styles) are in `design/vx.py`.

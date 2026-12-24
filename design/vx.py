@@ -7,8 +7,8 @@ SANS = "font-family: 'Plus Jakarta Sans', system-ui, sans-serif"
 HELMET = """<helmet>
 <style>
 body{margin:0}
-.vx{--bg:#FBF6EC;--side:#F6EFE3;--panel:#FFFDF8;--soft:#F6EBD3;--line:#EADCC2;--line2:#F1E3C8;--ink:#2E2315;--sub:#6B5A43;--acc:#F2A33A;--acc-ink:#B35A00;--yolk:#F6C453;--chip:#F3DC85;--chip-ink:#2E2315;--btn:#2E2315;--btn-ink:#FFFDF8;--track:#EFE0C2;--pearl1:#FFFEFA;--pearl2:#FBEBD8;--pearl3:#EFCDA6;--shadow:0 24px 48px -40px rgba(107,90,67,.6);--sigF:linear-gradient(150deg,#FFFEFA 0%,#FBEBD8 55%,#EFCDA6 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.62) 0,rgba(246,196,83,.2) 30%,rgba(246,196,83,0) 58%),#FFFDF8;--sigE:repeating-linear-gradient(45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),#FBF3E2;--tile:rgba(255,253,248,.66);--straw1:#E9CF9B;--straw2:#C9A46B;--straw3:#9C7A4C;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.22),rgba(246,196,83,0) 60%);color-scheme:light}
-.vx[data-theme="dark"]{--bg:#17110A;--side:#120D07;--panel:#211810;--soft:#2C2116;--line:rgba(243,220,133,.17);--line2:rgba(243,220,133,.1);--ink:#FFFDF8;--sub:#CDBFA4;--acc:#F2A33A;--acc-ink:#F6C453;--yolk:#F6C453;--chip:rgba(246,196,83,.2);--chip-ink:#F6C453;--btn:#F6C453;--btn-ink:#2E2315;--track:rgba(243,220,133,.16);--pearl1:#FFF6E6;--pearl2:#E9CFA8;--pearl3:#B98C55;--shadow:0 24px 48px -36px rgba(0,0,0,.8);--sigF:linear-gradient(150deg,#3D2D1B 0%,#2A1F13 55%,#4E3721 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.4) 0,rgba(246,196,83,.12) 30%,rgba(246,196,83,0) 58%),#211810;--sigE:repeating-linear-gradient(45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),#241A10;--tile:rgba(0,0,0,.22);--straw1:#6E5432;--straw2:#9C7A4C;--straw3:#C9A46B;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.12),rgba(246,196,83,0) 60%);color-scheme:dark}
+.vx{--bg:#FBF6EC;--side:#F6EFE3;--panel:#FFFDF8;--soft:#F6EBD3;--line:#EADCC2;--line2:#F1E3C8;--ink:#2E2315;--sub:#6B5A43;--acc:#F2A33A;--acc-ink:#B35A00;--yolk:#F6C453;--chip:#F3DC85;--chip-ink:#2E2315;--btn:#2E2315;--btn-ink:#FFFDF8;--track:#EFE0C2;--pearl1:#FFFEFA;--pearl2:#FBEBD8;--pearl3:#EFCDA6;--shadow:0 24px 48px -40px rgba(107,90,67,.6);--sigF:linear-gradient(150deg,#FFFEFA 0%,#FBEBD8 55%,#EFCDA6 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.62) 0,rgba(246,196,83,.2) 30%,rgba(246,196,83,0) 58%),#FFFDF8;--sigE:repeating-linear-gradient(45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(181,138,85,.14) 0 1.5px,transparent 1.5px 8px),#FBF3E2;--tile:rgba(255,253,248,.66);--straw1:#E9CF9B;--straw2:#C9A46B;--straw3:#9C7A4C;--lead:#CDB68C;--say:#5C4C36;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.22),rgba(246,196,83,0) 60%);color-scheme:light}
+.vx[data-theme="dark"]{--bg:#17110A;--side:#120D07;--panel:#211810;--soft:#2C2116;--line:rgba(243,220,133,.17);--line2:rgba(243,220,133,.1);--ink:#FFFDF8;--sub:#CDBFA4;--acc:#F2A33A;--acc-ink:#F6C453;--yolk:#F6C453;--chip:rgba(246,196,83,.2);--chip-ink:#F6C453;--btn:#F6C453;--btn-ink:#2E2315;--track:rgba(243,220,133,.16);--pearl1:#FFF6E6;--pearl2:#E9CFA8;--pearl3:#B98C55;--shadow:0 24px 48px -36px rgba(0,0,0,.8);--sigF:linear-gradient(150deg,#3D2D1B 0%,#2A1F13 55%,#4E3721 135%);--sigI:radial-gradient(circle at 92% 6%,rgba(246,196,83,.4) 0,rgba(246,196,83,.12) 30%,rgba(246,196,83,0) 58%),#211810;--sigE:repeating-linear-gradient(45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),repeating-linear-gradient(-45deg,rgba(243,220,133,.08) 0 1.5px,transparent 1.5px 8px),#241A10;--tile:rgba(0,0,0,.22);--straw1:#6E5432;--straw2:#9C7A4C;--straw3:#C9A46B;--lead:rgba(243,220,133,.36);--say:#D9CCB2;--hero:radial-gradient(ellipse at 78% 40%,rgba(246,196,83,.12),rgba(246,196,83,0) 60%);color-scheme:dark}
 .vx a{color:var(--acc-ink)}.vx a:hover{color:var(--ink)}
 .vx-nav{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:14.5px;font-weight:600;text-align:left;cursor:pointer}
 .vx-nav:hover{background:var(--soft)}.vx-nav[aria-current="page"]{background:var(--chip);color:var(--chip-ink);font-weight:700}
@@ -42,7 +42,14 @@ textarea.vx-in{min-height:96px;padding:12px 14px;resize:vertical;line-height:1.5
 .vx-tab[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.3)}
 .vx-id{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;width:100%;box-sizing:border-box;padding:16px;border:1px solid var(--line);border-radius:22px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s}
 .vx-id:hover{border-color:var(--acc);transform:translateY(-1px)}.vx-id:focus-visible,.vx-id[aria-current="page"]{outline:2px solid var(--acc);outline-offset:2px}
-.vx-tile{flex:1;min-width:0;padding:8px 10px;border-radius:12px;background:var(--tile)}
+.vx-led{display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.35}
+.vx-lr{display:flex;align-items:baseline;gap:7px}.vx-lr>span{flex-shrink:0;color:var(--sub);font-weight:500}.vx-lr>i{flex:1;min-width:14px;height:0;border-bottom:2px dotted var(--lead);transform:translateY(-3px)}.vx-lr>b{font-weight:700;color:var(--ink);text-align:right}
+.vx-say{margin:0 0 24px;max-width:30em;font-family:Fraunces,Georgia,serif;font-size:32px;line-height:1.28;letter-spacing:-.018em;text-wrap:pretty}
+.vx-say h1,.vx-say p{display:inline;margin:0;font:inherit;letter-spacing:inherit}.vx-say h1{font-weight:600}.vx-say p{font-weight:380;color:var(--say)}
+.vx-open{margin:10px 0 0;font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.25;font-weight:600;letter-spacing:-.015em;text-wrap:balance}.vx-open span{font-weight:380;color:var(--say)}
+.vx-eggtag{position:relative;display:inline-block;margin:-4px 0 6px;padding:9px 18px 9px 34px;border:1.5px solid var(--straw2);border-radius:5px 12px 12px 5px;background:var(--panel);font-size:14.5px;font-weight:600;line-height:1.35;transform:rotate(-1.6deg);transform-origin:16px 50%}
+.vx-eggtag::before{content:'';position:absolute;left:13px;top:50%;width:9px;height:9px;margin-top:-6px;border-radius:50%;background:var(--bg);border:1.5px solid var(--straw2)}
+.vx-eggtag::after{content:'';position:absolute;left:18px;bottom:calc(50% + 6px);height:30px;border-left:1.5px solid var(--straw3);transform:rotate(7deg);transform-origin:0 100%;pointer-events:none}
 .vx-ch{cursor:pointer;outline:none}.vx-ch path{transition:filter .2s}.vx-ch:hover path{filter:brightness(1.06) saturate(1.2)}.vx-ch:focus-visible path{stroke:var(--acc-ink);stroke-width:3px}
 .vx-pb{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer;transition:transform .25s}
 .vx-pb:hover{transform:translateY(-4px)}.vx-pb:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:12px}
@@ -75,7 +82,7 @@ select.vx-in{appearance:auto}
 .vx[data-menu="open"] .vx-drawer{display:flex}
 .vx-main{padding:16px 16px 56px!important;gap:18px!important}
 .vx-hero{min-height:0!important;margin:0!important;padding:4px 0 8px!important}
-.vx-hero h1{font-size:36px!important}
+.vx-say{font-size:26px;margin-bottom:20px}.vx-open{font-size:22px}
 .vx-rq{grid-template-columns:minmax(0,1fr)!important}
 .vx-hide-sm{display:none!important}
 }
@@ -87,12 +94,30 @@ SUN = ic('<circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 
 MOON = ic('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path>')
 
 
-def eyebrow(t):
-    return f'<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--acc-ink)">{t}</p>'
+# House style for small text (Dec 2026): no caps label above a headline, no label stacked over a number.
+#   say()     a greeting written as one short note, date included, all at one size
+#   ledger()  name on the left, dotted leader, figure on the right, like an account book
+#   runin()   the label opens the sentence it belongs to
+#   opener()  a section heading that finishes its own thought
+def say(hello, rest):
+    return (f'<div class="vx-say"><h1>{hello}</h1> <p>{rest}</p></div>')
+
+
+def ledger(rows, extra=''):
+    return (f'<span class="vx-led"{(" style=" + chr(34) + extra + chr(34)) if extra else ""}>' +
+            ''.join(f'<span class="vx-lr"><span>{k}</span><i aria-hidden="true"></i><b>{v}</b></span>' for k, v in rows) + '</span>')
+
+
+def runin(lead, text, extra=''):
+    return f'<p style="margin: 0; font-size: 14px; line-height: 1.55; white-space: pre-wrap{extra}"><strong>{lead}</strong> {text}</p>'
+
+
+def opener(title, rest):
+    return f'<h2 class="vx-open">{title} <span>{rest}</span></h2>'
 
 
 def label(t):
-    return f'<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sub)">{t}</p>'
+    return f'<p style="margin: 0; font-size: 14px; font-weight: 700">{t}</p>'
 
 
 def h2(t, size=21, extra=''):
@@ -190,11 +215,6 @@ def prof_rows(hole, label_w=150):
             '<sc-if value="{{r.isSelect}}" hint-placeholder-val="{{false}}"><select class="vx-in" value="{{r.draft}}" onChange="{{r.onDraft}}" aria-label="{{r.k}}" style="flex: 1 1 200px; min-height: 40px"><sc-for list="{{r.options}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select></sc-if>'
             '<button type="button" class="vx-b vx-p vx-s" onClick="{{r.save}}">Save</button><button type="button" class="vx-b vx-g vx-s" onClick="{{r.cancel}}">Cancel</button></div></sc-if>'
             '</div></sc-for>')
-
-
-def stat(label_, value, extra=''):
-    return (f'<span class="vx-tile"{extra}><span style="display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub)">{label_}</span>'
-            f'<span style="display: block; margin-top: 2px; font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{value}</span></span>')
 
 
 def page(key, inner):
@@ -373,7 +393,7 @@ JS_COMMON = r'''
     var unread = list.filter(function (n) { return n.unread; }).length;
     return {
       notices: list.map(function (n) { return { body: n.body, ago: n.ago, dot: n.unread ? 'var(--acc)' : 'transparent', open: go[n.page] || function () {}, hasPage: !!go[n.page] }; }),
-      noNotices: list.length === 0, unreadText: unread ? unread + ' new' : '', hasUnread: unread > 0,
+      noNotices: list.length === 0, readAllText: unread === 1 ? 'Mark as read' : 'Mark ' + unread + ' as read', hasUnread: unread > 0,
       readAll: function () { self.run('readNotices', {}, ''); }
     };
   }
@@ -386,10 +406,10 @@ def updates_card():
           '<span aria-hidden="true" style="width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; flex-shrink: 0; background: {{n.dot}}"></span>'
           '<div style="flex: 1; min-width: 0"><p style="margin: 0; font-size: 13.5px; line-height: 1.5">{{n.body}}</p>'
           '<p style="margin: 2px 0 0; font-size: 12px; color: var(--sub)">{{n.ago}}'
-          '<sc-if value="{{n.hasPage}}" hint-placeholder-val="{{true}}"> · <button type="button" onClick="{{n.open}}" style="padding: 0; border: 0; background: transparent; color: var(--acc-ink); font: inherit; font-weight: 700; cursor: pointer">Open</button></sc-if></p></div></li>')
+          '<sc-if value="{{n.hasPage}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{n.open}}" style="margin-left: 8px; padding: 0; border: 0; background: transparent; color: var(--acc-ink); font: inherit; font-weight: 700; cursor: pointer">Open</button></sc-if></p></div></li>')
     return card(
         '<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px">' + h2('Updates', 19) +
-        '<sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{readAll}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{unreadText}} · mark read</button></sc-if></div>'
+        '<sc-if value="{{hasUnread}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{readAll}}" style="border: 0; background: transparent; padding: 6px 0; color: var(--acc-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{{readAllText}}</button></sc-if></div>'
         '<ul style="margin: 0; padding: 0; list-style: none"><sc-for list="{{notices}}" as="n" hint-placeholder-count="3">' + li + '</sc-for></ul>'
         '<sc-if value="{{noNotices}}" hint-placeholder-val="{{false}}"><p class="vx-empty" style="margin: 6px 0 0">Nothing new yet. Requests, replies and verifications show up here.</p></sc-if>')
 
@@ -430,7 +450,7 @@ def legal_card():
 thread_btn = ('<button type="button" class="vx-row" aria-pressed="{{t.pressed}}" onClick="{{t.pick}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-radius: 14px; background: {{t.bg}}; color: var(--ink); font: inherit; text-align: left; cursor: pointer">'
               f'<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: var(--chip); color: var(--chip-ink); display: flex; align-items: center; justify-content: center; {SERIF}; font-size: 14px; flex-shrink: 0">{{{{t.ini}}}}</span>'
               '<span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; font-weight: 700">{{t.name}}</span><span style="display: block; margin-top: 2px; font-size: 12.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.last}}</span></span></button>')
-bubble = ('<div style="display: flex; justify-content: {{b.jc}}"><p style="margin: 0; max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; background: {{b.bg}}; font-size: {{b.fs}}; line-height: 1.55; color: {{b.col}}; white-space: pre-wrap; overflow-wrap: anywhere">{{b.t}}<span style="display: block; margin-top: 4px; font-size: 11.5px; color: var(--sub)">{{b.who}} · {{b.ago}}</span><sc-if value="{{b.feeWarn}}" hint-placeholder-val="{{false}}"><span class="vx-warn" role="note">This mentions money. Investors on Venova never charge founders a fee for anything. If they ask you to pay, report them.</span></sc-if></p></div>')
+bubble = ('<div style="display: flex; justify-content: {{b.jc}}"><p style="margin: 0; max-width: min(80%, 560px); padding: 12px 16px; border-radius: 18px; background: {{b.bg}}; font-size: {{b.fs}}; line-height: 1.55; color: {{b.col}}; white-space: pre-wrap; overflow-wrap: anywhere">{{b.t}}<span style="display: block; margin-top: 4px; font-size: 11.5px; color: var(--sub)">{{b.who}}, {{b.ago}}</span><sc-if value="{{b.feeWarn}}" hint-placeholder-val="{{false}}"><span class="vx-warn" role="note">This mentions money. Investors on Venova never charge founders a fee for anything. If they ask you to pay, report them.</span></sc-if></p></div>')
 
 
 SHIELD_SM = SHIELD.replace('width="18" height="18"', 'width="16" height="16"')
@@ -440,7 +460,7 @@ def email_card(title, sub, who):
     """Verify a work or institute email with a one-time code. Holes come from emailVals()."""
     return card(h2(title, 19) + f'<p style="margin: 6px 0 14px; font-size: 13.5px; line-height: 1.5; color: var(--sub)">{sub}</p>'
         '<sc-if value="{{ev.verified}}" hint-placeholder-val="{{false}}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px">'
-        f'<span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">{SHIELD_SM} Verified · @{{{{ev.domain}}}}</span>'
+        f'<span class="vx-tag" style="background: var(--chip); color: var(--chip-ink)">{SHIELD_SM} Verified, @{{{{ev.domain}}}}</span>'
         '<button type="button" class="vx-link" onClick="{{ev.redo}}">Use another email</button></div></sc-if>'
         '<sc-if value="{{ev.notVerified}}" hint-placeholder-val="{{true}}">'
         '<sc-if value="{{ev.mailOff}}" hint-placeholder-val="{{false}}"><p class="vx-safe" style="margin: 0 0 12px">' + SHIELD_SM + '<span>Email checks switch on soon. Venova cannot send email yet, so this button waits until it can.</span></p></sc-if>'
